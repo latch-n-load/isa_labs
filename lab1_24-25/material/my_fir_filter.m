@@ -18,7 +18,7 @@ x=(x1+x2)/2; %% input signal
 [bi, bq]=myfir_design(N, nb); %% filter design -- generate bi: The filter coefficients as integers (for fixed-point representation).
                               %bq: quantized filter coefficients (scaled to represent real values in the original range).
 
-y=filter(bq, 1, x); %% apply filter
+y=filter(bq, 1, x); %% apply filter % using fixed point b (bq), a=1 on x.
 
 %% plots
 figure
@@ -29,7 +29,7 @@ plot(tt,x, 'g--+');
 plot(tt, y, 'c--o');
 
 legend('x1', 'x2', 'x', 'y')
-
+% debug
 % Calculate the FFT of the filtered signal
 Y = fft(y);
 
@@ -41,6 +41,7 @@ f = (0:length(Y)-1)*fs/length(Y);
 freq_y = f(idx);
 
 disp(['Dominant frequency of y: ', num2str(freq_y), ' Hz']);
+%debug
 
 %% quantize input and output
 xq=floor(x*2^(nb-1));
