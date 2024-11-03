@@ -1,4 +1,6 @@
-fs=10000 %% sampling frequency
+clear all; close all; clc;
+
+fs=10000; %% sampling frequency
 f1=500;  %% first sinewave freq (in band)
 f2=3500; %% second sinnewave freq (out band)
 
@@ -27,6 +29,18 @@ plot(tt,x, 'g--+');
 plot(tt, y, 'c--o');
 
 legend('x1', 'x2', 'x', 'y')
+
+% Calculate the FFT of the filtered signal
+Y = fft(y);
+
+% Calculate the frequency axis
+f = (0:length(Y)-1)*fs/length(Y);
+
+% Find the peak frequency
+[~, idx] = max(abs(Y));
+freq_y = f(idx);
+
+disp(['Dominant frequency of y: ', num2str(freq_y), ' Hz']);
 
 %% quantize input and output
 xq=floor(x*2^(nb-1));
