@@ -2,7 +2,7 @@
 \contentsline {chapter}{\numberline {1}Lab 1: Design and Implementation of a Digital filter}{1}{}%
 \contentsline {section}{\numberline {1.1}Reference model development}{1}{}%
 \contentsline {subsection}{\numberline {1.1.1}Filter design and coefficient quantization using Matlab}{1}{}%
-\contentsline {subsection}{\numberline {1.1.2}C model and THD}{2}{}%
+\contentsline {subsection}{\numberline {1.1.2}C model and THD}{1}{}%
 \contentsline {subsection}{\numberline {1.1.3}Explanations, comparisons and comments}{2}{}%
 \contentsline {section}{\numberline {1.2}VLSI implementation}{2}{}%
 \contentsline {subsection}{\numberline {1.2.1}Architecture}{2}{}%
