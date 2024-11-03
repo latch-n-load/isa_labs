@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.27)  28 SEP 2024 19:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.27)  1 OCT 2024 23:03
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"d:/OneDrive - Politecnico di Torino/Semester 3/ISA/Labs/homebook/homebook.tex"
-(d:/OneDrive - Politecnico di Torino/Semester 3/ISA/Labs/homebook/homebook.tex
+**"c:/Users/Haroon trader/isa_labs/homebook/homebook.tex"
+(c:/Users/Haroon trader/isa_labs/homebook/homebook.tex
 LaTeX2e <2024-06-01> patch level 2
 L3 programming layer <2024-09-10>
 (d:/TexLive/texlive/2024/texmf-dist/tex/latex/base/book.cls
@@ -328,12 +328,12 @@ L3 programming layer <2024-09-10>
  ) 
 Here is how much of TeX's memory you used:
  5561 strings out of 475496
- 84713 string characters out of 5775995
+ 84641 string characters out of 5775995
  665161 words of memory out of 5000000
  28156 multiletter control sequences out of 15000+600000
  562191 words of font info for 52 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 57i,11n,72p,352b,265s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,11n,72p,328b,265s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
 Output written on homebook.pdf (8 pages, 378617 bytes).
 PDF statistics:

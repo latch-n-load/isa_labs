@@ -1,8 +1,8 @@
-PWD d:/OneDrive - Politecnico di Torino/Semester 3/ISA/Labs/homebook
+PWD c:/Users/Haroon trader/isa_labs/homebook
 INPUT d:/TexLive/texlive/2024/texmf.cnf
 INPUT d:/TexLive/texlive/2024/texmf-dist/web2c/texmf.cnf
 INPUT d:/TexLive/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT d:/OneDrive - Politecnico di Torino/Semester 3/ISA/Labs/homebook/homebook.tex
+INPUT c:/Users/Haroon trader/isa_labs/homebook/homebook.tex
 OUTPUT homebook.log
 INPUT d:/TexLive/texlive/2024/texmf-dist/tex/latex/base/book.cls
 INPUT d:/TexLive/texlive/2024/texmf-dist/tex/latex/base/book.cls

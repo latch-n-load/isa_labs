@@ -1,12 +1,12 @@
 function [bi, bq]=myfir_design(N,nb)
 %% function myfir_design(N,nb)
 %% N is order of the filter
-%% nb is the number of bits
+%% nb is the number of bits to represent coefficients
 %% bi taps represented as integers
 
 close all;
 
-f_cut_off = 1000; % 1kHz
+f_cut_off = 1000; % 1kHz provided as 2kHz in text
 f_sampling = 10000; % 10kHz
 
 f_nyq = f_sampling/2; %% Nyquist frequency
