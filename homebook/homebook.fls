@@ -125,8 +125,10 @@ INPUT ./lab1/lab1.tex
 INPUT ./lab1/lab1.tex
 INPUT ./lab1/lab1.tex
 INPUT d:/TexLive/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
+INPUT d:/TexLive/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmti10.tfm
 INPUT d:/TexLive/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmr12.tfm
 INPUT d:/TexLive/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
+INPUT d:/TexLive/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmtt10.tfm
 INPUT ./logopoli_new.jpg
 INPUT ./logopoli_new.jpg
 INPUT ./logopoli_new.jpg
@@ -158,3 +160,5 @@ INPUT d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pf
 INPUT d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb
 INPUT d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb
 INPUT d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb
+INPUT d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb
+INPUT d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb

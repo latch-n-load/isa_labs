@@ -1,4 +1,4 @@
-\chapter{Lab 1: design and implementation of a digital filter}
+\chapter{Lab 1: Design and Implementation of a Digital filter}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -7,9 +7,20 @@
 
 %%%%%%   First section
 \section{Reference model development}
+This section looks at the design of a reference model for digital filter with cut-off frequency $f_c$
+= 2kHz, sampling frequency $f_s$ = 10kHz. Given that p=1 for group number 34, the digital filter to be 
+designed is an \textit{FIR filter.}
+\subsection{Filter design and coefficient quantization using Matlab}
+The reference model is developed using MATLAB, with the files available on portale \textit{myfir\_design.m} and \textit{my\_fir\_filter.m}.
+The \texttt{f\_cut\_off} is set at 2000, in \textit{myfir\_design.m}. The FIR filter order \texttt{N} and Number of bits \texttt{$n_b$} are
+calculated using the following equations. Where x=6 (characters in \textit{Sarbas}), y=5 (characters in \textit{Sadiq}), and p=1.
+\[N = 2^p \cdot [(x\ mod\ 2) + 1] + 6 \cdot p \to N = 8\]
+\[n_b = (y\ mod\ 7) + 8 \to n_b =13\]
 
-\subsection{Matlab model}
-
+The \texttt{N} and \texttt{nb} variables are set in \textit{my\_fir\_filter.m} as calculated above. Using the \texttt{fir1} MATLAB function that 
+employs a hamming window, the filter coefficients are obtained. The filter coefficients \texttt{b} in floating point are:\\ \\
+-0.0061   -0.0136    0.0512    0.2657    0.4057    0.2657    0.0512   -0.0136   -0.0061\\ \\
+For $n_b = 13$, the co-efficients are quantized to 
 The frequency response of the filter is shown in Figure \ref{fig:lab1:fig1}.
 
 \begin{figure}[h]
