@@ -18,8 +18,11 @@ calculated using the following equations. Where x=6 (characters in \textit{Sarba
 \[n_b = (y\ mod\ 7) + 8 \to n_b =13\]
 The \texttt{N} and \texttt{nb} variables are set in \textit{my\_fir\_filter.m} as calculated above. Using the \texttt{fir1} MATLAB function the filter coefficients \texttt{b} in floating point are:\\
 \texttt{-0.0061   -0.0136    0.0512    0.2657    0.4057    0.2657    0.0512   -0.0136   -0.0061}\\ \\
-For $n_b = 13$, the co-efficients quantized on 13 bits (\texttt{bq}) are:\\
-\texttt{-0.0063   -0.0137    0.0510    0.2656    0.4055    0.2656    0.0510   -0.0137   -0.0063}\\ \\ 
+For $n_b = 13$, the co-efficients quantized on 13 bits are:\\
+As real values (\texttt{bq}):
+\texttt{-0.0063   -0.0137    0.0510    0.2656    0.4055    0.2656    0.0510   -0.0137   -0.0063}\\
+As integers (\texttt{bi}):
+\texttt{-26	-56	209	1088	1661	1088	209	-56	-26}\\ \\
 The frequency response of the filter using both coefficients in shown in fig \ref{fig:fir_response}
 \begin{figure}[h]
   \centering
@@ -30,7 +33,14 @@ The frequency response of the filter using both coefficients in shown in fig \re
 
 \subsection{Testing the filter and fixed point implementation}
   \subsection{First step: Matlab pseudo-fixed-point}
-\textit{my\_fir\_filter.m}
+To test the designed filter, the script \textit{my\_fir\_filter.m} is used. It declares a composite input signal \texttt{x}
+as the average of signals \texttt{x1} frequency = 500Hz (in-band) and \texttt{x2} frequency = 3500Hz (out-band). The file 
+\texttt{myfir\_design(N, nb)} to acquire \texttt{bi} and \texttt{bq} and filters \texttt{x} using \texttt{filter(bq, 1, x)} function.
+The overlapping and subplots are shown in figures:
+
+
+
+  
 
   \subsubsection{Second step: fixed-point C model}
 \begin{figure}[h]

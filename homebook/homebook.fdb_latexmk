@@ -1,12 +1,12 @@
 # Fdb version 4
-["makeindex homebook.idx"] 1730667710.90786 "homebook.idx" "homebook.ind" "homebook" 1730671962.71761 0
-  "homebook.idx" 1730671962 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+["makeindex homebook.idx"] 1730987697.28236 "homebook.idx" "homebook.ind" "homebook" 1730988028.97247 0
+  "homebook.idx" 1730988027 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   (generated)
   "homebook.ilg"
   "homebook.ind"
   (rewritten before read)
-["pdflatex"] 1730671961.67026 "c:/Users/Haroon trader/isa_labs/homebook/homebook.tex" "homebook.pdf" "homebook" 1730671962.71875 0
-  "c:/Users/Haroon trader/isa_labs/homebook/homebook.tex" 1730658737 4057 f9644a21f68f07365942798baad51a9d ""
+["pdflatex"] 1730988026.98339 "c:/Users/Haroon trader/isa_labs/homebook/homebook.tex" "homebook.pdf" "homebook" 1730988028.97403 0
+  "c:/Users/Haroon trader/isa_labs/homebook/homebook.tex" 1730981219 4218 f9644a21f68f07365942798baad51a9d ""
   "d:/TexLive/texlive/2024/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1727442110 1004 54797486969f23fa377b128694d548df ""
   "d:/TexLive/texlive/2024/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1727442110 916 f87d7c45f9c908e672703b83b72241a3 ""
   "d:/TexLive/texlive/2024/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam5.tfm" 1727442110 924 9904cf1d39e9767e7a3622f2a125a565 ""
@@ -69,17 +69,17 @@
   "d:/TexLive/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1727443609 327866 85a333bacb1e4cb228cccc459383b308 ""
   "d:/TexLive/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt" 1727443664 1952595 732b078ade48f71acf6d3f71c4036966 ""
   "d:/TexLive/texlive/2024/texmf.cnf" 1727443603 713 e69b156964470283e0530f5060668171 ""
-  "homebook.aux" 1730671962 5369 2d9c92f1249f9e614a86b95b705de53e "pdflatex"
-  "homebook.ind" 1730667710 0 d41d8cd98f00b204e9800998ecf8427e "makeindex homebook.idx"
-  "homebook.tex" 1730658737 4057 f9644a21f68f07365942798baad51a9d ""
-  "homebook.toc" 1730671962 1922 efc0ccf0869dcf2cd409e9ed839dc377 "pdflatex"
-  "lab1/fir_response.jpg" 1730668018 83305 f237f2f73c285ba7d1baaed57d974ebe ""
-  "lab1/lab1.tex" 1730671959 5185 8521d53ba057a7f672c54e253f8d21be ""
-  "lab2/lab2.tex" 1727544986 1935 f326edb061333c790703bb4d2da9b933 ""
-  "logopoli_new.jpg" 1727544986 255412 db7ea449a68766bd2f04c6d9fd1a330d ""
-  "master.tex" 1727544986 2718 6e9cafc7d0a215cf6844092009292167 ""
-  "titlesec.new" 1727544986 1991 af6ae96727b682b788012f0bc8d62ac7 ""
-  "titlesec.sty" 1727544986 36570 64ad863c8c12f6a697080a369b2f9f4d ""
+  "homebook.aux" 1730988028 5369 63838a758158165318508f4772614ebd "pdflatex"
+  "homebook.ind" 1730987697 0 d41d8cd98f00b204e9800998ecf8427e "makeindex homebook.idx"
+  "homebook.tex" 1730981219 4218 f9644a21f68f07365942798baad51a9d ""
+  "homebook.toc" 1730988028 1922 800ef764ce718ab09a8188d6c7131cbd "pdflatex"
+  "lab1/fir_response.jpg" 1730981219 83305 f237f2f73c285ba7d1baaed57d974ebe ""
+  "lab1/lab1.tex" 1730988026 5844 079e7cab2514f7e1643c20cfa5b39b43 ""
+  "lab2/lab2.tex" 1730981219 1996 f326edb061333c790703bb4d2da9b933 ""
+  "logopoli_new.jpg" 1730981219 255412 db7ea449a68766bd2f04c6d9fd1a330d ""
+  "master.tex" 1730981219 2807 6e9cafc7d0a215cf6844092009292167 ""
+  "titlesec.new" 1730981219 2059 af6ae96727b682b788012f0bc8d62ac7 ""
+  "titlesec.sty" 1730981219 37821 64ad863c8c12f6a697080a369b2f9f4d ""
   (generated)
   "homebook.aux"
   "homebook.idx"

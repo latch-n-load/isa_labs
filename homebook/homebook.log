@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.27)  3 NOV 2024 23:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.27)  7 NOV 2024 15:00
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -272,15 +272,15 @@ Chapter 1.
 <./lab1/fir_response.jpg, id=15, 1927.2pt x 974.64125pt>
 File: ./lab1/fir_response.jpg Graphic file (type jpg)
 <use ./lab1/fir_response.jpg>
-Package pdftex.def Info: ./lab1/fir_response.jpg  used on input line 26.
+Package pdftex.def Info: ./lab1/fir_response.jpg  used on input line 29.
 (pdftex.def)             Requested size: 426.79134pt x 215.83455pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 18--30
+Underfull \hbox (badness 10000) in paragraph at lines 18--33
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 18--30
+Underfull \hbox (badness 10000) in paragraph at lines 18--33
 
  []
 
@@ -289,11 +289,8 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 File: ./logopoli_new.jpg Graphic file (type jpg)
 <use ./logopoli_new.jpg>
-Package pdftex.def Info: ./logopoli_new.jpg  used on input line 38.
+Package pdftex.def Info: ./logopoli_new.jpg  used on input line 48.
 (pdftex.def)             Requested size: 85.35826pt x 85.3598pt.
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
 
 
 [1
@@ -302,29 +299,22 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 ]
 File: ./logopoli_new.jpg Graphic file (type jpg)
 <use ./logopoli_new.jpg>
-Package pdftex.def Info: ./logopoli_new.jpg  used on input line 73.
-(pdftex.def)             Requested size: 85.35826pt x 85.3598pt.
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-File: ./logopoli_new.jpg Graphic file (type jpg)
-<use ./logopoli_new.jpg>
-Package pdftex.def Info: ./logopoli_new.jpg  used on input line 80.
-(pdftex.def)             Requested size: 85.35826pt x 85.3598pt.
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-File: ./logopoli_new.jpg Graphic file (type jpg)
-<use ./logopoli_new.jpg>
-Package pdftex.def Info: ./logopoli_new.jpg  used on input line 91.
+Package pdftex.def Info: ./logopoli_new.jpg  used on input line 83.
 (pdftex.def)             Requested size: 85.35826pt x 85.3598pt.
 
 
 [2 <./lab1/fir_response.jpg>]
 File: ./logopoli_new.jpg Graphic file (type jpg)
 <use ./logopoli_new.jpg>
-Package pdftex.def Info: ./logopoli_new.jpg  used on input line 102.
+Package pdftex.def Info: ./logopoli_new.jpg  used on input line 90.
+(pdftex.def)             Requested size: 85.35826pt x 85.3598pt.
+File: ./logopoli_new.jpg Graphic file (type jpg)
+<use ./logopoli_new.jpg>
+Package pdftex.def Info: ./logopoli_new.jpg  used on input line 101.
+(pdftex.def)             Requested size: 85.35826pt x 85.3598pt.
+File: ./logopoli_new.jpg Graphic file (type jpg)
+<use ./logopoli_new.jpg>
+Package pdftex.def Info: ./logopoli_new.jpg  used on input line 112.
 (pdftex.def)             Requested size: 85.35826pt x 85.3598pt.
 
 
@@ -332,14 +322,14 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 File: ./logopoli_new.jpg Graphic file (type jpg)
 <use ./logopoli_new.jpg>
-Package pdftex.def Info: ./logopoli_new.jpg  used on input line 125.
+Package pdftex.def Info: ./logopoli_new.jpg  used on input line 135.
 (pdftex.def)             Requested size: 85.35826pt x 85.3598pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-) (./lab2/lab2.tex
 
-[3]
+
+[3]) (./lab2/lab2.tex
 
 [4]
 
@@ -366,7 +356,7 @@ Here is how much of TeX's memory you used:
  36 hyphenation exceptions out of 8191
  57i,11n,72p,328b,265s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb><d:/TexLive/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on homebook.pdf (9 pages, 495936 bytes).
+Output written on homebook.pdf (9 pages, 498731 bytes).
 PDF statistics:
  91 PDF objects out of 1000 (max. 8388607)
  55 compressed objects within 1 object stream

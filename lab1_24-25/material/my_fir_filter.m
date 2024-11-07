@@ -25,12 +25,12 @@ y=filter(bq, 1, x); %% apply filter % using fixed point b (bq), a=1 on x.
 figure
 plot(tt,x1,'--d');
 hold on
-% plot(tt,x2,'r--s');
+plot(tt,x2,'r--s');
 plot(tt,x, 'g--+');
 plot(tt, y, 'c--o');
 
-% legend('x1', 'x2', 'x', 'y')
-legend ('x1', 'x', 'y');
+legend('x1', 'x2', 'x', 'y')
+
 % debug
 % Calculate the FFT of the filtered signal
 Y = fft(y);
