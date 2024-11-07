@@ -4,9 +4,9 @@
 #define N 8 /// order of the filter
 #define NT (N+1) /// number of coeffs
 #define NB 13 /// number of bits
-#define SHAMT 16 /// shift amount, must be at least NB-1
+#define SHAMT 14 /// shift amount, must be at least NB-1
 
-const int bi[NT] = {20, 120, 453, 898, 1109, 898, 453, 120, 20}; /// bi, co-eff from matlab
+const int bi[NT] = {-26, -56, 209, 1088, 1661, 1088, 209, -56, -26}; /// bi, co-eff from matlab
 
 /// Perform fixed point filtering assuming direct form FIR
 ///\param x is the new input sample
@@ -33,9 +33,10 @@ int myfilter(int x)
 
   /// make the convolution (Moving average part only)
   y = 0;
-  for (i = 0; i < NT; i++)
+  for (i = 0; i < NT; i++){
     y += ((sx[i] * bi[i]) >> SHAMT) << (SHAMT - NB + 1);
-
+    printf("y(%i) = sx[%i] (%i) * bi[%i] (%i) >> SHAMT (%i) << (SHAMT(%i) - NB(%i) + 1)\n", y, i, sx[i], i, bi[i], SHAMT, SHAMT, NB);
+  }
   return y;
 }
 

@@ -9,6 +9,7 @@ nb=13; %% number of bits
 
 T=1/500; %% maximum period
 tt=0:1/fs:10*T; %% time samples
+% tt=0:1/fs:0.1*T; %% time samples
 
 x1=sin(2*pi*f1*tt); %% first sinewave
 x2=sin(2*pi*f2*tt); %% second sinewave
@@ -24,11 +25,12 @@ y=filter(bq, 1, x); %% apply filter % using fixed point b (bq), a=1 on x.
 figure
 plot(tt,x1,'--d');
 hold on
-plot(tt,x2,'r--s');
+% plot(tt,x2,'r--s');
 plot(tt,x, 'g--+');
 plot(tt, y, 'c--o');
 
-legend('x1', 'x2', 'x', 'y')
+% legend('x1', 'x2', 'x', 'y')
+legend ('x1', 'x', 'y');
 % debug
 % Calculate the FFT of the filtered signal
 Y = fft(y);
