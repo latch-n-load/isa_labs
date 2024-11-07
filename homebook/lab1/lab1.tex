@@ -15,7 +15,7 @@
     The \texttt{f\_cut\_off} is set at 2000, in \textit{myfir\_design.m}. The FIR filter order \texttt{N} and Number of bits \texttt{$n_b$} are
     calculated using the following equations. Where x=6 (characters in \textit{Sarbas}), y=5 (characters in \textit{Sadiq}), and p=1.
     \[N = 2^p \cdot [(x\ mod\ 2) + 1] + 6 \cdot p \to N = 8\]
-    \[n_b = (y\ mod\ 7) + 8 \to n_b =13\]
+    \[n_b = (y\ mod\ 7) + 8 \to n_b = 13\]
     The \texttt{N} and \texttt{nb} variables are set in \textit{my\_fir\_filter.m} as calculated above. Using the \texttt{fir1} MATLAB function the filter coefficients \texttt{b} in floating point are:\\
     \texttt{-0.0061   -0.0136    0.0512    0.2657    0.4057    0.2657    0.0512   -0.0136   -0.0061}\\ \\
     For $n_b = 13$, the co-efficients quantized on 13 bits are:\\
@@ -53,19 +53,11 @@
         \label{fig:fir_test_out_subs}
       \end{figure}
       
-
-
-  
+      The script \textit{my\_fir\_filter.m} also save the input and filtered output as quantized integer values \texttt{xq, yq}, using $n_b - 1$ bits for
+      fractional part and $1$ bit for whole number part. Hence a fixed point representation of Q1.12 is employed.
 
   \subsubsection{Second step: fixed-point C model}
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=3cm]{./logopoli_new}
-  \caption{Caption for my first figure}
-  \label{fig:lab1:fig1}
-\end{figure}
 
-The coefficients of the filter have one bit for the integer part and XYZ bits for the fractional part. They correspond to the integer values shown in Table \ref{tab:cap1:tab1}.
 
 \begin{table}
   \centering
