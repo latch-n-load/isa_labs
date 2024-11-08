@@ -7,15 +7,16 @@ f2=3500; %% second sinnewave freq (out band)
 N=8; %% filter order
 nb=13; %% number of bits
 
-T=1/500; %% maximum period
+T=1/500; %% maximum period = 0.002
 tt=0:1/fs:10*T; %% time samples
+% tt=0:1/fs:8/fs; %% 9 samples
 
 x1=sin(2*pi*f1*tt); %% first sinewave
 x2=sin(2*pi*f2*tt); %% second sinewave
 
 x=(x1+x2)/2; %% input signal
 
-[bi, bq]=myfir_design(N, nb); %% filter design -- generate bi: The filter coefficients as integers (for fixed-point representation).
+[bi, bq]=myfir_design(N, nb) %% filter design -- generate bi: The filter coefficients as integers (for fixed-point representation).
                               %bq: quantized filter coefficients (scaled to represent real values in the original range).
 
 y=filter(bq, 1, x); %% apply filter % using fixed point b (bq), a=1 on x.

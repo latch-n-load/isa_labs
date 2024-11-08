@@ -9,8 +9,8 @@
 const int bi[NT] = {-26, -56, 209, 1088, 1661, 1088, 209, -56, -26}; /// bi, co-eff from matlab
 
 /// Perform fixed point filtering assuming direct form FIR
-///\param x is the new input sample
-///\return the new output sample
+// \param x is the new input sample
+// \return the new output sample
 int myfilter(int x)
 {
   static int sx[NT]; /// x shift register
@@ -32,7 +32,8 @@ int myfilter(int x)
   sx[0] = x;
 
   /// make the convolution (Moving average part only)
-  y = 0;
+  y = 0; // clear and recalculate y everytime new sample is acquired
+  // Current value of y is the sum of ALL updated (NT) values of b*x
   for (i = 0; i < NT; i++){
     y += ((sx[i] * bi[i]) >> SHAMT) << (SHAMT - NB + 1);
     printf("y(%i) = sx[%i] (%i) * bi[%i] (%i) >> SHAMT (%i) << (SHAMT(%i) - NB(%i) + 1)\n", y, i, sx[i], i, bi[i], SHAMT, SHAMT, NB);
