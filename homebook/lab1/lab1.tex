@@ -34,10 +34,17 @@
   \subsection{Testing the filter and fixed point implementation}
     \subsubsection{First step: Matlab pseudo-fixed-point}
       To test the designed filter, the script \textit{my\_fir\_filter.m} is used. It declares a composite input signal \texttt{x}
-      as the average of signals \texttt{x1} frequency = 500Hz (in-band) and \texttt{x2} frequency = 3500Hz (out-band). The file 
-      \texttt{myfir\_design(N, nb)} to acquire \texttt{bi} and \texttt{bq} and filters \texttt{x} using \texttt{filter(bq, 1, x)} function.
+      as the average of signals \texttt{x1} frequency = 500Hz (in-band) and \texttt{x2} frequency = 3500Hz (out-band). The function 
+      \texttt{myfir\_design(N, nb)} is used to acquire \texttt{bi} and \texttt{bq}. Input \texttt{x} is filtered using \texttt{filter(bq, 1, x)} function.
       The overlapping and subplots are shown in fig \ref{fig:fir_test_out} and \ref{fig:fir_test_out_subs}. In particular fig \ref{fig:fir_test_out_subs}
       shows that dominant frequency in output samples is about 500Hz matching that of the required in-band \texttt{x1} signal.\\
+
+      \begin{figure}[htp]
+        \centering
+        \includegraphics[width=15cm]{./lab1/fir_test_out_subs.jpg}
+        \caption{Subplots for x1, x2, x and y}
+        \label{fig:fir_test_out_subs}
+      \end{figure}
 
       \begin{figure}[htp]
         \centering
@@ -46,31 +53,25 @@
         \label{fig:fir_test_out}
       \end{figure}
 
-      \begin{figure}[htp]
-        \centering
-        \includegraphics[width=15cm]{./lab1/fir_test_out_subs.jpg}
-        \caption{Subplots for x1, x2, x and y}
-        \label{fig:fir_test_out_subs}
-      \end{figure}
-      
-      The script \textit{my\_fir\_filter.m} also save the input and filtered output as quantized integer values \texttt{xq, yq}, using $n_b - 1$ bits for
+      The script \textit{my\_fir\_filter.m} also saves the input and filtered output as quantized integer values \texttt{xq, yq}, using $n_b - 1$ bits for
       fractional part and $1$ bit for whole number part. Hence a fixed point representation of Q1.12 is employed.
 
   \subsubsection{Second step: fixed-point C model}
-
-
-\begin{table}
-  \centering
-  \caption{Caption for my first table}
-  \label{tab:cap1:tab1}  
-  \begin{tabular}{c|c}
-    $b_0$ & 10 \\
-    $b_1$ & 115 \\
-    \multicolumn{2}{c}{$\cdots$} \\
-  \end{tabular}
-\end{table}
+      Using C, a pseudo hardware model for the FIR filter is developed. For this purpose the following conditions must be satisfied: 
+      \begin{itemize}
+        \item Input signal \texttt{x} to the filter is limited to the range [-1, 1].
+        \item Input maximum frequency \texttt{$f_x$} $\leq f_{nyquist}$ i.e. 5000Hz.
+        % \item 13 bits (Q1.12) is the $n_b$ of all operands - input \texttt{x}, output \texttt{y} and co-efficients \texttt{b}.
+      \end{itemize}
+      In \textit{myfilterfir.c} the samples from MATLAB are read and passed to function \texttt{myfilter}. As seen in the code snippet, \texttt{myfilter} shifts new samples
+      of x in the array \texttt{sx[]}. For each x shifted into \texttt{sx[]}, the accumulator loop calculates the product of \texttt{b} in array bi[] and adds it to the current value of \texttt{y}.
+      To scale the size of \texttt{y} to Q1.12, left and right shifts are employed. The shift amount \texttt{SHAMT} is determined to be 16 for a THD of %todo get THD.
+      \begin{lstlisting}
+        
+      \end{lstlisting}
 
 \subsection{C model and THD}
+
 
 The number of bits after each multiplication is XYZ and the THD is XYZ dB.
 
