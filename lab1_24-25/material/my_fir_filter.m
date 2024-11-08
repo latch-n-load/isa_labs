@@ -9,7 +9,7 @@ nb=13; %% number of bits
 
 T=1/500; %% maximum period = 0.002
 tt=0:1/fs:10*T; %% time samples
-% tt=0:1/fs:8/fs; %% 9 samples
+% tt=0:1/fs:16/fs; %% 
 
 x1=sin(2*pi*f1*tt); %% first sinewave
 x2=sin(2*pi*f2*tt); %% second sinewave
@@ -31,6 +31,7 @@ plot(tt, y, 'c--o');
 
 legend('x1', 'x2', 'x', 'y')
 
+figure
 subplot(4, 1, 1);
 plot(tt, x1);
 title('x_1 - Sampled Input 1');

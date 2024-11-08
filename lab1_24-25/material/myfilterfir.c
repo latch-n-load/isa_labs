@@ -4,7 +4,7 @@
 #define N 8 /// order of the filter
 #define NT (N+1) /// number of coeffs
 #define NB 13 /// number of bits
-#define SHAMT 14 /// shift amount, must be at least NB-1
+#define SHAMT 16 /// shift amount //must be at least NB-1
 
 const int bi[NT] = {-26, -56, 209, 1088, 1661, 1088, 209, -56, -26}; /// bi, co-eff from matlab
 
@@ -36,9 +36,15 @@ int myfilter(int x)
   // Current value of y is the sum of ALL updated (NT) values of b*x
   for (i = 0; i < NT; i++){
     y += ((sx[i] * bi[i]) >> SHAMT) << (SHAMT - NB + 1);
-    printf("y(%i) = sx[%i] (%i) * bi[%i] (%i) >> SHAMT (%i) << (SHAMT(%i) - NB(%i) + 1)\n", y, i, sx[i], i, bi[i], SHAMT, SHAMT, NB);
+    // printf("y(%i) = sx[%i] (%i) * bi[%i] (%i) >> SHAMT (%i) << (SHAMT- NB + 1) (%i)\n", y, i, sx[i], i, bi[i], SHAMT,SHAMT-NB+1);
+    // printf("\t %i * %i=%i >> %i = %i", sx[i], bi[i], sx[i] * bi[i], SHAMT, (sx[i] * bi[i]) >> SHAMT);
+    // printf("y[%i]=%i ", i, ((sx[i] * bi[i]) >> SHAMT) << (SHAMT - NB + 1));
+    if (i == NT-1) printf ("\n");
   }
+  // printf ("y[n] = %i\n", y);
   return y;
+  
+  // printf("y(%i) = sx[%i] (%i) * bi[%i] (%i) >> SHAMT (%i) << (SHAMT(%i) - NB(%i) + 1)\n", y, i, sx[i], i, bi[i], SHAMT, SHAMT, NB);
 }
 
 int main(int argc, char **argv)
