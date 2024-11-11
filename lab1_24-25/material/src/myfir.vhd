@@ -45,10 +45,13 @@ component nb_register is
         EN : in std_logic;
         D : in std_logic_vector (NB-1 downto 0);
         Q: out std_logic_vector (NB-1 downto 0));
-end component nb_register;
+end component;
 
 -- Declare Signals
-signal SHIFT_DATA_SG: array (0 to N) of std_logic_vector (NB-1 downto 0); -- signal bw shift registers' Q -> D
+type REG_DATA_ARRAY is array (0 to N) of std_logic_vector(NB-1 downto 0);
+signal SHIFT_DATA_SG : REG_DATA_ARRAY;
+-- signal SHIFT_DATA_SG : array (0 to N) of std_logic_vector (NB-1 downto 0);
+-- signal SHIFT_DATA_SG: array (0 to N) of std_logic_vector (NB-1 downto 0); -- signal bw shift registers' Q -> D
 signal PROD0_SG, PROD1_SG, PROD2_SG, PROD3_SG, PROD4_SG, PROD5_SG, PROD6_SG, PROD7_SG, PROD8_SG : std_logic_vector (2*NB-1 downto 0);
 signal PROD0_SHIFT_SG, PROD1_SHIFT_SG, PROD2_SHIFT_SG, PROD3_SHIFT_SG, PROD4_SHIFT_SG, PROD5_SHIFT_SG, PROD6_SHIFT_SG, PROD7_SHIFT_SG, PROD8_SHIFT_SG : std_logic_vector (2*NB-SHAMT-1 downto 0);
 signal SUM0_SG, SUM1_SG, SUM2_SG, SUM3_SG, SUM4_SG, SUM5_SG, SUM6_SG, SUM7_SG : std_logic_vector (NB+1-1 downto 0);
