@@ -41,15 +41,15 @@ architecture beh of data_maker is
 
 begin  -- beh
 
-  B0 <= conv_std_logic_vector(286, NBIT);
-  B1 <= conv_std_logic_vector(1571, NBIT);
-  B2 <= conv_std_logic_vector(5374, NBIT);
-  B3 <= conv_std_logic_vector(9151, NBIT);
-  B4 <= conv_std_logic_vector(-711, NBIT);
-  B5 <= conv_std_logic_vector(115, NBIT);
-  B6 <= conv_std_logic_vector(115, NBIT);
-  B7 <= conv_std_logic_vector(115, NBIT);
-  B8 <= conv_std_logic_vector(115, NBIT);
+  B0 <= conv_std_logic_vector(-26, NBIT);
+  B1 <= conv_std_logic_vector(-56, NBIT);
+  B2 <= conv_std_logic_vector(209, NBIT);
+  B3 <= conv_std_logic_vector(1088, NBIT);
+  B4 <= conv_std_logic_vector(1661, NBIT);
+  B5 <= conv_std_logic_vector(1088, NBIT);
+  B6 <= conv_std_logic_vector(209, NBIT);
+  B7 <= conv_std_logic_vector(-56, NBIT);
+  B8 <= conv_std_logic_vector(-26, NBIT);
 
   process (CLK, RST_n)
     file fp_in : text open READ_MODE is "./samples.txt";
