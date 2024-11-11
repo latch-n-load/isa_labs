@@ -21,7 +21,7 @@ entity fir_filter is
         VOUT : out std_logic;
 
         DIN : in  std_logic_vector(NB-1 downto 0);
-        DOUT : out std_logic_vector(NB-1 downto 0); -- todo Check and set Bitwidth based on THD
+        DOUT : out std_logic_vector(NB downto 0); -- debug set to NB+1
 
         B0 : in std_logic_vector(NB-1 downto 0);
         B1 : in std_logic_vector(NB-1 downto 0);
@@ -45,16 +45,15 @@ component nb_register is
         EN : in std_logic;
         D : in std_logic_vector (NB-1 downto 0);
         Q: out std_logic_vector (NB-1 downto 0));
-end component;
+end component nb_register;
 
 -- Declare Signals
 type REG_DATA_ARRAY is array (0 to N) of std_logic_vector(NB-1 downto 0);
 signal SHIFT_DATA_SG : REG_DATA_ARRAY;
--- signal SHIFT_DATA_SG : array (0 to N) of std_logic_vector (NB-1 downto 0);
 -- signal SHIFT_DATA_SG: array (0 to N) of std_logic_vector (NB-1 downto 0); -- signal bw shift registers' Q -> D
-signal PROD0_SG, PROD1_SG, PROD2_SG, PROD3_SG, PROD4_SG, PROD5_SG, PROD6_SG, PROD7_SG, PROD8_SG : std_logic_vector (2*NB-1 downto 0);
-signal PROD0_SHIFT_SG, PROD1_SHIFT_SG, PROD2_SHIFT_SG, PROD3_SHIFT_SG, PROD4_SHIFT_SG, PROD5_SHIFT_SG, PROD6_SHIFT_SG, PROD7_SHIFT_SG, PROD8_SHIFT_SG : std_logic_vector (2*NB-SHAMT-1 downto 0);
-signal SUM0_SG, SUM1_SG, SUM2_SG, SUM3_SG, SUM4_SG, SUM5_SG, SUM6_SG, SUM7_SG : std_logic_vector (NB+1-1 downto 0);
+signal PROD0_SG, PROD1_SG, PROD2_SG, PROD3_SG, PROD4_SG, PROD5_SG, PROD6_SG, PROD7_SG, PROD8_SG : signed (2*NB-1 downto 0);
+signal PROD0_SHIFT_SG, PROD1_SHIFT_SG, PROD2_SHIFT_SG, PROD3_SHIFT_SG, PROD4_SHIFT_SG, PROD5_SHIFT_SG, PROD6_SHIFT_SG, PROD7_SHIFT_SG, PROD8_SHIFT_SG : signed (2*NB-SHAMT-1 downto 0);
+signal SUM0_SG, SUM1_SG, SUM2_SG, SUM3_SG, SUM4_SG, SUM5_SG, SUM6_SG, SUM7_SG : signed (NB+1-1 downto 0);
 -- signal VIN;
 
 -- change the state names to match the state diagram
@@ -80,19 +79,19 @@ BEGIN
     -- Instantiate output register
     -- Acquires data from final Adder and send to DOUT
     out_register: nb_register
-    generic map (NB => NB)
-    port map (CLK => CLK, RST_n => RST_n_SG, EN => EN_OUT_REG_SG, D => SUM7_SG, Q => DOUT);
+    generic map (NB => NB+1) -- 
+    port map (CLK => CLK, RST_n => RST_n_SG, EN => EN_OUT_REG_SG, D => std_logic_vector(SUM7_SG) , Q => DOUT);
 
-    -- Get Products
-    PROD0_SG <= B0 * SHIFT_DATA_SG(0);
-    PROD1_SG <= B1 * SHIFT_DATA_SG(1);
-    PROD2_SG <= B2 * SHIFT_DATA_SG(2);
-    PROD3_SG <= B3 * SHIFT_DATA_SG(3);
-    PROD4_SG <= B4 * SHIFT_DATA_SG(4);
-    PROD5_SG <= B5 * SHIFT_DATA_SG(5);
-    PROD6_SG <= B6 * SHIFT_DATA_SG(6);
-    PROD7_SG <= B7 * SHIFT_DATA_SG(7);
-    PROD8_SG <= B8 * SHIFT_DATA_SG(8);
+    -- Get Products * doesn't require operand resizing
+    PROD0_SG <= signed (B0 * SHIFT_DATA_SG(0));
+    PROD1_SG <= signed (B1 * SHIFT_DATA_SG(1));
+    PROD2_SG <= signed (B2 * SHIFT_DATA_SG(2));
+    PROD3_SG <= signed (B3 * SHIFT_DATA_SG(3));
+    PROD4_SG <= signed (B4 * SHIFT_DATA_SG(4));
+    PROD5_SG <= signed (B5 * SHIFT_DATA_SG(5));
+    PROD6_SG <= signed (B6 * SHIFT_DATA_SG(6));
+    PROD7_SG <= signed (B7 * SHIFT_DATA_SG(7));
+    PROD8_SG <= signed (B8 * SHIFT_DATA_SG(8));
 
     -- Shift Products
     -- ((sx[i] * bi[i]) >> SHAMT) << (SHAMT - NB + 1);
@@ -103,33 +102,26 @@ BEGIN
     ----------------------------------------------------------------------------------------------------------------
 
     ----------- Solution 2: 1 Shift, Adding 9 shifted values brings Y to right size --------------------------------
-    PROD0_SHIFT_SG(2*NB-SHAMT-1 downto 0) <= PROD0_SG (2NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    PROD1_SHIFT_SG(2*NB-SHAMT-1 downto 0) <= PROD1_SG (2NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    -- PROD1_SHIFT_SG(SHMAT-NB downto 0) <= (others => '0') -- left shift 0000 in 4LSB.
-    PROD2_SHIFT_SG(2*NB-SHAMT-1 downto 0) <= PROD2_SG (2NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    -- PROD2_SHIFT_SG(SHMAT-NB downto 0) <= (others => '0') -- left shift 0000 in 4LSB.
-    PROD3_SHIFT_SG(2*NB-SHAMT-1 downto 0) <= PROD3_SG (2NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    -- PROD3_SHIFT_SG(SHMAT-NB downto 0) <= (others => '0') -- left shift 0000 in 4LSB.
-    PROD4_SHIFT_SG(2*NB-SHAMT-1 downto 0) <= PROD4_SG (2NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    -- PROD4_SHIFT_SG(SHMAT-NB downto 0) <= (others => '0') -- left shift 0000 in 4LSB.
-    PROD5_SHIFT_SG(2*NB-SHAMT-1 downto 0) <= PROD5_SG (2NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    -- PROD5_SHIFT_SG(SHMAT-NB downto 0) <= (others => '0') -- left shift 0000 in 4LSB.
-    PROD6_SHIFT_SG(2*NB-SHAMT-1 downto 0) <= PROD6_SG (2NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    -- PROD6_SHIFT_SG(SHMAT-NB downto 0) <= (others => '0') -- left shift 0000 in 4LSB.
-    PROD7_SHIFT_SG(2*NB-SHAMT-1 downto 0) <= PROD7_SG (2NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    -- PROD7_SHIFT_SG(SHMAT-NB downto 0) <= (others => '0') -- left shift 0000 in 4LSB.
-    PROD8_SHIFT_SG(2*NB-SHAMT-1 downto 0) <= PROD8_SG (2NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    -- PROD8_SHIFT_SG(SHMAT-NB downto 0) <= (others => '0') -- left shift 0000 in 4LSB.
+    PROD0_SHIFT_SG <= PROD0_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
+    PROD1_SHIFT_SG <= PROD1_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
+    PROD2_SHIFT_SG <= PROD2_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
+    PROD3_SHIFT_SG <= PROD3_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
+    PROD4_SHIFT_SG <= PROD4_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
+    PROD5_SHIFT_SG <= PROD5_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
+    PROD6_SHIFT_SG <= PROD6_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
+    PROD7_SHIFT_SG <= PROD7_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
+    PROD8_SHIFT_SG <= PROD8_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
 
-    -- Get Sums 
-    SUM0_SG <= PROD0_SHIFT_SG + PROD1_SHIFT_SG;
-    SUM1_SG <= PROD1_SHIFT_SG + PROD2_SHIFT_SG;
-    SUM2_SG <= PROD2_SHIFT_SG + PROD3_SHIFT_SG;
-    SUM3_SG <= PROD3_SHIFT_SG + PROD4_SHIFT_SG;
-    SUM4_SG <= PROD4_SHIFT_SG + PROD5_SHIFT_SG;
-    SUM5_SG <= PROD5_SHIFT_SG + PROD6_SHIFT_SG;
-    SUM6_SG <= PROD6_SHIFT_SG + PROD7_SHIFT_SG;
-    SUM7_SG <= PROD7_SHIFT_SG + PROD8_SHIFT_SG;
+    -- Get Sums, resize products to fit NB+1 bits
+    SUM0_SG <= resize (PROD0_SHIFT_SG, NB+1) + resize (PROD1_SHIFT_SG, NB+1); -- 9..0 connected to sum of shifted products
+    -- SUM0_SG (NB downto 2*NB-SHAMT) <= (others => '0'); -- 14..11 connected to 0
+    SUM1_SG <= SUM0_SG + resize(PROD2_SHIFT_SG, NB+1);
+    SUM2_SG <= SUM1_SG + resize(PROD3_SHIFT_SG, NB+1);
+    SUM3_SG <= SUM2_SG + resize(PROD4_SHIFT_SG, NB+1);
+    SUM4_SG <= SUM3_SG + resize(PROD5_SHIFT_SG, NB+1);
+    SUM5_SG <= SUM4_SG + resize(PROD6_SHIFT_SG, NB+1);
+    SUM6_SG <= SUM5_SG + resize(PROD7_SHIFT_SG, NB+1);
+    SUM7_SG <= SUM6_SG + resize(PROD8_SHIFT_SG, NB+1);
 
     -- adders: for i in 0 to N-1 generate
     --     sum(i) <= mult(i)(NB-1 downto 0) + mult(i+1)(NB-1 downto 0);

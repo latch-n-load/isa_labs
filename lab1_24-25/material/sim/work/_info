@@ -1,0 +1,325 @@
+m255
+K4
+z2
+!s11f MIXED_VERSIONS
+!s11e vcom 2020.4 2020.10, Oct 13 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 d/home/isa34_2024_2025/lab1_24-25/material/sim
+T_opt
+!s110 1731362598
+Va1WGZ_b_zmf1=bcYdidZ<3
+04 6 4 work tb_fir fast 0
+=1-32c32e71d307-67327f25-bf3f7-60d9
+o-quiet -auto_acc_if_foreign -work work +acc
+Z1 tCvgOpt 0
+n@_opt
+OL;O;2020.4;71
+Eclk_gen
+Z2 w1731339561
+Z3 DPx4 ieee 18 std_logic_unsigned 0 22 ;eZjO2D4ZDz<]0>8AL<ne1
+Z4 DPx4 ieee 15 std_logic_arith 0 22 [G314=:2zXJ`VORJe1J@Z1
+Z5 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z6 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 0
+R0
+Z7 8/home/isa34_2024_2025/lab1_24-25/material/src/clk_gen.vhd
+Z8 F/home/isa34_2024_2025/lab1_24-25/material/src/clk_gen.vhd
+l0
+L6 1
+V3cAb>CoD90nEO15F^4k;e0
+!s100 JA8Ue1n4KCD]`nb]FQfQ[2
+Z9 OL;C;2020.4;71
+32
+Z10 !s110 1731362576
+!i10b 1
+Z11 !s108 1731362575.000000
+Z12 !s90 -work|work|/home/isa34_2024_2025/lab1_24-25/material/src/mytypes.vhd|/home/isa34_2024_2025/lab1_24-25/material/src/nb_register.vhd|/home/isa34_2024_2025/lab1_24-25/material/src/data_maker_new.vhd|/home/isa34_2024_2025/lab1_24-25/material/src/clk_gen.vhd|/home/isa34_2024_2025/lab1_24-25/material/src/data_sink.vhd|/home/isa34_2024_2025/lab1_24-25/material/src/myfir.vhd|
+Z13 !s107 /home/isa34_2024_2025/lab1_24-25/material/src/myfir.vhd|/home/isa34_2024_2025/lab1_24-25/material/src/data_sink.vhd|/home/isa34_2024_2025/lab1_24-25/material/src/clk_gen.vhd|/home/isa34_2024_2025/lab1_24-25/material/src/data_maker_new.vhd|/home/isa34_2024_2025/lab1_24-25/material/src/nb_register.vhd|/home/isa34_2024_2025/lab1_24-25/material/src/mytypes.vhd|
+!i113 0
+Z14 o-work work
+Z15 tExplicit 1 CvgOpt 0
+Abeh
+R3
+R4
+R5
+R6
+DEx4 work 7 clk_gen 0 22 3cAb>CoD90nEO15F^4k;e0
+!i122 0
+l19
+L13 25
+VL@SW]n4nZzQnVeZkQmLnb3
+!s100 08lb9LNl_hLaj_XNP]RM^1
+R9
+32
+R10
+!i10b 1
+R11
+R12
+R13
+!i113 0
+R14
+R15
+Edata_maker
+Z16 w1731361869
+Z17 DPx4 ieee 16 std_logic_textio 0 22 ^l:n6VFdg74Q?CKDhjD]D3
+R3
+R4
+R5
+R6
+!i122 0
+R0
+Z18 8/home/isa34_2024_2025/lab1_24-25/material/src/data_maker_new.vhd
+Z19 F/home/isa34_2024_2025/lab1_24-25/material/src/data_maker_new.vhd
+l0
+Z20 L10 1
+V43PcOfNa520B<JW?h;J7:2
+!s100 ^zHY:C<:G5hj]kWgb0F:N1
+R9
+32
+R10
+!i10b 1
+R11
+R12
+R13
+!i113 0
+R14
+R15
+Abeh
+R17
+R3
+R4
+R5
+R6
+DEx4 work 10 data_maker 0 22 43PcOfNa520B<JW?h;J7:2
+!i122 0
+l42
+L30 76
+VMi]0I]LnElJS<0=kM<c1O3
+!s100 J8Z<Fg5]:kdlR21dGBC^K2
+R9
+32
+R10
+!i10b 1
+R11
+R12
+R13
+!i113 0
+R14
+R15
+Edata_sink
+Z21 w1731360860
+R17
+R3
+R4
+R5
+R6
+!i122 0
+R0
+Z22 8/home/isa34_2024_2025/lab1_24-25/material/src/data_sink.vhd
+Z23 F/home/isa34_2024_2025/lab1_24-25/material/src/data_sink.vhd
+l0
+R20
+V8jbSFz@mJTMjGBGf;jZXl3
+!s100 C[>Bm0_=jE7[@PCJN4U5@1
+R9
+32
+R10
+!i10b 1
+R11
+R12
+R13
+!i113 0
+R14
+R15
+Abeh
+R17
+R3
+R4
+R5
+R6
+DEx4 work 9 data_sink 0 22 8jbSFz@mJTMjGBGf;jZXl3
+!i122 0
+l22
+L20 32
+V;W>1BAf]ST?B@CEz6I=Gc2
+!s100 gM:kV@omb68l:QBzT6hiH1
+R9
+32
+R10
+!i10b 1
+R11
+R12
+R13
+!i113 0
+R14
+R15
+Efir_filter
+Z24 w1731360644
+Z25 DPx4 work 7 mytypes 0 22 ]b@_SR^8K:_ln6]E;JO3k3
+R17
+R4
+R3
+Z26 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+R5
+R6
+!i122 0
+R0
+Z27 8/home/isa34_2024_2025/lab1_24-25/material/src/myfir.vhd
+Z28 F/home/isa34_2024_2025/lab1_24-25/material/src/myfir.vhd
+l0
+L11 1
+VW3YSkoM6JYD@n<8KJljT[1
+!s100 ebHP1gW`6S8a3=DE1VeOn3
+R9
+32
+R10
+!i10b 1
+R11
+R12
+R13
+!i113 0
+R14
+R15
+Aarch_fir_filter
+R25
+R17
+R4
+R3
+R26
+R5
+R6
+DEx4 work 10 fir_filter 0 22 W3YSkoM6JYD@n<8KJljT[1
+!i122 0
+l64
+L37 147
+V0Omz6MF5m8J6mZ_RZ;2b81
+!s100 >STeBR=o@C:[n6]aK77GJ1
+R9
+32
+R10
+!i10b 1
+R11
+R12
+R13
+!i113 0
+R14
+R15
+Pmytypes
+R26
+R4
+R3
+R5
+R6
+!i122 0
+Z29 w1731325166
+R0
+Z30 8/home/isa34_2024_2025/lab1_24-25/material/src/mytypes.vhd
+Z31 F/home/isa34_2024_2025/lab1_24-25/material/src/mytypes.vhd
+l0
+L6 1
+V]b@_SR^8K:_ln6]E;JO3k3
+!s100 ]kU^KmS:RfNIX?BCS2_E>0
+R9
+32
+b1
+R10
+!i10b 1
+R11
+R12
+R13
+!i113 0
+R14
+R15
+Bbody
+R25
+R26
+R4
+R3
+R5
+R6
+!i122 0
+l0
+R20
+VIQ:44X]mF@hfW?W^MhUh:0
+!s100 =7MYF`:YgYVg?Ri4<<3NE2
+R9
+32
+R10
+!i10b 1
+R11
+R12
+R13
+!i113 0
+R14
+R15
+Enb_register
+Z32 w1731104965
+R26
+R5
+R6
+!i122 0
+R0
+Z33 8/home/isa34_2024_2025/lab1_24-25/material/src/nb_register.vhd
+Z34 F/home/isa34_2024_2025/lab1_24-25/material/src/nb_register.vhd
+l0
+L5 1
+VjT=Fjcm8FS?58z25>BPC:2
+!s100 c`d@>]fF>[=iBQ;ObBF@I1
+R9
+32
+R10
+!i10b 1
+R11
+R12
+R13
+!i113 0
+R14
+R15
+Aarch_nb_register
+R26
+R5
+R6
+DEx4 work 11 nb_register 0 22 jT=Fjcm8FS?58z25>BPC:2
+!i122 0
+l17
+L16 13
+VURG0Q[R`7LV8d0=ZK33:E3
+!s100 feIZB=fFh5CYPECWc1Bl@3
+R9
+32
+R10
+!i10b 1
+R11
+R12
+R13
+!i113 0
+R14
+R15
+vtb_fir
+R10
+!i10b 1
+!s100 @<5iMb@@fmlZ>f>b`^oWf1
+!s11b Dg1SIo80bB@j0V0VzS_@n1
+IfC_HY9n^fEheG7YYNTm073
+R0
+w1731361251
+8/home/isa34_2024_2025/lab1_24-25/material/tb/tb_fir.v
+F/home/isa34_2024_2025/lab1_24-25/material/tb/tb_fir.v
+!i122 1
+L0 3 60
+VDg1SIo80bB@j0V0VzS_@n1
+OL;L;2020.4;71
+r1
+!s85 0
+31
+!s108 1731362576.000000
+!s107 /home/isa34_2024_2025/lab1_24-25/material/tb/tb_fir.v|
+!s90 -work|work|/home/isa34_2024_2025/lab1_24-25/material/tb/tb_fir.v|
+!i113 0
+o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R1

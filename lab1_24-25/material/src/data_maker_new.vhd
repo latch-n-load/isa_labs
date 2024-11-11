@@ -9,7 +9,7 @@ use std.textio.all;
 
 entity data_maker is
   generic (
-    NBIT : integer := 16);
+    NBIT : integer := 13);
   port (
     CLK     : in  std_logic;
     RST_n   : in  std_logic;
@@ -65,7 +65,7 @@ begin  -- beh
         if (valid = '1') then
           readline(fp_in, line_in);
           read(line_in, x);
-          DOUT <= conv_std_logic_vector(x, 16) after tco;
+          DOUT <= conv_std_logic_vector(x, NBIT) after tco;
           VOUT <= '1' after tco;
           sEndSim <= '0' after tco;          
         else
