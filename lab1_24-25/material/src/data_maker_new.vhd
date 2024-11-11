@@ -19,8 +19,11 @@ entity data_maker is
     B1      : out std_logic_vector(NBIT-1 downto 0);
     B2      : out std_logic_vector(NBIT-1 downto 0);
     B3      : out std_logic_vector(NBIT-1 downto 0);
-    A1      : out std_logic_vector(NBIT-1 downto 0);
-    A2      : out std_logic_vector(NBIT-1 downto 0);
+    B4      : out std_logic_vector(NBIT-1 downto 0);
+    B5      : out std_logic_vector(NBIT-1 downto 0);
+    B6      : out std_logic_vector(NBIT-1 downto 0);
+    B7      : out std_logic_vector(NBIT-1 downto 0);
+    B8      : out std_logic_vector(NBIT-1 downto 0);
     END_SIM : out std_logic);
 end data_maker;
 
@@ -42,8 +45,11 @@ begin  -- beh
   B1 <= conv_std_logic_vector(1571, NBIT);
   B2 <= conv_std_logic_vector(5374, NBIT);
   B3 <= conv_std_logic_vector(9151, NBIT);
-  A1 <= conv_std_logic_vector(-711, NBIT);
-  A2 <= conv_std_logic_vector(115, NBIT);
+  B4 <= conv_std_logic_vector(-711, NBIT);
+  B5 <= conv_std_logic_vector(115, NBIT);
+  B6 <= conv_std_logic_vector(115, NBIT);
+  B7 <= conv_std_logic_vector(115, NBIT);
+  B8 <= conv_std_logic_vector(115, NBIT);
 
   process (CLK, RST_n)
     file fp_in : text open READ_MODE is "./samples.txt";
