@@ -36,38 +36,39 @@ end fir_filter;
 
 architecture arch_fir_filter of fir_filter is 
 
-component nb_register is
-    generic (
-        NB: integer := 13);
-    port (
-        CLK : in std_logic;
-        RST_n : in std_logic;
-        EN : in std_logic;
-        D : in std_logic_vector (NB-1 downto 0);
-        Q: out std_logic_vector (NB-1 downto 0));
-end component nb_register;
+    component nb_register is
+        generic (
+            NB: integer := 13);
+        port (
+            CLK : in std_logic;
+            RST_n : in std_logic;
+            EN : in std_logic;
+            D : in signed (NB-1 downto 0);
+            Q: out signed (NB-1 downto 0));
+    end component nb_register;
 
--- Declare Signals
-type REG_DATA_ARRAY is array (0 to N) of std_logic_vector(NB-1 downto 0);
-signal SHIFT_DATA_SG : REG_DATA_ARRAY;
--- signal SHIFT_DATA_SG: array (0 to N) of std_logic_vector (NB-1 downto 0); -- signal bw shift registers' Q -> D
-signal PROD0_SG, PROD1_SG, PROD2_SG, PROD3_SG, PROD4_SG, PROD5_SG, PROD6_SG, PROD7_SG, PROD8_SG : signed (2*NB-1 downto 0);
-signal PROD0_SHIFT_SG, PROD1_SHIFT_SG, PROD2_SHIFT_SG, PROD3_SHIFT_SG, PROD4_SHIFT_SG, PROD5_SHIFT_SG, PROD6_SHIFT_SG, PROD7_SHIFT_SG, PROD8_SHIFT_SG : signed (2*NB-SHAMT-1 downto 0);
-signal SUM0_SG, SUM1_SG, SUM2_SG, SUM3_SG, SUM4_SG, SUM5_SG, SUM6_SG, SUM7_SG : signed (NB+1-1 downto 0);
--- signal VIN;
+    -- Declare Signals
+    signal DOUT_SG : signed (NB downto 0); -- Signed Output Samples
 
--- change the state names to match the state diagram
-type state is (RESET, IDLE, DATA_CYCLE1, DATA_CYCLE2, LAST_DATA1);
-signal present_state : state;
-signal EN_REG_1, EN_OUT_REG_SG, EN_SHIFT, RST_n_SG, EN_IN_REG_SG: std_logic;
+    type SHIFT_DATA_ARRAY is array (0 to N) of signed (NB-1 downto 0);
+    signal SHIFT_DATA_SG : SHIFT_DATA_ARRAY;
 
-BEGIN 
+    signal PROD0_SG, PROD1_SG, PROD2_SG, PROD3_SG, PROD4_SG, PROD5_SG, PROD6_SG, PROD7_SG, PROD8_SG : signed (2*NB-1 downto 0);
+    signal PROD0_SHIFT_SG, PROD1_SHIFT_SG, PROD2_SHIFT_SG, PROD3_SHIFT_SG, PROD4_SHIFT_SG, PROD5_SHIFT_SG, PROD6_SHIFT_SG, PROD7_SHIFT_SG, PROD8_SHIFT_SG : signed (NB downto 0);
+    signal SUM0_SG, SUM1_SG, SUM2_SG, SUM3_SG, SUM4_SG, SUM5_SG, SUM6_SG, SUM7_SG : signed (NB+1-1 downto 0);
+
+    -- change the state names to match the state diagram
+    type state is (RESET, IDLE, DATA_CYCLE1, DATA_CYCLE2, LAST_DATA1);
+    signal present_state : state;
+    signal EN_REG_1, EN_OUT_REG_SG, EN_SHIFT, RST_n_SG, EN_IN_REG_SG: std_logic;
+
+begin 
 
     -- Instantiate input register
-    -- Acquires from DIN and send to shift_register 0
+    -- Acquire from DIN and send to shift_register 0
     in_register: nb_register
     generic map (NB => NB)
-    port map (CLK => CLK, RST_n => RST_n_SG, EN => EN_IN_REG_SG, D => DIN, Q => SHIFT_DATA_SG(0));
+    port map (CLK => CLK, RST_n => RST_n_SG, EN => EN_IN_REG_SG, D => signed(DIN), Q => SHIFT_DATA_SG(0));
 
     -- Instantiate (N) shift registers.
     gen_shift_registers: for i in 0 to N-1 generate
@@ -77,56 +78,70 @@ BEGIN
     end generate gen_shift_registers;
 
     -- Instantiate output register
-    -- Acquires data from final Adder and send to DOUT
+    -- Acquire data from final Adder and send to DOUT
     out_register: nb_register
     generic map (NB => NB+1) -- 
-    port map (CLK => CLK, RST_n => RST_n_SG, EN => EN_OUT_REG_SG, D => std_logic_vector(SUM7_SG) , Q => DOUT);
+    port map (CLK => CLK, RST_n => RST_n_SG, EN => EN_OUT_REG_SG, D => SUM7_SG, Q => DOUT_SG);
+    DOUT <= std_logic_vector(DOUT_SG);
 
     -- Get Products * doesn't require operand resizing
-    PROD0_SG <= signed (B0 * SHIFT_DATA_SG(0));
-    PROD1_SG <= signed (B1 * SHIFT_DATA_SG(1));
-    PROD2_SG <= signed (B2 * SHIFT_DATA_SG(2));
-    PROD3_SG <= signed (B3 * SHIFT_DATA_SG(3));
-    PROD4_SG <= signed (B4 * SHIFT_DATA_SG(4));
-    PROD5_SG <= signed (B5 * SHIFT_DATA_SG(5));
-    PROD6_SG <= signed (B6 * SHIFT_DATA_SG(6));
-    PROD7_SG <= signed (B7 * SHIFT_DATA_SG(7));
-    PROD8_SG <= signed (B8 * SHIFT_DATA_SG(8));
+    PROD0_SG <= signed (B0) * SHIFT_DATA_SG(0);
+    PROD1_SG <= signed (B1) * SHIFT_DATA_SG(1);
+    PROD2_SG <= signed (B2) * SHIFT_DATA_SG(2);
+    PROD3_SG <= signed (B3) * SHIFT_DATA_SG(3);
+    PROD4_SG <= signed (B4) * SHIFT_DATA_SG(4);
+    PROD5_SG <= signed (B5) * SHIFT_DATA_SG(5);
+    PROD6_SG <= signed (B6) * SHIFT_DATA_SG(6);
+    PROD7_SG <= signed (B7) * SHIFT_DATA_SG(7);
+    PROD8_SG <= signed (B8) * SHIFT_DATA_SG(8);
 
     -- Shift Products
-    -- ((sx[i] * bi[i]) >> SHAMT) << (SHAMT - NB + 1);
-
-    ----------- Solution 1: 2 Shifts, size of Y is difficult to determine parameterically) -------------------------
-    -- PROD0_SHIFT_SG(NB downto SHMAT-NB+1) <= PROD0_SG (2NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    -- PROD0_SHIFT_SG(SHMAT-NB downto 0) <= (others => '0') -- left shift 0000 in 4LSB.
-    ----------------------------------------------------------------------------------------------------------------
-
-    ----------- Solution 2: 1 Shift, Adding 9 shifted values brings Y to right size --------------------------------
-    PROD0_SHIFT_SG <= PROD0_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    PROD1_SHIFT_SG <= PROD1_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    PROD2_SHIFT_SG <= PROD2_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    PROD3_SHIFT_SG <= PROD3_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    PROD4_SHIFT_SG <= PROD4_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    PROD5_SHIFT_SG <= PROD5_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    PROD6_SHIFT_SG <= PROD6_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    PROD7_SHIFT_SG <= PROD7_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
-    PROD8_SHIFT_SG <= PROD8_SG (2*NB-1 downto SHAMT); -- bits 25 to 16 connected (BW = 10b)
+    -- ((sx[i] * bi[i]) >> SHAMT) << (SHAMT - NB + 1); 
+    -------------------- Shift 1, get 10b MSB from 26b keeping THD < -40dB _------------
+    -------------------- Shift 2, amplification to match Matlab result ----------------
+    PROD0_SHIFT_SG (NB downto SHAMT-NB+1) <= PROD0_SG (2*NB-1 downto SHAMT); -- bits 14...4 connected with 25..16  
+    PROD0_SHIFT_SG (SHAMT-NB downto 0) <= (others => '0'); -- bits 3...0 connected with 0 
+    PROD1_SHIFT_SG (NB downto SHAMT-NB+1) <= PROD1_SG (2*NB-1 downto SHAMT); -- bits 14...4 connected with 25..16  
+    PROD1_SHIFT_SG (SHAMT-NB downto 0) <= (others => '0'); -- bits 3...0 connected with 0 
+    PROD2_SHIFT_SG (NB downto SHAMT-NB+1) <= PROD2_SG (2*NB-1 downto SHAMT); -- bits 14...4 connected with 25..16  
+    PROD2_SHIFT_SG (SHAMT-NB downto 0) <= (others => '0'); -- bits 3...0 connected with 0 
+    PROD3_SHIFT_SG (NB downto SHAMT-NB+1) <= PROD3_SG (2*NB-1 downto SHAMT); -- bits 14...4 connected with 25..16  
+    PROD3_SHIFT_SG (SHAMT-NB downto 0) <= (others => '0'); -- bits 3...0 connected with 0 
+    PROD4_SHIFT_SG (NB downto SHAMT-NB+1) <= PROD4_SG (2*NB-1 downto SHAMT); -- bits 14...4 connected with 25..16  
+    PROD4_SHIFT_SG (SHAMT-NB downto 0) <= (others => '0'); -- bits 3...0 connected with 0 
+    PROD5_SHIFT_SG (NB downto SHAMT-NB+1) <= PROD5_SG (2*NB-1 downto SHAMT); -- bits 14...4 connected with 25..16  
+    PROD5_SHIFT_SG (SHAMT-NB downto 0) <= (others => '0'); -- bits 3...0 connected with 0 
+    PROD6_SHIFT_SG (NB downto SHAMT-NB+1) <= PROD6_SG (2*NB-1 downto SHAMT); -- bits 14...4 connected with 25..16  
+    PROD6_SHIFT_SG (SHAMT-NB downto 0) <= (others => '0'); -- bits 3...0 connected with 0 
+    PROD7_SHIFT_SG (NB downto SHAMT-NB+1) <= PROD7_SG (2*NB-1 downto SHAMT); -- bits 14...4 connected with 25..16  
+    PROD7_SHIFT_SG (SHAMT-NB downto 0) <= (others => '0'); -- bits 3...0 connected with 0 
+    PROD8_SHIFT_SG (NB downto SHAMT-NB+1) <= PROD8_SG (2*NB-1 downto SHAMT); -- bits 14...4 connected with 25..16  
+    PROD8_SHIFT_SG (SHAMT-NB downto 0) <= (others => '0'); -- bits 3...0 connected with 0 
 
     -- Get Sums, resize products to fit NB+1 bits
-    SUM0_SG <= resize (PROD0_SHIFT_SG, NB+1) + resize (PROD1_SHIFT_SG, NB+1); -- 9..0 connected to sum of shifted products
+    SUM0_SG <= PROD0_SHIFT_SG + PROD1_SHIFT_SG; -- 9..0 connected to sum of shifted products
     -- SUM0_SG (NB downto 2*NB-SHAMT) <= (others => '0'); -- 14..11 connected to 0
-    SUM1_SG <= SUM0_SG + resize(PROD2_SHIFT_SG, NB+1);
-    SUM2_SG <= SUM1_SG + resize(PROD3_SHIFT_SG, NB+1);
-    SUM3_SG <= SUM2_SG + resize(PROD4_SHIFT_SG, NB+1);
-    SUM4_SG <= SUM3_SG + resize(PROD5_SHIFT_SG, NB+1);
-    SUM5_SG <= SUM4_SG + resize(PROD6_SHIFT_SG, NB+1);
-    SUM6_SG <= SUM5_SG + resize(PROD7_SHIFT_SG, NB+1);
-    SUM7_SG <= SUM6_SG + resize(PROD8_SHIFT_SG, NB+1);
+    SUM1_SG <= SUM0_SG + PROD2_SHIFT_SG;
+    SUM2_SG <= SUM1_SG + PROD3_SHIFT_SG;
+    SUM3_SG <= SUM2_SG + PROD4_SHIFT_SG;
+    SUM4_SG <= SUM3_SG + PROD5_SHIFT_SG;
+    SUM5_SG <= SUM4_SG + PROD6_SHIFT_SG;
+    SUM6_SG <= SUM5_SG + PROD7_SHIFT_SG;
+    SUM7_SG <= SUM6_SG + PROD8_SHIFT_SG;
 
     -- adders: for i in 0 to N-1 generate
     --     sum(i) <= mult(i)(NB-1 downto 0) + mult(i+1)(NB-1 downto 0);
     -- end generate adders;
-       
+    ------------------------ DEBUG ------------------------------
+    -- debug_proc: process(clk, RST_n, VIN)
+    -- begin
+    --     if rising_edge(clk) then
+    --         -- report "B0 = " & integer'image (to_integer(signed (B0)));
+    --         report "SHIFT_DATA_SG(0) = " & integer(SHIFT_DATA_SG(0));
+    --         report "PROD0_SG = " & integer(PROD0_SG);
+    --     end if;
+    -- end process;
+    ------------------------ DEBUG ------------------------------
     state_process: PROCESS (CLK, RST_n, VIN)
     BEGIN 
         IF (RST_n = '0') THEN 

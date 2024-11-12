@@ -35,16 +35,19 @@ int myfilter(int x)
   y = 0; // clear and recalculate y everytime new sample is acquired
   // Current value of y is the sum of ALL updated (NT) values of b*x
   for (i = 0; i < NT; i++){
+
+    printf("initial y = %i\n", y); // debug
+
     y += ((sx[i] * bi[i]) >> SHAMT) << (SHAMT - NB + 1);
-    // printf("y(%i) = sx[%i] (%i) * bi[%i] (%i) >> SHAMT (%i) << (SHAMT- NB + 1) (%i)\n", y, i, sx[i], i, bi[i], SHAMT,SHAMT-NB+1);
-    // printf("\t %i * %i=%i >> %i = %i", sx[i], bi[i], sx[i] * bi[i], SHAMT, (sx[i] * bi[i]) >> SHAMT);
+    // debug ----------------------------------------------------
+    printf("y(%i) = sx[%i] (%i) * bi[%i] (%i) >> SHAMT (%i) << (SHAMT- NB + 1) (%i)\n", y, i, sx[i], i, bi[i], SHAMT,SHAMT-NB+1);
+    printf("\t %i * %i=%i >> %i = %i\n", sx[i], bi[i], sx[i] * bi[i], SHAMT, (sx[i] * bi[i]) >> SHAMT);
     // printf("y[%i]=%i ", i, ((sx[i] * bi[i]) >> SHAMT) << (SHAMT - NB + 1));
     if (i == NT-1) printf ("\n");
+
+    // debug ----------------------------------------------------------------
   }
-  // printf ("y[n] = %i\n", y);
   return y;
-  
-  // printf("y(%i) = sx[%i] (%i) * bi[%i] (%i) >> SHAMT (%i) << (SHAMT(%i) - NB(%i) + 1)\n", y, i, sx[i], i, bi[i], SHAMT, SHAMT, NB);
 }
 
 int main(int argc, char **argv)

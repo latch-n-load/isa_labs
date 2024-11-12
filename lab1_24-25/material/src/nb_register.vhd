@@ -9,8 +9,8 @@ entity nb_register is
         CLK : in std_logic;
         RST_n : in std_logic;
         EN : in std_logic;
-        D : in std_logic_vector (NB-1 downto 0);
-        Q: out std_logic_vector (NB-1 downto 0));
+        D : in signed (NB-1 downto 0);
+        Q: out signed (NB-1 downto 0));
 end nb_register;
 
 architecture arch_nb_register of nb_register is

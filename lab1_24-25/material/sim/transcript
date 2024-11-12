@@ -13,7 +13,7 @@
 # //  18 U.S.C. Section 1905.
 # //
 # vsim work.tb_fir -t ns -voptargs="+acc" -do "/home/isa34_2024_2025/lab1_24-25/material/vsim.tcl" 
-# Start time: 23:03:16 on Nov 11,2024
+# Start time: 22:37:47 on Nov 12,2024
 # ** Note: (vsim-3812) Design is being optimized...
 # ** Note: (vopt-143) Recognized 1 FSM in architecture body "fir_filter(arch_fir_filter)".
 # Loading work.tb_fir(fast)
@@ -32,377 +32,858 @@
 # Loading work.nb_register(arch_nb_register)#2
 # Loading work.data_sink(beh)#1
 # do /home/isa34_2024_2025/lab1_24-25/material/vsim.tcl
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 0  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 1  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 1  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 1  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 1  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 1  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 1  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 1  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 1  Instance: /tb_fir/UUT
-# ** Warning: There is an 'U'|'X'|'W'|'Z'|'-' in an arithmetic operand, the result will be 'X'(es).
-#    Time: 0 ns  Iteration: 1  Instance: /tb_fir/UUT
-# ** Error: Results are different: index=1 c=-16 HDL=285
-#    Time: 750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=2 c=-32 HDL=188
-#    Time: 850 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=3 c=96 HDL=192
-#    Time: 950 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=4 c=496 HDL=737
-#    Time: 1050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=5 c=784 HDL=579
-#    Time: 1150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=6 c=1040 HDL=559
+run 10 ms
+# ** Error: Results are different: index=6 c=1040 HDL=1056
 #    Time: 1450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=7 c=1600 HDL=428
+# ** Error: Results are different: index=7 c=1600 HDL=1632
 #    Time: 1550 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=8 c=1920 HDL=616
+# ** Error: Results are different: index=8 c=1920 HDL=1888
 #    Time: 1650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=9 c=1856 HDL=589
+# ** Error: Results are different: index=9 c=1856 HDL=1456
 #    Time: 1750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=10 c=1920 HDL=97
+# ** Error: Results are different: index=10 c=1920 HDL=960
 #    Time: 1850 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=11 c=1600 HDL=740
+# ** Error: Results are different: index=11 c=1600 HDL=848
 #    Time: 1950 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=12 c=1040 HDL=401
+# ** Error: Results are different: index=12 c=1040 HDL=656
 #    Time: 2650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=13 c=640 HDL=-244
+# ** Error: Results are different: index=13 c=640 HDL=-32
 #    Time: 3250 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=14 c=-64 HDL=-28
+# ** Error: Results are different: index=14 c=-64 HDL=-752
 #    Time: 3350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=15 c=-752 HDL=20
+# ** Error: Results are different: index=15 c=-752 HDL=-1152
 #    Time: 3850 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=16 c=-1152 HDL=240
+# ** Error: Results are different: index=16 c=-1152 HDL=-1728
 #    Time: 4450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=17 c=-1712 HDL=-247
+# ** Error: Results are different: index=17 c=-1712 HDL=-2048
 #    Time: 4550 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=18 c=-2032 HDL=-307
+# ** Error: Results are different: index=18 c=-2032 HDL=-1792
 #    Time: 4650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=19 c=-1984 HDL=250
+# ** Error: Results are different: index=19 c=-1984 HDL=-1408
 #    Time: 4750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=20 c=-2032 HDL=-276
+# ** Error: Results are different: index=20 c=-2032 HDL=-1200
 #    Time: 5050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=21 c=-1712 HDL=108
+# ** Error: Results are different: index=21 c=-1712 HDL=-832
 #    Time: 5450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=22 c=-1168 HDL=252
+# ** Error: Results are different: index=22 c=-1168 HDL=-48
 #    Time: 5750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=23 c=-768 HDL=429
+# ** Error: Results are different: index=23 c=-768 HDL=656
 #    Time: 6050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=24 c=-80 HDL=766
+# ** Error: Results are different: index=24 c=-80 HDL=832
 #    Time: 6150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=25 c=624 HDL=89
+# ** Error: Results are different: index=25 c=624 HDL=960
 #    Time: 6250 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=26 c=1024 HDL=296
+# ** Error: Results are different: index=26 c=1024 HDL=1472
 #    Time: 6650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=27 c=1600 HDL=35
+# ** Error: Results are different: index=27 c=1600 HDL=1920
 #    Time: 6950 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=28 c=1920 HDL=247
+# ** Error: Results are different: index=28 c=1920 HDL=1504
 #    Time: 7050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=29 c=1856 HDL=477
+# ** Error: Results are different: index=29 c=1856 HDL=288
 #    Time: 7150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=30 c=1920 HDL=139
+# ** Error: Results are different: index=30 c=1920 HDL=-720
 #    Time: 7250 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=31 c=1600 HDL=614
+# ** Error: Results are different: index=31 c=1600 HDL=-976
 #    Time: 7350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=32 c=1024 HDL=150
+# ** Error: Results are different: index=32 c=1024 HDL=-1168
 #    Time: 8050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=33 c=624 HDL=-42
+# ** Error: Results are different: index=33 c=624 HDL=-1728
 #    Time: 8150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=34 c=-80 HDL=-249
+# ** Error: Results are different: index=34 c=-80 HDL=-2000
 #    Time: 8250 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=35 c=-768 HDL=-293
+# ** Error: Results are different: index=35 c=-768 HDL=-1568
 #    Time: 8650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=36 c=-1168 HDL=272
+# ** Error: Results are different: index=36 c=-1168 HDL=-1072
 #    Time: 8950 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=37 c=-1712 HDL=-262
+# ** Error: Results are different: index=37 c=-1712 HDL=-976
 #    Time: 9250 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=38 c=-2032 HDL=110
+# ** Error: Results are different: index=38 c=-2032 HDL=-784
 #    Time: 9350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=39 c=-1984 HDL=359
+# ** Error: Results are different: index=39 c=-1984 HDL=-64
 #    Time: 9650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=40 c=-2032 HDL=429
+# ** Error: Results are different: index=40 c=-2032 HDL=656
 #    Time: 10050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=41 c=-1712 HDL=278
+# ** Error: Results are different: index=41 c=-1712 HDL=864
 #    Time: 10150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=42 c=-1168 HDL=-202
+# ** Error: Results are different: index=42 c=-1168 HDL=944
 #    Time: 10450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=43 c=-768 HDL=113
+# ** Error: Results are different: index=43 c=-768 HDL=1088
 #    Time: 10550 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=44 c=-80 HDL=173
+# ** Error: Results are different: index=44 c=-80 HDL=816
 #    Time: 10650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=45 c=624 HDL=128
+# ** Error: Results are different: index=45 c=624 HDL=144
 #    Time: 10950 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=46 c=1024 HDL=115
+run 10 ms
+# ** Error: Results are different: index=46 c=1024 HDL=-672
 #    Time: 11350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=47 c=1600 HDL=88
+# ** Error: Results are different: index=47 c=1600 HDL=-992
 #    Time: 11450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=48 c=1920 HDL=76
+# ** Error: Results are different: index=48 c=1920 HDL=-1184
 #    Time: 11950 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=49 c=1856 HDL=169
+# ** Error: Results are different: index=49 c=1856 HDL=-1408
 #    Time: 12250 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=50 c=1920 HDL=163
+# ** Error: Results are different: index=50 c=1920 HDL=-1632
 #    Time: 12350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=51 c=1600 HDL=527
+# ** Error: Results are different: index=51 c=1600 HDL=-1328
 #    Time: 12650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=52 c=1040 HDL=477
+# ** Error: Results are different: index=52 c=1040 HDL=-496
 #    Time: 12750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=53 c=640 HDL=68
+# ** Error: Results are different: index=53 c=640 HDL=704
 #    Time: 13050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=54 c=-64 HDL=101
+# ** Error: Results are different: index=54 c=-64 HDL=1728
 #    Time: 13150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=55 c=-752 HDL=520
+# ** Error: Results are different: index=55 c=-752 HDL=2304
 #    Time: 13450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=56 c=-1152 HDL=795
+# ** Error: Results are different: index=56 c=-1152 HDL=2080
 #    Time: 13850 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=57 c=-1712 HDL=397
+# ** Error: Results are different: index=57 c=-1712 HDL=1824
 #    Time: 14150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=58 c=-2032 HDL=503
+# ** Error: Results are different: index=58 c=-2032 HDL=2096
 #    Time: 14250 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=59 c=-1984 HDL=645
+# ** Error: Results are different: index=59 c=-1984 HDL=2160
 #    Time: 14350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=60 c=-2032 HDL=-91
+# ** Error: Results are different: index=60 c=-2032 HDL=1104
 #    Time: 14450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=61 c=-1712 HDL=216
+# ** Error: Results are different: index=61 c=-1712 HDL=-176
 #    Time: 14550 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=62 c=-1152 HDL=515
+# ** Error: Results are different: index=62 c=-1152 HDL=-1072
 #    Time: 14650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=63 c=-752 HDL=143
+# ** Error: Results are different: index=63 c=-752 HDL=-1744
 #    Time: 15350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=64 c=-64 HDL=35
+# ** Error: Results are different: index=64 c=-64 HDL=-2048
 #    Time: 15950 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=65 c=640 HDL=-192
+# ** Error: Results are different: index=65 c=640 HDL=-1984
 #    Time: 16050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=66 c=1040 HDL=-254
+# ** Error: Results are different: index=66 c=1040 HDL=-2032
 #    Time: 16550 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=67 c=1600 HDL=-530
+# ** Error: Results are different: index=67 c=1600 HDL=-1696
 #    Time: 17150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=68 c=1920 HDL=43
+# ** Error: Results are different: index=68 c=1920 HDL=-1152
 #    Time: 17250 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=69 c=1856 HDL=614
+# ** Error: Results are different: index=69 c=1856 HDL=-976
 #    Time: 17350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=70 c=1920 HDL=139
+# ** Error: Results are different: index=70 c=1920 HDL=-720
 #    Time: 17450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=71 c=1600 HDL=584
+# ** Error: Results are different: index=71 c=1600 HDL=272
 #    Time: 17750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=72 c=1040 HDL=735
+# ** Error: Results are different: index=72 c=1040 HDL=1472
 #    Time: 18150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=73 c=640 HDL=422
+# ** Error: Results are different: index=73 c=640 HDL=1936
 #    Time: 18450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=74 c=-64 HDL=294
+# ** Error: Results are different: index=74 c=-64 HDL=1856
 #    Time: 18750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=75 c=-752 HDL=25
+# ** Error: Results are different: index=75 c=-752 HDL=2112
 #    Time: 18850 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=76 c=-1152 HDL=650
+# ** Error: Results are different: index=76 c=-1152 HDL=2288
 #    Time: 18950 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=77 c=-1712 HDL=347
+# ** Error: Results are different: index=77 c=-1712 HDL=1520
 #    Time: 19350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=78 c=-2032 HDL=343
+# ** Error: Results are different: index=78 c=-2032 HDL=96
 #    Time: 19650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=79 c=-1984 HDL=599
+# ** Error: Results are different: index=79 c=-1984 HDL=-880
 #    Time: 19750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=80 c=-2032 HDL=105
+# ** Error: Results are different: index=80 c=-2032 HDL=-1216
 #    Time: 19850 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=81 c=-1712 HDL=250
+# ** Error: Results are different: index=81 c=-1712 HDL=-1408
 #    Time: 19950 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=82 c=-1168 HDL=-307
+# ** Error: Results are different: index=82 c=-1168 HDL=-1792
 #    Time: 20050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=83 c=-768 HDL=38
+# ** Error: Results are different: index=83 c=-768 HDL=-2064
 #    Time: 20750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=84 c=-80 HDL=143
+# ** Error: Results are different: index=84 c=-80 HDL=-1744
 #    Time: 20850 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=85 c=624 HDL=24
+# ** Error: Results are different: index=85 c=624 HDL=-1024
 #    Time: 20950 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=86 c=1024 HDL=517
+run 10 ms
+# ** Error: Results are different: index=86 c=1024 HDL=-352
 #    Time: 21350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=87 c=1600 HDL=-10
+# ** Error: Results are different: index=87 c=1600 HDL=224
 #    Time: 21650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=88 c=1920 HDL=487
+# ** Error: Results are different: index=88 c=1920 HDL=896
 #    Time: 21950 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=89 c=1856 HDL=716
+# ** Error: Results are different: index=89 c=1856 HDL=1600
 #    Time: 22050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=90 c=1920 HDL=714
+# ** Error: Results are different: index=90 c=1920 HDL=1904
 #    Time: 22350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=91 c=1600 HDL=298
+# ** Error: Results are different: index=91 c=1600 HDL=1840
 #    Time: 22750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=92 c=1024 HDL=122
+# ** Error: Results are different: index=92 c=1024 HDL=2112
 #    Time: 22850 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=93 c=624 HDL=538
+# ** Error: Results are different: index=93 c=624 HDL=2176
 #    Time: 23150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=94 c=-80 HDL=198
+# ** Error: Results are different: index=94 c=-80 HDL=1104
 #    Time: 23250 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=95 c=-768 HDL=217
+# ** Error: Results are different: index=95 c=-768 HDL=-240
 #    Time: 23350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=96 c=-1168 HDL=574
+# ** Error: Results are different: index=96 c=-1168 HDL=-1120
 #    Time: 23650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=97 c=-1712 HDL=545
+# ** Error: Results are different: index=97 c=-1712 HDL=-1456
 #    Time: 24050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=98 c=-2032 HDL=-129
+# ** Error: Results are different: index=98 c=-2032 HDL=-1616
 #    Time: 24150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=99 c=-1984 HDL=-120
+# ** Error: Results are different: index=99 c=-1984 HDL=-1408
 #    Time: 24650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=100 c=-2032 HDL=183
+# ** Error: Results are different: index=100 c=-2032 HDL=-1200
 #    Time: 24950 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=101 c=-1712 HDL=195
+# ** Error: Results are different: index=101 c=-1712 HDL=-1008
 #    Time: 25050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=102 c=-1168 HDL=118
+# ** Error: Results are different: index=102 c=-1168 HDL=-624
 #    Time: 25350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=103 c=-768 HDL=142
+# ** Error: Results are different: index=103 c=-768 HDL=368
 #    Time: 25450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=104 c=-80 HDL=194
+# ** Error: Results are different: index=104 c=-80 HDL=1152
 #    Time: 25750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=105 c=624 HDL=131
+# ** Error: Results are different: index=105 c=624 HDL=1312
 #    Time: 25850 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=106 c=1024 HDL=-191
+# ** Error: Results are different: index=106 c=1024 HDL=992
 #    Time: 26150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=107 c=1600 HDL=-22
+# ** Error: Results are different: index=107 c=1600 HDL=880
 #    Time: 26550 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=108 c=1920 HDL=306
+# ** Error: Results are different: index=108 c=1920 HDL=688
 #    Time: 26850 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=109 c=1856 HDL=64
+# ** Error: Results are different: index=109 c=1856 HDL=-208
 #    Time: 26950 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=110 c=1920 HDL=-250
+# ** Error: Results are different: index=110 c=1920 HDL=-1440
 #    Time: 27050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=111 c=1600 HDL=250
+# ** Error: Results are different: index=111 c=1600 HDL=-1776
 #    Time: 27150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=112 c=1040 HDL=304
+# ** Error: Results are different: index=112 c=1040 HDL=-1760
 #    Time: 27250 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=113 c=640 HDL=-344
+# ** Error: Results are different: index=113 c=640 HDL=-1968
 #    Time: 27350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=114 c=-64 HDL=-42
+# ** Error: Results are different: index=114 c=-64 HDL=-1728
 #    Time: 28050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=115 c=-752 HDL=153
+# ** Error: Results are different: index=115 c=-752 HDL=-1184
 #    Time: 28650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=116 c=-1152 HDL=107
+# ** Error: Results are different: index=116 c=-1152 HDL=-768
 #    Time: 28750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=117 c=-1712 HDL=355
+# ** Error: Results are different: index=117 c=-1712 HDL=-80
 #    Time: 29250 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=118 c=-2032 HDL=927
+# ** Error: Results are different: index=118 c=-2032 HDL=592
 #    Time: 29850 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=119 c=-1984 HDL=776
+# ** Error: Results are different: index=119 c=-1984 HDL=992
 #    Time: 29950 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=120 c=-2032 HDL=141
+# ** Error: Results are different: index=120 c=-2032 HDL=1792
 #    Time: 30050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=121 c=-1712 HDL=664
+# ** Error: Results are different: index=121 c=-1712 HDL=2720
 #    Time: 30150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=122 c=-1152 HDL=668
+# ** Error: Results are different: index=122 c=-1152 HDL=2720
 #    Time: 30450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=123 c=-752 HDL=149
+# ** Error: Results are different: index=123 c=-752 HDL=1792
 #    Time: 30850 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=124 c=-64 HDL=369
+quit -sim
+# End time: 22:40:49 on Nov 12,2024, Elapsed time: 0:03:02
+# Errors: 118, Warnings: 0
+do /home/isa34_2024_2025/lab1_24-25/material/vsim.tcl
+# ** Error: Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Error in macro /home/isa34_2024_2025/lab1_24-25/material/vsim.tcl line 10
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+# Unrecognized dataset prefix: sim
+#     while executing
+# "add wave -position insertpoint \
+# sim:/tb_fir/CLK_i\
+# sim:/tb_fir/RST_n_i\
+# sim:/tb_fir/RST_n_i\
+# sim:/tb_fir/VIN_i\
+# sim:/tb_fir/UUT/SHIFT_DATA_SG(0) sim:..."
+vsim -t ns -voptargs=+acc work.tb_fir
+# vsim -t ns -voptargs="+acc" work.tb_fir 
+# Start time: 22:43:02 on Nov 12,2024
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# Loading work.tb_fir(fast)
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.std_logic_arith(body)
+# Loading ieee.std_logic_unsigned(body)
+# Loading work.clk_gen(beh)#1
+# Loading ieee.std_logic_textio(body)
+# Loading work.data_maker(beh)#1
+# Loading ieee.numeric_std(body)
+# Loading work.mytypes(body)
+# Loading work.fir_filter(arch_fir_filter)#1
+# Loading work.nb_register(arch_nb_register)#1
+# Loading work.nb_register(arch_nb_register)#2
+# Loading work.data_sink(beh)#1
+do /home/isa34_2024_2025/lab1_24-25/material/vsim.tcl
+run 1 ms
+# ** Error: Results are different: index=6 c=1040 HDL=1056
+#    Time: 1450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=7 c=1600 HDL=1632
+#    Time: 1550 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=8 c=1920 HDL=1888
+#    Time: 1650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=9 c=1856 HDL=1456
+#    Time: 1750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=10 c=1920 HDL=960
+#    Time: 1850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=11 c=1600 HDL=848
+#    Time: 1950 us  Iteration: 2  Instance: /tb_fir/DS
+quit -sim
+# End time: 22:45:03 on Nov 12,2024, Elapsed time: 0:02:01
+# Errors: 6, Warnings: 0
+vsim -t ns -voptargs=+acc work.tb_fir
+# vsim -t ns -voptargs="+acc" work.tb_fir 
+# Start time: 22:45:16 on Nov 12,2024
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# Loading work.tb_fir(fast)
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.std_logic_arith(body)
+# Loading ieee.std_logic_unsigned(body)
+# Loading work.clk_gen(beh)#1
+# Loading ieee.std_logic_textio(body)
+# Loading work.data_maker(beh)#1
+# Loading ieee.numeric_std(body)
+# Loading work.mytypes(body)
+# Loading work.fir_filter(arch_fir_filter)#1
+# Loading work.nb_register(arch_nb_register)#1
+# Loading work.nb_register(arch_nb_register)#2
+# Loading work.data_sink(beh)#1
+do /home/isa34_2024_2025/lab1_24-25/material/vsim.tcl
+quit -sim
+# End time: 22:46:02 on Nov 12,2024, Elapsed time: 0:00:46
+# Errors: 0, Warnings: 0
+vsim -t ns -voptargs=+acc work.tb_fir
+# vsim -t ns -voptargs="+acc" work.tb_fir 
+# Start time: 22:46:08 on Nov 12,2024
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# Loading work.tb_fir(fast)
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.std_logic_arith(body)
+# Loading ieee.std_logic_unsigned(body)
+# Loading work.clk_gen(beh)#1
+# Loading ieee.std_logic_textio(body)
+# Loading work.data_maker(beh)#1
+# Loading ieee.numeric_std(body)
+# Loading work.mytypes(body)
+# Loading work.fir_filter(arch_fir_filter)#1
+# Loading work.nb_register(arch_nb_register)#1
+# Loading work.nb_register(arch_nb_register)#2
+# Loading work.data_sink(beh)#1
+do /home/isa34_2024_2025/lab1_24-25/material/vsim.tcl
+# ** Error: Results are different: index=6 c=1040 HDL=1056
+#    Time: 1450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=7 c=1600 HDL=1632
+#    Time: 1550 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=8 c=1920 HDL=1888
+#    Time: 1650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=9 c=1856 HDL=1456
+#    Time: 1750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=10 c=1920 HDL=960
+#    Time: 1850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=11 c=1600 HDL=848
+#    Time: 1950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=12 c=1040 HDL=656
+#    Time: 2650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=13 c=640 HDL=-32
+#    Time: 3250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=14 c=-64 HDL=-752
+#    Time: 3350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=15 c=-752 HDL=-1152
+#    Time: 3850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=16 c=-1152 HDL=-1728
+#    Time: 4450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=17 c=-1712 HDL=-2048
+#    Time: 4550 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=18 c=-2032 HDL=-1792
+#    Time: 4650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=19 c=-1984 HDL=-1408
+#    Time: 4750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=20 c=-2032 HDL=-1200
+#    Time: 5050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=21 c=-1712 HDL=-832
+#    Time: 5450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=22 c=-1168 HDL=-48
+#    Time: 5750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=23 c=-768 HDL=656
+#    Time: 6050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=24 c=-80 HDL=832
+#    Time: 6150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=25 c=624 HDL=960
+#    Time: 6250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=26 c=1024 HDL=1472
+#    Time: 6650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=27 c=1600 HDL=1920
+#    Time: 6950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=28 c=1920 HDL=1504
+#    Time: 7050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=29 c=1856 HDL=288
+#    Time: 7150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=30 c=1920 HDL=-720
+#    Time: 7250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=31 c=1600 HDL=-976
+#    Time: 7350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=32 c=1024 HDL=-1168
+#    Time: 8050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=33 c=624 HDL=-1728
+#    Time: 8150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=34 c=-80 HDL=-2000
+#    Time: 8250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=35 c=-768 HDL=-1568
+#    Time: 8650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=36 c=-1168 HDL=-1072
+#    Time: 8950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=37 c=-1712 HDL=-976
+#    Time: 9250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=38 c=-2032 HDL=-784
+#    Time: 9350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=39 c=-1984 HDL=-64
+#    Time: 9650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=40 c=-2032 HDL=656
+#    Time: 10050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=41 c=-1712 HDL=864
+#    Time: 10150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=42 c=-1168 HDL=944
+#    Time: 10450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=43 c=-768 HDL=1088
+#    Time: 10550 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=44 c=-80 HDL=816
+#    Time: 10650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=45 c=624 HDL=144
+#    Time: 10950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=46 c=1024 HDL=-672
+#    Time: 11350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=47 c=1600 HDL=-992
+#    Time: 11450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=48 c=1920 HDL=-1184
+#    Time: 11950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=49 c=1856 HDL=-1408
+#    Time: 12250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=50 c=1920 HDL=-1632
+#    Time: 12350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=51 c=1600 HDL=-1328
+#    Time: 12650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=52 c=1040 HDL=-496
+#    Time: 12750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=53 c=640 HDL=704
+#    Time: 13050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=54 c=-64 HDL=1728
+#    Time: 13150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=55 c=-752 HDL=2304
+#    Time: 13450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=56 c=-1152 HDL=2080
+#    Time: 13850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=57 c=-1712 HDL=1824
+#    Time: 14150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=58 c=-2032 HDL=2096
+#    Time: 14250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=59 c=-1984 HDL=2160
+#    Time: 14350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=60 c=-2032 HDL=1104
+#    Time: 14450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=61 c=-1712 HDL=-176
+#    Time: 14550 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=62 c=-1152 HDL=-1072
+#    Time: 14650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=63 c=-752 HDL=-1744
+#    Time: 15350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=64 c=-64 HDL=-2048
+#    Time: 15950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=65 c=640 HDL=-1984
+#    Time: 16050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=66 c=1040 HDL=-2032
+#    Time: 16550 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=67 c=1600 HDL=-1696
+#    Time: 17150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=68 c=1920 HDL=-1152
+#    Time: 17250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=69 c=1856 HDL=-976
+#    Time: 17350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=70 c=1920 HDL=-720
+#    Time: 17450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=71 c=1600 HDL=272
+#    Time: 17750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=72 c=1040 HDL=1472
+#    Time: 18150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=73 c=640 HDL=1936
+#    Time: 18450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=74 c=-64 HDL=1856
+#    Time: 18750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=75 c=-752 HDL=2112
+#    Time: 18850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=76 c=-1152 HDL=2288
+#    Time: 18950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=77 c=-1712 HDL=1520
+#    Time: 19350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=78 c=-2032 HDL=96
+#    Time: 19650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=79 c=-1984 HDL=-880
+#    Time: 19750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=80 c=-2032 HDL=-1216
+#    Time: 19850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=81 c=-1712 HDL=-1408
+#    Time: 19950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=82 c=-1168 HDL=-1792
+#    Time: 20050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=83 c=-768 HDL=-2064
+#    Time: 20750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=84 c=-80 HDL=-1744
+#    Time: 20850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=85 c=624 HDL=-1024
+#    Time: 20950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=86 c=1024 HDL=-352
+#    Time: 21350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=87 c=1600 HDL=224
+#    Time: 21650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=88 c=1920 HDL=896
+#    Time: 21950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=89 c=1856 HDL=1600
+#    Time: 22050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=90 c=1920 HDL=1904
+#    Time: 22350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=91 c=1600 HDL=1840
+#    Time: 22750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=92 c=1024 HDL=2112
+#    Time: 22850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=93 c=624 HDL=2176
+#    Time: 23150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=94 c=-80 HDL=1104
+#    Time: 23250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=95 c=-768 HDL=-240
+#    Time: 23350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=96 c=-1168 HDL=-1120
+#    Time: 23650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=97 c=-1712 HDL=-1456
+#    Time: 24050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=98 c=-2032 HDL=-1616
+#    Time: 24150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=99 c=-1984 HDL=-1408
+#    Time: 24650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=100 c=-2032 HDL=-1200
+#    Time: 24950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=101 c=-1712 HDL=-1008
+#    Time: 25050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=102 c=-1168 HDL=-624
+#    Time: 25350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=103 c=-768 HDL=368
+#    Time: 25450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=104 c=-80 HDL=1152
+#    Time: 25750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=105 c=624 HDL=1312
+#    Time: 25850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=106 c=1024 HDL=992
+#    Time: 26150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=107 c=1600 HDL=880
+#    Time: 26550 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=108 c=1920 HDL=688
+#    Time: 26850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=109 c=1856 HDL=-208
+#    Time: 26950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=110 c=1920 HDL=-1440
+#    Time: 27050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=111 c=1600 HDL=-1776
+#    Time: 27150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=112 c=1040 HDL=-1760
+#    Time: 27250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=113 c=640 HDL=-1968
+#    Time: 27350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=114 c=-64 HDL=-1728
+#    Time: 28050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=115 c=-752 HDL=-1184
+#    Time: 28650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=116 c=-1152 HDL=-768
+#    Time: 28750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=117 c=-1712 HDL=-80
+#    Time: 29250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=118 c=-2032 HDL=592
+#    Time: 29850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=119 c=-1984 HDL=992
+#    Time: 29950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=120 c=-2032 HDL=1792
+#    Time: 30050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=121 c=-1712 HDL=2720
+#    Time: 30150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=122 c=-1152 HDL=2720
+#    Time: 30450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=123 c=-752 HDL=1792
+#    Time: 30850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=124 c=-64 HDL=1024
 #    Time: 31150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=125 c=640 HDL=301
+# ** Error: Results are different: index=125 c=640 HDL=656
 #    Time: 31450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=126 c=1040 HDL=453
+# ** Error: Results are different: index=126 c=1040 HDL=-224
 #    Time: 31550 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=127 c=1600 HDL=58
+# ** Error: Results are different: index=127 c=1600 HDL=-1632
 #    Time: 31650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=128 c=1920 HDL=210
+# ** Error: Results are different: index=128 c=1920 HDL=-2432
 #    Time: 32050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=129 c=1856 HDL=346
+# ** Error: Results are different: index=129 c=1856 HDL=-2240
 #    Time: 32350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=130 c=1920 HDL=-402
+# ** Error: Results are different: index=130 c=1920 HDL=-1760
 #    Time: 32450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=131 c=1600 HDL=-131
+# ** Error: Results are different: index=131 c=1600 HDL=-1392
 #    Time: 32550 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=132 c=1040 HDL=-276
+# ** Error: Results are different: index=132 c=1040 HDL=-1200
 #    Time: 32650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=133 c=640 HDL=108
+# ** Error: Results are different: index=133 c=640 HDL=-832
 #    Time: 32750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=134 c=-64 HDL=252
+# ** Error: Results are different: index=134 c=-64 HDL=-48
 #    Time: 33450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=135 c=-752 HDL=429
+# ** Error: Results are different: index=135 c=-752 HDL=656
 #    Time: 33550 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=136 c=-1152 HDL=766
+# ** Error: Results are different: index=136 c=-1152 HDL=832
 #    Time: 33650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=137 c=-1712 HDL=89
+# ** Error: Results are different: index=137 c=-1712 HDL=960
 #    Time: 34050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=138 c=-2032 HDL=585
+# ** Error: Results are different: index=138 c=-2032 HDL=1456
 #    Time: 34350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=139 c=-1984 HDL=612
+# ** Error: Results are different: index=139 c=-1984 HDL=1888
 #    Time: 34650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=140 c=-2032 HDL=131
+# ** Error: Results are different: index=140 c=-2032 HDL=1632
 #    Time: 34750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=141 c=-1712 HDL=4
+# ** Error: Results are different: index=141 c=-1712 HDL=1056
 #    Time: 35050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=142 c=-1168 HDL=440
+# ** Error: Results are different: index=142 c=-1168 HDL=656
 #    Time: 35450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=143 c=-768 HDL=663
+# ** Error: Results are different: index=143 c=-768 HDL=-256
 #    Time: 35550 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=144 c=-80 HDL=266
+# ** Error: Results are different: index=144 c=-80 HDL=-1472
 #    Time: 35850 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=145 c=624 HDL=279
+# ** Error: Results are different: index=145 c=624 HDL=-1808
 #    Time: 35950 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=146 c=1024 HDL=185
+# ** Error: Results are different: index=146 c=1024 HDL=-1568
 #    Time: 36050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=147 c=1600 HDL=-217
+# ** Error: Results are different: index=147 c=1600 HDL=-1328
 #    Time: 36350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=148 c=1920 HDL=-198
+# ** Error: Results are different: index=148 c=1920 HDL=-1184
 #    Time: 36750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=149 c=1856 HDL=587
+# ** Error: Results are different: index=149 c=1856 HDL=-1040
 #    Time: 36850 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=150 c=1920 HDL=613
+# ** Error: Results are different: index=150 c=1920 HDL=-736
 #    Time: 37350 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=151 c=1600 HDL=245
+# ** Error: Results are different: index=151 c=1600 HDL=288
 #    Time: 37650 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=152 c=1040 HDL=228
+# ** Error: Results are different: index=152 c=1040 HDL=1696
 #    Time: 37750 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=153 c=640 HDL=-79
+# ** Error: Results are different: index=153 c=640 HDL=2576
 #    Time: 38050 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=154 c=-64 HDL=-32
+# ** Error: Results are different: index=154 c=-64 HDL=2112
 #    Time: 38150 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=155 c=-752 HDL=297
+# ** Error: Results are different: index=155 c=-752 HDL=1120
 #    Time: 38450 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=156 c=-1152 HDL=278
+# ** Error: Results are different: index=156 c=-1152 HDL=256
 #    Time: 38550 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=157 c=-1712 HDL=624
+# ** Error: Results are different: index=157 c=-1712 HDL=-368
 #    Time: 38850 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=158 c=-2032 HDL=238
+# ** Error: Results are different: index=158 c=-2032 HDL=-1056
 #    Time: 39250 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=159 c=-1984 HDL=-131
+# ** Error: Results are different: index=159 c=-1984 HDL=-1744
 #    Time: 39550 us  Iteration: 2  Instance: /tb_fir/DS
-# ** Error: Results are different: index=160 c=-2032 HDL=-59
+# ** Error: Results are different: index=160 c=-2032 HDL=-1984
 #    Time: 39650 us  Iteration: 2  Instance: /tb_fir/DS
+quit -sim
+# End time: 22:47:11 on Nov 12,2024, Elapsed time: 0:01:03
+# Errors: 155, Warnings: 0
+vsim -t ns -voptargs=+acc work.tb_fir
+# vsim -t ns -voptargs="+acc" work.tb_fir 
+# Start time: 22:47:16 on Nov 12,2024
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# Loading work.tb_fir(fast)
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.std_logic_arith(body)
+# Loading ieee.std_logic_unsigned(body)
+# Loading work.clk_gen(beh)#1
+# Loading ieee.std_logic_textio(body)
+# Loading work.data_maker(beh)#1
+# Loading ieee.numeric_std(body)
+# Loading work.mytypes(body)
+# Loading work.fir_filter(arch_fir_filter)#1
+# Loading work.nb_register(arch_nb_register)#1
+# Loading work.nb_register(arch_nb_register)#2
+# Loading work.data_sink(beh)#1
+do /home/isa34_2024_2025/lab1_24-25/material/vsim.tcl
+# ** Error: Results are different: index=6 c=1040 HDL=1056
+#    Time: 1450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=7 c=1600 HDL=1632
+#    Time: 1550 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=8 c=1920 HDL=1888
+#    Time: 1650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=9 c=1856 HDL=1456
+#    Time: 1750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=10 c=1920 HDL=960
+#    Time: 1850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=11 c=1600 HDL=848
+#    Time: 1950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=12 c=1040 HDL=656
+#    Time: 2650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=13 c=640 HDL=-32
+#    Time: 3250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=14 c=-64 HDL=-752
+#    Time: 3350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=15 c=-752 HDL=-1152
+#    Time: 3850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=16 c=-1152 HDL=-1728
+#    Time: 4450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=17 c=-1712 HDL=-2048
+#    Time: 4550 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=18 c=-2032 HDL=-1792
+#    Time: 4650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=19 c=-1984 HDL=-1408
+#    Time: 4750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=20 c=-2032 HDL=-1200
+#    Time: 5050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=21 c=-1712 HDL=-832
+#    Time: 5450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=22 c=-1168 HDL=-48
+#    Time: 5750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=23 c=-768 HDL=656
+#    Time: 6050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=24 c=-80 HDL=832
+#    Time: 6150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=25 c=624 HDL=960
+#    Time: 6250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=26 c=1024 HDL=1472
+#    Time: 6650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=27 c=1600 HDL=1920
+#    Time: 6950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=28 c=1920 HDL=1504
+#    Time: 7050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=29 c=1856 HDL=288
+#    Time: 7150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=30 c=1920 HDL=-720
+#    Time: 7250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=31 c=1600 HDL=-976
+#    Time: 7350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=32 c=1024 HDL=-1168
+#    Time: 8050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=33 c=624 HDL=-1728
+#    Time: 8150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=34 c=-80 HDL=-2000
+#    Time: 8250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=35 c=-768 HDL=-1568
+#    Time: 8650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=36 c=-1168 HDL=-1072
+#    Time: 8950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=37 c=-1712 HDL=-976
+#    Time: 9250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=38 c=-2032 HDL=-784
+#    Time: 9350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=39 c=-1984 HDL=-64
+#    Time: 9650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=40 c=-2032 HDL=656
+#    Time: 10050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=41 c=-1712 HDL=864
+#    Time: 10150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=42 c=-1168 HDL=944
+#    Time: 10450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=43 c=-768 HDL=1088
+#    Time: 10550 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=44 c=-80 HDL=816
+#    Time: 10650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=45 c=624 HDL=144
+#    Time: 10950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=46 c=1024 HDL=-672
+#    Time: 11350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=47 c=1600 HDL=-992
+#    Time: 11450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=48 c=1920 HDL=-1184
+#    Time: 11950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=49 c=1856 HDL=-1408
+#    Time: 12250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=50 c=1920 HDL=-1632
+#    Time: 12350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=51 c=1600 HDL=-1328
+#    Time: 12650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=52 c=1040 HDL=-496
+#    Time: 12750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=53 c=640 HDL=704
+#    Time: 13050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=54 c=-64 HDL=1728
+#    Time: 13150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=55 c=-752 HDL=2304
+#    Time: 13450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=56 c=-1152 HDL=2080
+#    Time: 13850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=57 c=-1712 HDL=1824
+#    Time: 14150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=58 c=-2032 HDL=2096
+#    Time: 14250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=59 c=-1984 HDL=2160
+#    Time: 14350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=60 c=-2032 HDL=1104
+#    Time: 14450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=61 c=-1712 HDL=-176
+#    Time: 14550 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=62 c=-1152 HDL=-1072
+#    Time: 14650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=63 c=-752 HDL=-1744
+#    Time: 15350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=64 c=-64 HDL=-2048
+#    Time: 15950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=65 c=640 HDL=-1984
+#    Time: 16050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=66 c=1040 HDL=-2032
+#    Time: 16550 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=67 c=1600 HDL=-1696
+#    Time: 17150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=68 c=1920 HDL=-1152
+#    Time: 17250 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=69 c=1856 HDL=-976
+#    Time: 17350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=70 c=1920 HDL=-720
+#    Time: 17450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=71 c=1600 HDL=272
+#    Time: 17750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=72 c=1040 HDL=1472
+#    Time: 18150 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=73 c=640 HDL=1936
+#    Time: 18450 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=74 c=-64 HDL=1856
+#    Time: 18750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=75 c=-752 HDL=2112
+#    Time: 18850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=76 c=-1152 HDL=2288
+#    Time: 18950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=77 c=-1712 HDL=1520
+#    Time: 19350 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=78 c=-2032 HDL=96
+#    Time: 19650 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=79 c=-1984 HDL=-880
+#    Time: 19750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=80 c=-2032 HDL=-1216
+#    Time: 19850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=81 c=-1712 HDL=-1408
+#    Time: 19950 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=82 c=-1168 HDL=-1792
+#    Time: 20050 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=83 c=-768 HDL=-2064
+#    Time: 20750 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=84 c=-80 HDL=-1744
+#    Time: 20850 us  Iteration: 2  Instance: /tb_fir/DS
+# ** Error: Results are different: index=85 c=624 HDL=-1024
+#    Time: 20950 us  Iteration: 2  Instance: /tb_fir/DS
+# End time: 22:48:58 on Nov 12,2024, Elapsed time: 0:01:42
+# Errors: 80, Warnings: 0
