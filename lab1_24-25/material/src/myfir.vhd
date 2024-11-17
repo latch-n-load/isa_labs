@@ -58,9 +58,13 @@ architecture arch_fir_filter of fir_filter is
     signal SUM0_SG, SUM1_SG, SUM2_SG, SUM3_SG, SUM4_SG, SUM5_SG, SUM6_SG, SUM7_SG : signed (NB+1-1 downto 0);
 
     -- change the state names to match the state diagram
-    type state is (RESET, IDLE, DATA_CYCLE1, DATA_CYCLE2, LAST_DATA1);
-    signal present_state : state;
+    -- type state is (RESET, IDLE, DATA_CYCLE1, DATA_CYCLE2, LAST_DATA1); --DEBUG
+    -- signal CURRENT_STATE : state; --DEBUG
     signal EN_REG_1, EN_OUT_REG_SG, EN_SHIFT, RST_n_SG, EN_IN_REG_SG: std_logic;
+
+    -- FSM States
+    type STATE_TYPE is (RESET, IDLE, PROCESSING);
+    signal CURRENT_STATE, NEXT_STATE : STATE_TYPE;
 
 begin 
 
@@ -84,7 +88,7 @@ begin
     port map (CLK => CLK, RST_n => RST_n_SG, EN => EN_OUT_REG_SG, D => SUM7_SG, Q => DOUT_SG);
     DOUT <= std_logic_vector(DOUT_SG);
 
-    -- Get Products * doesn't require operand resizing
+    -- Get Products, * doesn't require operand resizing
     PROD0_SG <= signed (B0) * SHIFT_DATA_SG(0);
     PROD1_SG <= signed (B1) * SHIFT_DATA_SG(1);
     PROD2_SG <= signed (B2) * SHIFT_DATA_SG(2);
@@ -129,70 +133,118 @@ begin
     SUM6_SG <= SUM5_SG + PROD7_SHIFT_SG;
     SUM7_SG <= SUM6_SG + PROD8_SHIFT_SG;
 
-    -- adders: for i in 0 to N-1 generate
-    --     sum(i) <= mult(i)(NB-1 downto 0) + mult(i+1)(NB-1 downto 0);
-    -- end generate adders;
-    ------------------------ DEBUG ------------------------------
-    -- debug_proc: process(clk, RST_n, VIN)
-    -- begin
-    --     if rising_edge(clk) then
-    --         -- report "B0 = " & integer'image (to_integer(signed (B0)));
-    --         report "SHIFT_DATA_SG(0) = " & integer(SHIFT_DATA_SG(0));
-    --         report "PROD0_SG = " & integer(PROD0_SG);
-    --     end if;
-    -- end process;
-    ------------------------ DEBUG ------------------------------
-    state_process: PROCESS (CLK, RST_n, VIN)
-    BEGIN 
-        IF (RST_n = '0') THEN 
-            present_state <= RESET; 
-        ELSIF (rising_edge(CLK)) THEN
-            CASE present_state IS
-                WHEN RESET => present_state <= IDLE;
-                WHEN IDLE => 
-                    IF (VIN = '1') THEN -- A new sample is valid
-                        present_state <= DATA_CYCLE1; 
-                    ELSE 
-                        present_state <= IDLE; -- present state = idle for VIN != 1
-                    END IF;
-                WHEN DATA_CYCLE1 => 
-                    IF (VIN = '0') THEN 
-                        present_state <= LAST_DATA1; 
-                    ELSE 
-                        present_state <= DATA_CYCLE2; -- When data cycle 1, set to data cycl
-                    END IF; 
-                WHEN DATA_CYCLE2 => 
-                    IF (VIN = '0') THEN 
-                        present_state <= LAST_DATA1; 
-                    ELSE 
-                        present_state <= DATA_CYCLE2;
-                    END IF; 
-                WHEN LAST_DATA1 => present_state <= IDLE; 
-            END CASE;
-        END IF; 
-    END PROCESS state_process; 
+    -- state_process: PROCESS (CLK, RST_n, VIN)
+    -- BEGIN 
+    --     IF (RST_n = '0') THEN 
+    --         CURRENT_STATE <= RESET; 
+    --     ELSIF (rising_edge(CLK)) THEN
+    --         CASE CURRENT_STATE IS
+    --             WHEN RESET => CURRENT_STATE <= IDLE;
+    --             WHEN IDLE => 
+    --                 IF (VIN = '1') THEN -- A new sample is valid
+    --                     CURRENT_STATE <= DATA_CYCLE1; 
+    --                 ELSE 
+    --                     CURRENT_STATE <= IDLE; -- present state = idle for VIN != 1
+    --                 END IF;
+    --             WHEN DATA_CYCLE1 => 
+    --                 IF (VIN = '0') THEN 
+    --                     CURRENT_STATE <= LAST_DATA1; 
+    --                 ELSE 
+    --                     CURRENT_STATE <= DATA_CYCLE2; -- When data cycle 1, set to data cycl
+    --                 END IF; 
+    --             WHEN DATA_CYCLE2 => 
+    --                 IF (VIN = '0') THEN 
+    --                     CURRENT_STATE <= LAST_DATA1; 
+    --                 ELSE 
+    --                     CURRENT_STATE <= DATA_CYCLE2;
+    --                 END IF; 
+    --             WHEN LAST_DATA1 => CURRENT_STATE <= IDLE; 
+    --         END CASE;
+    --     END IF; 
+    -- END PROCESS state_process; 
 
-    output_process: PROCESS (present_state)
-    BEGIN 
+    -- output_process: PROCESS (CURRENT_STATE)
+    -- BEGIN 
+    --     VOUT <= '0';
+    --     EN_REG_1 <= '0';
+    --     EN_OUT_REG_SG <= '0';
+    --     EN_SHIFT <= '0';
+    --     RST_n_SG <= '1';
+    --     case CURRENT_STATE is
+    --         when RESET => RST_n_SG <= '0';
+    --         when IDLE => EN_REG_1 <= '1';
+    --         when DATA_CYCLE1 => 
+    --             EN_OUT_REG_SG <= '1';
+    --             EN_SHIFT <= '1';
+    --         when DATA_CYCLE2 => 
+    --             EN_OUT_REG_SG <= '1';
+    --             EN_SHIFT <= '1';
+    --             VOUT <= '1';
+    --         WHEN LAST_DATA1 => VOUT <= '1';
+    --     END CASE;
+    -- END PROCESS output_process; 
+
+
+
+    -- FSM State Transition Process
+    transition_PROC: process(CLK, RST_n)
+    begin
+        if (RST_n = '0') then
+            CURRENT_STATE <= RESET; -- Asynchronous RST active (low), CS = RESET                       
+        elsif rising_edge(CLK) then
+            CURRENT_STATE <= NEXT_STATE; -- When RST inactive CS = NS on every CLK rise edge
+        end if;
+    end process;
+
+    -- FSM Next State Logic
+    next_state_PROC: process(CURRENT_STATE, VIN)
+    begin
+        case CURRENT_STATE is
+            when RESET =>
+                if RST_n = '1' then
+                    NEXT_STATE <= IDLE;                     -- Transition to IDLE after reset
+                else
+                    NEXT_STATE <= RESET;
+                end if;
+            when IDLE =>
+                if VIN = '1' then
+                    NEXT_STATE <= PROCESSING;               -- Move to processing when valid input is detected
+                else
+                    NEXT_STATE <= IDLE;
+                end if;
+            when PROCESSING =>
+                if VIN = '1' then
+                    NEXT_STATE <= PROCESSING;               -- Continue processing if VIN is still valid
+                else
+                    NEXT_STATE <= IDLE;                     -- Otherwise, return to IDLE
+                end if;
+        end case;
+    end process;
+
+    output_PROC : process(CURRENT_STATE)
+    begin
         VOUT <= '0';
-        EN_REG_1 <= '0';
+        EN_IN_REG_SG <= '0';
         EN_OUT_REG_SG <= '0';
         EN_SHIFT <= '0';
         RST_n_SG <= '1';
-        case present_state is
-            when RESET => RST_n_SG <= '0';
-            when IDLE => EN_REG_1 <= '1';
-            when DATA_CYCLE1 => 
-                EN_OUT_REG_SG <= '1';
+        case CURRENT_STATE is
+            when RESET => 
+                RST_n_SG <= '0';
+            when IDLE => 
+                EN_IN_REG_SG <= '1';
+                EN_SHIFT <= '0';
+                EN_OUT_REG_SG <= '0';
+                VOUT <= '0';
+            when PROCESSING =>
+                EN_IN_REG_SG <= '1';
                 EN_SHIFT <= '1';
-            when DATA_CYCLE2 => 
                 EN_OUT_REG_SG <= '1';
-                EN_SHIFT <= '1';
                 VOUT <= '1';
-            WHEN LAST_DATA1 => VOUT <= '1';
-        END CASE;
-    END PROCESS output_process; 
+        end case;
+    end process; 
 
-    EN_IN_REG_SG <= EN_REG_1 or EN_SHIFT;
+    -- EN_IN_REG_SG <= (EN_REG_1 or EN_SHIFT); --debug
+
 
 end architecture arch_fir_filter;
