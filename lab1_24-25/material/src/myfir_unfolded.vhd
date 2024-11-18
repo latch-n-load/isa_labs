@@ -301,45 +301,75 @@
                 Q => DOUT3k2
             );
 
-        -- FSM Logic
-        process(CLK, RST_n)
-        begin
-            if RST_n = '0' then
-                CURRENT_STATE <= RESET;
-            elsif rising_edge(CLK) then
-                CURRENT_STATE <= NEXT_STATE;
-            end if;
-        end process;
+ -- FSM State Transition Process
+transition_PROC: process(CLK, RST_n)
+begin
+    if (RST_n = '0') then
+        CURRENT_STATE <= RESET;  -- Asynchronous reset (active low), state = RESET                       
+    elsif rising_edge(CLK) then
+        CURRENT_STATE <= NEXT_STATE;  -- When RST inactive, next state is assigned on each rising edge of CLK
+    end if;
+end process;
 
-        process(CURRENT_STATE, VIN)
-        begin
-            case CURRENT_STATE is
-                when RESET =>
-                    NEXT_STATE <= IDLE;
-                    EN_IN_REG <= '0';
-                    EN_SHIFT_REG <= '0';
-                    EN_PIPELINE_REG <= '0';
-                    EN_OUT_REG <= '0';
-                    VOUT <= '0';
-                when IDLE =>
-                    if VIN = '1' then
-                        NEXT_STATE <= PROCESSING;
-                        EN_IN_REG <= '1';
-                        EN_SHIFT_REG <= '1';
-                        EN_PIPELINE_REG <= '1';
-                        EN_OUT_REG <= '1';
-                        VOUT <= '1';
-                    else
-                        NEXT_STATE <= IDLE;
-                    end if;
-                when PROCESSING =>
-                    NEXT_STATE <= IDLE;
-                    EN_IN_REG <= '0';
-                    EN_SHIFT_REG <= '0';
-                    EN_PIPELINE_REG <= '0';
-                    EN_OUT_REG <= '1';
-                    VOUT <= '1';
-            end case;
-        end process;
+-- FSM Next State Logic
+next_state_PROC: process(CURRENT_STATE, VIN)
+begin
+    case CURRENT_STATE is
+        when RESET =>
+            if RST_n = '1' then
+                NEXT_STATE <= IDLE;  -- Transition to IDLE after reset
+            else
+                NEXT_STATE <= RESET;  -- Stay in RESET until RST_n is high
+            end if;
+            
+        when IDLE =>
+            if VIN = '1' then
+                NEXT_STATE <= PROCESSING;  -- Transition to PROCESSING when valid input is detected
+            else
+                NEXT_STATE <= IDLE;  -- Stay in IDLE if VIN is not valid
+            end if;
+            
+        when PROCESSING =>
+            if VIN = '1' then
+                NEXT_STATE <= PROCESSING;  -- Continue processing if VIN is valid
+            else
+                NEXT_STATE <= IDLE;  -- If VIN is no longer valid, return to IDLE
+            end if;
+            
+    end case;
+end process;
+
+-- FSM Output Logic (Control Signals)
+output_PROC: process(CURRENT_STATE)
+begin
+    -- Default values for all output signals
+    VOUT <= '0';
+    EN_IN_REG_SG <= '0';
+    EN_SHIFT <= '0';
+    EN_PIPELINE_REG_SG <= '0';
+    EN_OUT_REG_SG <= '0';
+    RST_n_SG <= '1';
+
+    case CURRENT_STATE is
+        when RESET => 
+            RST_n_SG <= '0';  -- Assert reset signal during RESET state
+            
+        when IDLE => 
+            EN_IN_REG_SG <= '1';   -- Enable input registers for data capture
+            EN_SHIFT <= '0';        -- Disable shift register in IDLE
+            EN_PIPELINE_REG_SG <= '0';  -- Disable pipeline registers
+            EN_OUT_REG_SG <= '0';  -- Disable output register
+            VOUT <= '0';            -- Set VOUT to low in IDLE state
+            
+        when PROCESSING =>
+            EN_IN_REG_SG <= '1';       -- Enable input registers for 3 data streams
+            EN_SHIFT <= '1';           -- Enable shift register to process 3 streams in parallel
+            EN_PIPELINE_REG_SG <= '1'; -- Enable pipeline registers to store shifted data
+            EN_OUT_REG_SG <= '1';      -- Enable output register to store results from all 3 streams
+            VOUT <= '1';               -- Assert VOUT to indicate the data is ready for output
+            
+    end case;
+end process;
+
 
     end arch_fir_filter_advanced;
