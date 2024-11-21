@@ -32,21 +32,24 @@
 
     architecture arch_fir_filter_advanced of fir_filter_advanced is
 
+        signal DOUT3k_SG, DOUT3k1_SG, DOUT3k2_SG : signed (NB downto 0);
+
         -- Signal Declarations for Input Registers and Shift Registers
         type SHIFT_DATA_ARRAY is array (0 to N) of signed (NB-1 downto 0);
         signal SHIFT_DATA1, SHIFT_DATA2, SHIFT_DATA3 : SHIFT_DATA_ARRAY;
+        
+        -- Signals for Product Storage
+        type PROD_ARRAY is array (0 to 8) of signed(2*NB-1 downto 0);
+        signal PROD1_SG, PROD2_SG, PROD3_SG : PROD_ARRAY;
 
         -- Signals for Products and Accumulations
     -- signal PROD1, PROD2, PROD3 : array (0 to N) of signed(2*NB-1 downto 0);
 
-            -- Signals for Product Storage
-        type PROD_ARRAY is array (0 to 8) of signed(2*NB-1 downto 0);
-        signal PROD1_SG, PROD2_SG, PROD3_SG : PROD_ARRAY;
-        
-        signal SHIFTED_PROD1, SHIFTED_PROD2, SHIFTED_PROD3 : array (0 to N) of signed(NB downto 0);
+        type SHIFTED_PROD is array (0 to N) of signed (NB downto 0);        
+        signal SHIFTED_PROD1, SHIFTED_PROD2, SHIFTED_PROD3 : SHIFTED_PROD;
 
         -- Pipeline Registers for storing shifted products
-        signal PIPELINE_PROD1, PIPELINE_PROD2, PIPELINE_PROD3 : array (0 to N) of signed(NB downto 0);
+        signal PIPELINE_PROD1, PIPELINE_PROD2, PIPELINE_PROD3 : SHIFTED_PROD;
 
         -- Signals for Accumulation
         signal SUM1, SUM2, SUM3 : signed(NB+1-1 downto 0);
@@ -56,7 +59,7 @@
         signal CURRENT_STATE, NEXT_STATE : STATE_TYPE;
 
         -- Control Signals
-        signal EN_IN_REG, EN_SHIFT_REG, EN_PIPELINE_REG, EN_OUT_REG: std_logic;
+        signal RST_n_SG, EN_IN_REG, EN_SHIFT, EN_PIPELINE_REG, EN_OUT_REG: std_logic;
 
         -- Component Declaration for nb_register
         component nb_register is
@@ -76,7 +79,7 @@
         in_reg1: nb_register
             port map (
                 CLK => CLK,
-                RST_n => RST_n,
+                RST_n => RST_n_SG,
                 EN => EN_IN_REG,
                 D => signed(DIN3k),
                 Q => SHIFT_DATA1(0)
@@ -85,7 +88,7 @@
         in_reg2: nb_register
             port map (
                 CLK => CLK,
-                RST_n => RST_n,
+                RST_n => RST_n_SG,
                 EN => EN_IN_REG,
                 D => signed(DIN3k1),
                 Q => SHIFT_DATA2(0)
@@ -94,7 +97,7 @@
         in_reg3: nb_register
             port map (
                 CLK => CLK,
-                RST_n => RST_n,
+                RST_n => RST_n_SG,
                 EN => EN_IN_REG,
                 D => signed(DIN3k2),
                 Q => SHIFT_DATA3(0)
@@ -105,7 +108,7 @@
             shift_reg1: nb_register
                 port map (
                     CLK => CLK,
-                    RST_n => RST_n,
+                    RST_n => RST_n_SG,
                     EN => EN_SHIFT_REG,
                     D => SHIFT_DATA1(i),
                     Q => SHIFT_DATA1(i+1)
@@ -211,6 +214,7 @@
                 -- Pipeline Registers for Data Stream 1
             gen_pipe_reg1: for j in 0 to 8 generate
                 pipe_reg1: nb_register
+                    generic map (NB => NB+1)
                     port map (
                         CLK => CLK,
                         RST_n => RST_n,
@@ -223,6 +227,7 @@
             -- Pipeline Registers for Data Stream 2
             gen_pipe_reg2: for j in 0 to 8 generate
                 pipe_reg2: nb_register
+                    generic map (NB => NB+1)
                     port map (
                         CLK => CLK,
                         RST_n => RST_n,
@@ -235,6 +240,7 @@
             -- Pipeline Registers for Data Stream 3
             gen_pipe_reg3: for j in 0 to 8 generate
                 pipe_reg3: nb_register
+                    generic map (NB => NB+1)
                     port map (
                         CLK => CLK,
                         RST_n => RST_n,
@@ -275,31 +281,37 @@
 
         -- Output Registers using nb_register
         out_reg1: nb_register
+            generic map (NB => NB+1)
             port map (
                 CLK => CLK,
                 RST_n => RST_n,
                 EN => EN_OUT_REG,
                 D => SUM1,
-                Q => DOUT3k
+                Q => DOUT3k_SG
             );
+        DOUT3k <= std_logic_vector(DOUT3k_SG);
 
         out_reg2: nb_register
+            generic map (NB => NB+1)
             port map (
                 CLK => CLK,
                 RST_n => RST_n,
                 EN => EN_OUT_REG,
                 D => SUM2,
-                Q => DOUT3k1
+                Q => DOUT3k1_SG
             );
+        DOUT3k1 <= std_logic_vector(DOUT3k1_SG);
 
         out_reg3: nb_register
+            generic map (NB => NB+1)
             port map (
                 CLK => CLK,
                 RST_n => RST_n,
                 EN => EN_OUT_REG,
                 D => SUM3,
-                Q => DOUT3k2
+                Q => DOUT3k2_SG
             );
+        DOUT3k2 <= std_logic_vector(DOUT3k2_SG);
 
  -- FSM State Transition Process
 transition_PROC: process(CLK, RST_n)
@@ -344,10 +356,10 @@ output_PROC: process(CURRENT_STATE)
 begin
     -- Default values for all output signals
     VOUT <= '0';
-    EN_IN_REG_SG <= '0';
+    EN_IN_REG <= '0';
     EN_SHIFT <= '0';
-    EN_PIPELINE_REG_SG <= '0';
-    EN_OUT_REG_SG <= '0';
+    EN_PIPELINE_REG <= '0';
+    EN_OUT_REG <= '0';
     RST_n_SG <= '1';
 
     case CURRENT_STATE is
@@ -355,21 +367,20 @@ begin
             RST_n_SG <= '0';  -- Assert reset signal during RESET state
             
         when IDLE => 
-            EN_IN_REG_SG <= '1';   -- Enable input registers for data capture
+            EN_IN_REG <= '1';   -- Enable input registers for data capture
             EN_SHIFT <= '0';        -- Disable shift register in IDLE
-            EN_PIPELINE_REG_SG <= '0';  -- Disable pipeline registers
-            EN_OUT_REG_SG <= '0';  -- Disable output register
+            EN_PIPELINE_REG <= '0';  -- Disable pipeline registers
+            EN_OUT_REG <= '0';  -- Disable output register
             VOUT <= '0';            -- Set VOUT to low in IDLE state
             
         when PROCESSING =>
-            EN_IN_REG_SG <= '1';       -- Enable input registers for 3 data streams
+            EN_IN_REG <= '1';       -- Enable input registers for 3 data streams
             EN_SHIFT <= '1';           -- Enable shift register to process 3 streams in parallel
-            EN_PIPELINE_REG_SG <= '1'; -- Enable pipeline registers to store shifted data
-            EN_OUT_REG_SG <= '1';      -- Enable output register to store results from all 3 streams
+            EN_PIPELINE_REG <= '1'; -- Enable pipeline registers to store shifted data
+            EN_OUT_REG <= '1';      -- Enable output register to store results from all 3 streams
             VOUT <= '1';               -- Assert VOUT to indicate the data is ready for output
             
     end case;
 end process;
-
 
     end arch_fir_filter_advanced;

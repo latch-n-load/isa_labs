@@ -46,7 +46,7 @@ module tb_filter ();
 				.B8(B8_i),
 				.END_SIM(END_SIM_i));
 
-   myfilter UUT(.CLK(CLK_i),
+   fir_filter_advanced UUT(.CLK(CLK_i),
 		.RST_n(RST_n_i),
 		.DIN3k(DIN3k_i),
 		.DIN3k1(DIN3k1_i),

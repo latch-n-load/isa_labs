@@ -2,10 +2,7 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use ieee.std_logic_unsigned.all;
-use ieee.std_logic_textio.all;
 
--- library std;
--- use std.textio.all;
 use work.myTypes.all;
 
 entity fir_filter is
@@ -21,7 +18,7 @@ entity fir_filter is
         VOUT : out std_logic;
 
         DIN : in  std_logic_vector(NB-1 downto 0);
-        DOUT : out std_logic_vector(NB downto 0); -- debug set to NB+1
+        DOUT : out std_logic_vector(NB downto 0);
 
         B0 : in std_logic_vector(NB-1 downto 0);
         B1 : in std_logic_vector(NB-1 downto 0);
@@ -57,10 +54,10 @@ architecture arch_fir_filter of fir_filter is
     signal PROD0_SHIFT_SG, PROD1_SHIFT_SG, PROD2_SHIFT_SG, PROD3_SHIFT_SG, PROD4_SHIFT_SG, PROD5_SHIFT_SG, PROD6_SHIFT_SG, PROD7_SHIFT_SG, PROD8_SHIFT_SG : signed (NB downto 0);
     signal SUM0_SG, SUM1_SG, SUM2_SG, SUM3_SG, SUM4_SG, SUM5_SG, SUM6_SG, SUM7_SG : signed (NB+1-1 downto 0);
 
-    -- change the state names to match the state diagram
-    -- type state is (RESET, IDLE, DATA_CYCLE1, DATA_CYCLE2, LAST_DATA1); --DEBUG
-    -- signal CURRENT_STATE : state; --DEBUG
-    signal EN_REG_1, EN_OUT_REG_SG, EN_SHIFT, RST_n_SG, EN_IN_REG_SG: std_logic;
+    signal EN_OUT_REG_SG, EN_SHIFT_SG, RST_n_SG, EN_IN_REG_SG: std_logic;
+
+    -- signal to hold VOUT
+    signal VOUT_HOLD : std_logic := '0';
 
     -- FSM States
     type STATE_TYPE is (RESET, IDLE, PROCESSING);
@@ -75,11 +72,11 @@ begin
     port map (CLK => CLK, RST_n => RST_n_SG, EN => EN_IN_REG_SG, D => signed(DIN), Q => SHIFT_DATA_SG(0));
 
     -- Instantiate (N) shift registers.
-    gen_shift_registers: for i in 0 to N-1 generate
+    gEN_SHIFT_SG_registers: for i in 0 to N-1 generate
         shift_register: nb_register
             generic map (NB => NB)
-            port map (CLK => CLK, RST_n => RST_n_SG, EN => EN_SHIFT, D => SHIFT_DATA_SG(i), Q => SHIFT_DATA_SG(i+1));
-    end generate gen_shift_registers;
+            port map (CLK => CLK, RST_n => RST_n_SG, EN => EN_SHIFT_SG, D => SHIFT_DATA_SG(i), Q => SHIFT_DATA_SG(i+1));
+    end generate gEN_SHIFT_SG_registers;
 
     -- Instantiate output register
     -- Acquire data from final Adder and send to DOUT
@@ -123,8 +120,7 @@ begin
     PROD8_SHIFT_SG (SHAMT-NB downto 0) <= (others => '0'); -- bits 3...0 connected with 0 
 
     -- Get Sums, resize products to fit NB+1 bits
-    SUM0_SG <= PROD0_SHIFT_SG + PROD1_SHIFT_SG; -- 9..0 connected to sum of shifted products
-    -- SUM0_SG (NB downto 2*NB-SHAMT) <= (others => '0'); -- 14..11 connected to 0
+    SUM0_SG <= PROD0_SHIFT_SG + PROD1_SHIFT_SG;
     SUM1_SG <= SUM0_SG + PROD2_SHIFT_SG;
     SUM2_SG <= SUM1_SG + PROD3_SHIFT_SG;
     SUM3_SG <= SUM2_SG + PROD4_SHIFT_SG;
@@ -133,58 +129,13 @@ begin
     SUM6_SG <= SUM5_SG + PROD7_SHIFT_SG;
     SUM7_SG <= SUM6_SG + PROD8_SHIFT_SG;
 
-    -- state_process: PROCESS (CLK, RST_n, VIN)
-    -- BEGIN 
-    --     IF (RST_n = '0') THEN 
-    --         CURRENT_STATE <= RESET; 
-    --     ELSIF (rising_edge(CLK)) THEN
-    --         CASE CURRENT_STATE IS
-    --             WHEN RESET => CURRENT_STATE <= IDLE;
-    --             WHEN IDLE => 
-    --                 IF (VIN = '1') THEN -- A new sample is valid
-    --                     CURRENT_STATE <= DATA_CYCLE1; 
-    --                 ELSE 
-    --                     CURRENT_STATE <= IDLE; -- present state = idle for VIN != 1
-    --                 END IF;
-    --             WHEN DATA_CYCLE1 => 
-    --                 IF (VIN = '0') THEN 
-    --                     CURRENT_STATE <= LAST_DATA1; 
-    --                 ELSE 
-    --                     CURRENT_STATE <= DATA_CYCLE2; -- When data cycle 1, set to data cycl
-    --                 END IF; 
-    --             WHEN DATA_CYCLE2 => 
-    --                 IF (VIN = '0') THEN 
-    --                     CURRENT_STATE <= LAST_DATA1; 
-    --                 ELSE 
-    --                     CURRENT_STATE <= DATA_CYCLE2;
-    --                 END IF; 
-    --             WHEN LAST_DATA1 => CURRENT_STATE <= IDLE; 
-    --         END CASE;
-    --     END IF; 
-    -- END PROCESS state_process; 
-
-    -- output_process: PROCESS (CURRENT_STATE)
-    -- BEGIN 
-    --     VOUT <= '0';
-    --     EN_REG_1 <= '0';
-    --     EN_OUT_REG_SG <= '0';
-    --     EN_SHIFT <= '0';
-    --     RST_n_SG <= '1';
-    --     case CURRENT_STATE is
-    --         when RESET => RST_n_SG <= '0';
-    --         when IDLE => EN_REG_1 <= '1';
-    --         when DATA_CYCLE1 => 
-    --             EN_OUT_REG_SG <= '1';
-    --             EN_SHIFT <= '1';
-    --         when DATA_CYCLE2 => 
-    --             EN_OUT_REG_SG <= '1';
-    --             EN_SHIFT <= '1';
-    --             VOUT <= '1';
-    --         WHEN LAST_DATA1 => VOUT <= '1';
-    --     END CASE;
-    -- END PROCESS output_process; 
-
-
+    -- Hold VOUT Logic
+    VOUT_hold_PROC: process(CLK)
+    begin
+        if rising_edge(CLK) then 
+            VOUT <= VOUT_HOLD;
+        end if;
+    end process;
 
     -- FSM State Transition Process
     transition_PROC: process(CLK, RST_n)
@@ -202,7 +153,7 @@ begin
         case CURRENT_STATE is
             when RESET =>
                 if RST_n = '1' then
-                    NEXT_STATE <= IDLE;                     -- Transition to IDLE after reset
+                    NEXT_STATE <= PROCESSING;                     -- Transition to IDLE after reset
                 else
                     NEXT_STATE <= RESET;
                 end if;
@@ -223,28 +174,25 @@ begin
 
     output_PROC : process(CURRENT_STATE)
     begin
-        VOUT <= '0';
         EN_IN_REG_SG <= '0';
         EN_OUT_REG_SG <= '0';
-        EN_SHIFT <= '0';
+        EN_SHIFT_SG <= '0';
         RST_n_SG <= '1';
         case CURRENT_STATE is
             when RESET => 
                 RST_n_SG <= '0';
+                VOUT_HOLD <= '0';
             when IDLE => 
                 EN_IN_REG_SG <= '1';
-                EN_SHIFT <= '0';
+                EN_SHIFT_SG <= '0';
                 EN_OUT_REG_SG <= '0';
-                VOUT <= '0';
-            when PROCESSING =>
+                VOUT_HOLD <= '0';
+            when PROCESSING => 
                 EN_IN_REG_SG <= '1';
-                EN_SHIFT <= '1';
+                EN_SHIFT_SG <= '1';
                 EN_OUT_REG_SG <= '1';
-                VOUT <= '1';
+                VOUT_HOLD <= '1';
         end case;
-    end process; 
-
-    -- EN_IN_REG_SG <= (EN_REG_1 or EN_SHIFT); --debug
-
+    end process;
 
 end architecture arch_fir_filter;

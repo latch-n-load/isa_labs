@@ -25,4 +25,4 @@ vcom -work work  ${root_dir}/src/mytypes.vhd\
 vlog -work work ${root_dir}/tb/tb_fir.v
 
 # start simulation
-vsim work.tb_fir -t ns -voptargs=+acc -do ${root_dir}/vsim.tcl
+vsim work.tb_fir -t us -voptargs=+acc -do ${root_dir}/vsim.tcl

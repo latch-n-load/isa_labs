@@ -14,9 +14,9 @@ entity data_sink is
     CLK   : in std_logic;
     RST_n : in std_logic;
     VIN   : in std_logic;
-    DIN3k   : in std_logic_vector(NBIT-1 downto 0);
-    DIN3k1  : in std_logic_vector(NBIT-1 downto 0);
-    DIN3k2  : in std_logic_vector(NBIT-1 downto 0));  
+    DIN3k   : in std_logic_vector(NBIT downto 0);
+    DIN3k1  : in std_logic_vector(NBIT downto 0);
+    DIN3k2  : in std_logic_vector(NBIT downto 0));  
 end data_sink;
 
 architecture beh of data_sink is
