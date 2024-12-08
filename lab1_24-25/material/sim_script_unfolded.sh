@@ -25,4 +25,4 @@ vcom -work work  ${root_dir}/src/mytypes.vhd\
 vlog -work work ${root_dir}/tb/tb_filter_unfolded.v
 
 # start simulation
-vsim work.tb_filter -t ns -voptargs=+acc -do ${root_dir}/vsim_unfolded.tcl
+vsim work.tb_filter -t ps -voptargs=+acc -do ${root_dir}/vsim_unfolded.tcl

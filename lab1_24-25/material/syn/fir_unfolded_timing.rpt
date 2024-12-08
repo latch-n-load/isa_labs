@@ -1,0 +1,100 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : fir_filter_advanced
+Version: S-2021.06-SP4
+Date   : Sun Nov 24 22:11:52 2024
+****************************************
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: B6[2] (input port clocked by MY_CLK)
+  Endpoint: reg_i_6/Q_reg[13]
+            (rising edge-triggered flip-flop clocked by MY_CLK)
+  Path Group: MY_CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fir_filter_advanced
+                     5K_hvratio_1_1        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock MY_CLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.50       0.50 f
+  B6[2] (in)                                              0.00       0.50 f
+  U11/Z (BUF_X2)                                          0.05       0.55 f
+  mult_207/a[2] (fir_filter_advanced_DW_mult_tc_9)        0.00       0.55 f
+  mult_207/U537/Z (XOR2_X1)                               0.08       0.63 f
+  mult_207/U536/ZN (OR2_X2)                               0.07       0.70 f
+  mult_207/U604/ZN (OAI22_X1)                             0.06       0.76 r
+  mult_207/U100/S (FA_X1)                                 0.12       0.88 f
+  mult_207/U523/ZN (INV_X1)                               0.03       0.91 r
+  mult_207/U494/ZN (OR2_X1)                               0.04       0.95 r
+  mult_207/U421/ZN (AND3_X1)                              0.05       1.00 r
+  mult_207/U490/ZN (OAI222_X1)                            0.05       1.05 f
+  mult_207/U411/ZN (NAND2_X1)                             0.03       1.08 r
+  mult_207/U413/ZN (AND3_X1)                              0.05       1.14 r
+  mult_207/U455/ZN (OR2_X1)                               0.04       1.18 r
+  mult_207/U457/ZN (NAND3_X1)                             0.04       1.21 f
+  mult_207/U443/ZN (NAND2_X1)                             0.03       1.24 r
+  mult_207/U415/ZN (AND3_X1)                              0.05       1.29 r
+  mult_207/U440/ZN (OR2_X1)                               0.03       1.32 r
+  mult_207/U427/ZN (AND3_X1)                              0.05       1.38 r
+  mult_207/U459/ZN (OAI222_X1)                            0.04       1.42 f
+  mult_207/U460/ZN (INV_X1)                               0.03       1.46 r
+  mult_207/U461/ZN (OAI222_X1)                            0.05       1.50 f
+  mult_207/U462/ZN (INV_X1)                               0.03       1.54 r
+  mult_207/U463/ZN (OAI222_X1)                            0.05       1.59 f
+  mult_207/U499/ZN (NAND2_X1)                             0.04       1.63 r
+  mult_207/U424/ZN (AND3_X1)                              0.05       1.68 r
+  mult_207/U531/ZN (OAI222_X1)                            0.04       1.73 f
+  mult_207/U521/ZN (INV_X1)                               0.03       1.76 r
+  mult_207/U522/ZN (OAI222_X1)                            0.06       1.82 f
+  mult_207/U406/ZN (NAND2_X1)                             0.04       1.85 r
+  mult_207/U408/ZN (NAND3_X1)                             0.05       1.90 f
+  mult_207/U505/ZN (NAND2_X1)                             0.04       1.94 r
+  mult_207/U507/ZN (NAND3_X1)                             0.04       1.97 f
+  mult_207/U11/CO (FA_X1)                                 0.10       2.07 f
+  mult_207/U511/ZN (NAND2_X1)                             0.05       2.12 r
+  mult_207/U452/ZN (NAND3_X1)                             0.04       2.16 f
+  mult_207/U517/ZN (NAND2_X1)                             0.04       2.20 r
+  mult_207/U437/ZN (NAND3_X1)                             0.04       2.24 f
+  mult_207/U448/ZN (NAND2_X1)                             0.03       2.27 r
+  mult_207/U451/ZN (NAND3_X1)                             0.05       2.31 f
+  mult_207/U399/ZN (NAND2_X1)                             0.04       2.35 r
+  mult_207/U402/ZN (NAND3_X1)                             0.04       2.39 f
+  mult_207/U484/ZN (NAND2_X1)                             0.04       2.43 r
+  mult_207/U486/ZN (NAND3_X1)                             0.04       2.47 f
+  mult_207/U478/ZN (NAND2_X1)                             0.03       2.50 r
+  mult_207/U480/ZN (NAND3_X1)                             0.04       2.54 f
+  mult_207/U540/ZN (XNOR2_X1)                             0.06       2.59 f
+  mult_207/U432/ZN (XNOR2_X1)                             0.05       2.65 f
+  mult_207/product[25] (fir_filter_advanced_DW_mult_tc_9)
+                                                          0.00       2.65 f
+  reg_i_6/D[13] (nb_register_NB14_21)                     0.00       2.65 f
+  reg_i_6/U18/ZN (AND2_X1)                                0.04       2.68 f
+  reg_i_6/Q_reg[13]/D (DFF_X1)                            0.01       2.69 f
+  data arrival time                                                  2.69
+
+  clock MY_CLK (rise edge)                                2.80       2.80
+  clock network delay (ideal)                             0.00       2.80
+  clock uncertainty                                      -0.07       2.73
+  reg_i_6/Q_reg[13]/CK (DFF_X1)                           0.00       2.73 r
+  library setup time                                     -0.04       2.69
+  data required time                                                 2.69
+  --------------------------------------------------------------------------
+  data required time                                                 2.69
+  data arrival time                                                 -2.69
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1

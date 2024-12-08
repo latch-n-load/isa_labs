@@ -1,0 +1,90 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : myfir
+Version: S-2021.06-SP4
+Date   : Sun Nov 24 18:06:24 2024
+****************************************
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: B3[7] (input port clocked by MY_CLK)
+  Endpoint: out_register/Q_reg[13]
+            (rising edge-triggered flip-flop clocked by MY_CLK)
+  Path Group: MY_CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  myfir              5K_hvratio_1_1        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock MY_CLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.50       0.50 f
+  B3[7] (in)                                              0.00       0.50 f
+  mult_92/a[7] (myfir_DW_mult_tc_5)                       0.00       0.50 f
+  mult_92/U471/ZN (INV_X1)                                0.05       0.55 r
+  mult_92/U517/Z (XOR2_X2)                                0.17       0.73 r
+  mult_92/U398/ZN (NAND2_X2)                              0.11       0.84 f
+  mult_92/U633/ZN (OAI22_X1)                              0.08       0.92 r
+  mult_92/U89/S (HA_X1)                                   0.09       1.01 r
+  mult_92/U87/S (FA_X1)                                   0.12       1.13 f
+  mult_92/U86/S (FA_X1)                                   0.11       1.24 f
+  mult_92/U712/ZN (AOI222_X1)                             0.13       1.36 r
+  mult_92/U441/ZN (OAI222_X1)                             0.06       1.43 f
+  mult_92/U436/ZN (INV_X1)                                0.04       1.46 r
+  mult_92/U437/ZN (OAI222_X1)                             0.05       1.52 f
+  mult_92/U711/ZN (AOI222_X1)                             0.10       1.62 r
+  mult_92/U420/ZN (OR2_X1)                                0.05       1.66 r
+  mult_92/U422/ZN (NAND3_X1)                              0.04       1.70 f
+  mult_92/U446/ZN (NAND2_X1)                              0.03       1.73 r
+  mult_92/U435/ZN (AND3_X1)                               0.05       1.78 r
+  mult_92/U453/ZN (OAI222_X1)                             0.05       1.83 f
+  mult_92/U13/CO (FA_X1)                                  0.10       1.93 f
+  mult_92/U504/ZN (NAND2_X1)                              0.04       1.97 r
+  mult_92/U506/ZN (NAND3_X1)                              0.04       2.01 f
+  mult_92/U509/ZN (NAND2_X1)                              0.04       2.05 r
+  mult_92/U510/ZN (NAND3_X1)                              0.04       2.09 f
+  mult_92/U478/ZN (NAND2_X1)                              0.03       2.13 r
+  mult_92/U481/ZN (NAND3_X1)                              0.04       2.17 f
+  mult_92/U406/ZN (NAND2_X1)                              0.04       2.21 r
+  mult_92/U408/ZN (NAND3_X1)                              0.05       2.25 f
+  mult_92/U493/ZN (NAND2_X1)                              0.04       2.30 r
+  mult_92/U495/ZN (NAND3_X1)                              0.04       2.34 f
+  mult_92/U500/ZN (NAND2_X1)                              0.03       2.37 r
+  mult_92/U501/ZN (NAND3_X1)                              0.05       2.42 f
+  mult_92/U394/ZN (NAND2_X1)                              0.04       2.46 r
+  mult_92/U396/ZN (NAND3_X1)                              0.04       2.49 f
+  mult_92/U5/S (FA_X1)                                    0.14       2.63 r
+  mult_92/product[24] (myfir_DW_mult_tc_5)                0.00       2.63 r
+  add_7_root_add_0_root_add_130/U1_12/S (FA_X1)           0.12       2.74 f
+  add_2_root_add_0_root_add_130/U1_12/CO (FA_X1)          0.10       2.85 f
+  add_2_root_add_0_root_add_130/U1_13/S (FA_X1)           0.14       2.99 r
+  add_1_root_add_0_root_add_130/U1_13/S (FA_X1)           0.12       3.11 f
+  add_0_root_add_0_root_add_130/U1_13/S (FA_X1)           0.14       3.25 r
+  out_register/D[13] (nb_register_NB14)                   0.00       3.25 r
+  out_register/U18/ZN (AND2_X1)                           0.04       3.29 r
+  out_register/Q_reg[13]/D (DFF_X1)                       0.01       3.30 r
+  data arrival time                                                  3.30
+
+  clock MY_CLK (rise edge)                                3.40       3.40
+  clock network delay (ideal)                             0.00       3.40
+  clock uncertainty                                      -0.07       3.33
+  out_register/Q_reg[13]/CK (DFF_X1)                      0.00       3.33 r
+  library setup time                                     -0.03       3.30
+  data required time                                                 3.30
+  --------------------------------------------------------------------------
+  data required time                                                 3.30
+  data arrival time                                                 -3.30
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1

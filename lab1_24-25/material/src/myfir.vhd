@@ -5,7 +5,7 @@ use ieee.std_logic_unsigned.all;
 
 use work.myTypes.all;
 
-entity fir_filter is
+entity myfir is
     generic (
         NB : integer := 13; -- Bit Width
         N : integer := 8; -- Filter Order
@@ -29,9 +29,9 @@ entity fir_filter is
         B6 : in std_logic_vector(NB-1 downto 0);
         B7 : in std_logic_vector(NB-1 downto 0);
         B8 : in std_logic_vector(NB-1 downto 0));
-end fir_filter;
+end myfir;
 
-architecture arch_fir_filter of fir_filter is 
+architecture arch_fir_filter of myfir is 
 
     component nb_register is
         generic (

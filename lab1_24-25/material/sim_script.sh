@@ -22,7 +22,13 @@ vcom -work work  ${root_dir}/src/mytypes.vhd\
   ${root_dir}/src/clk_gen.vhd\
   ${root_dir}/src/data_sink.vhd\
   ${root_dir}/src/myfir.vhd
+
+# If needed - Compile post syth netlist
+#vlog -work work ${root_dir}/netlist/myfir.v
+
+# Compile tb
 vlog -work work ${root_dir}/tb/tb_fir.v
 
 # start simulation
-vsim work.tb_fir -t us -voptargs=+acc -do ${root_dir}/vsim.tcl
+#vsim -t 1 ns -voptargs=+acc work.tb_fir -do ${root_dir}/vsim.tcl
+vsim work.tb_fir -t ps -voptargs=+acc -do ${root_dir}/vsim.tcl

@@ -38,7 +38,7 @@ module tb_fir ();
 		 .B8(B8_i),
 		 .END_SIM(END_SIM_i));
 
-   fir_filter UUT(.CLK(CLK_i),
+   myfir UUT(.CLK(CLK_i),
 		.RST_n(RST_n_i),
 		.DIN(DIN_i),
 		.VIN(VIN_i),

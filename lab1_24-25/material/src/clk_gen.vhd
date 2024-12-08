@@ -12,7 +12,7 @@ end clk_gen;
 
 architecture beh of clk_gen is
 
-  constant Ts : time := 100 us;
+  constant Ts : time := 2800 ps;
   
   signal CLK_i : std_logic := '1';
   
