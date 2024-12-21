@@ -86,16 +86,16 @@ module tb_fpnew_top ();
 		 .in_valid_i,
 		 .in_ready_o,
 		 .flush_i,
-		 .result_o,
-		 .status_o_NV_,
-		 .status_o_DZ_,
-		 .status_o_OF_, 
-		 .status_o_UF_, 
-		 .status_o_NX_,		 
+		 .result_o,		 
 		 .tag_o,
 		 .out_valid_o,
 		 .out_ready_i,
-		 .busy_o);		 
+		 .busy_o,
+       .status_o_NV_,
+		 .status_o_DZ_,
+		 .status_o_OF_, 
+		 .status_o_UF_, 
+		 .status_o_NX_);		 
    
 endmodule
    

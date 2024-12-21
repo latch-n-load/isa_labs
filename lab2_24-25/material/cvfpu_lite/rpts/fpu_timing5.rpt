@@ -1,0 +1,83 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : fpnew_top
+Version: S-2021.06-SP4
+Date   : Fri Dec 20 19:54:05 2024
+****************************************
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: MY_CLK_r_REG7_S2
+              (rising edge-triggered flip-flop clocked by MY_CLK)
+  Endpoint: status_o[UF]
+            (output port clocked by MY_CLK)
+  Path Group: MY_CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpnew_top          5K_hvratio_1_1        NangateOpenCellLibrary
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock MY_CLK (rise edge)                 0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  MY_CLK_r_REG7_S2/CK (DFFR_X1)            0.00       0.00 r
+  MY_CLK_r_REG7_S2/Q (DFFR_X1)             0.08       0.08 f
+  U913/ZN (AND2_X2)                        0.04       0.12 f
+  U1596/ZN (NAND2_X1)                      0.04       0.17 r
+  U1024/ZN (NOR2_X1)                       0.03       0.20 f
+  U903/ZN (OAI21_X1)                       0.06       0.25 r
+  U1380/ZN (NAND4_X1)                      0.05       0.30 f
+  U1632/ZN (OAI21_X1)                      0.04       0.34 r
+  U1633/ZN (NAND2_X1)                      0.04       0.38 f
+  U1006/ZN (NAND2_X1)                      0.04       0.42 r
+  U929/ZN (OAI221_X1)                      0.05       0.47 f
+  U1163/ZN (INV_X1)                        0.03       0.50 r
+  U1091/ZN (AND2_X2)                       0.06       0.56 r
+  U1758/ZN (AOI22_X1)                      0.04       0.61 f
+  U1759/ZN (OAI221_X1)                     0.04       0.64 r
+  U904/ZN (INV_X1)                         0.03       0.67 f
+  U1760/ZN (AOI22_X1)                      0.06       0.73 r
+  U1761/ZN (OAI211_X1)                     0.05       0.77 f
+  U1769/ZN (OAI221_X1)                     0.07       0.85 r
+  U1793/ZN (NAND2_X1)                      0.04       0.89 f
+  U958/ZN (INV_X1)                         0.04       0.93 r
+  U1863/ZN (AOI22_X1)                      0.04       0.97 f
+  U1864/ZN (OAI21_X1)                      0.04       1.01 r
+  U1871/ZN (NAND4_X1)                      0.06       1.07 f
+  U1873/ZN (OAI221_X1)                     0.07       1.13 r
+  U762/ZN (NAND2_X1)                       0.05       1.18 f
+  U1925/ZN (OAI211_X1)                     0.05       1.24 r
+  U1941/ZN (NAND4_X1)                      0.06       1.29 f
+  U1944/ZN (NOR4_X1)                       0.06       1.35 r
+  U905/ZN (AND2_X1)                        0.06       1.41 r
+  U937/ZN (NAND2_X1)                       0.04       1.45 f
+  U746/ZN (XNOR2_X1)                       0.05       1.49 r
+  U1949/ZN (NAND4_X1)                      0.04       1.53 f
+  U1950/ZN (NOR3_X1)                       0.06       1.60 r
+  U1952/ZN (OAI21_X1)                      0.03       1.63 f
+  U1016/ZN (NAND2_X1)                      0.03       1.66 r
+  U1014/ZN (AND2_X1)                       0.05       1.71 r
+  status_o[UF] (out)                       0.02       1.73 r
+  data arrival time                                   1.73
+
+  clock MY_CLK (rise edge)                 2.30       2.30
+  clock network delay (ideal)              0.00       2.30
+  clock uncertainty                       -0.07       2.23
+  output external delay                   -0.50       1.73
+  data required time                                  1.73
+  -----------------------------------------------------------
+  data required time                                  1.73
+  data arrival time                                  -1.73
+  -----------------------------------------------------------
+  slack (MET)                                         0.00
+
+
+1

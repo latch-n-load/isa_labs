@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : area
+Design : fpnew_top
+Version: S-2021.06-SP4
+Date   : Fri Dec 20 19:54:05 2024
+****************************************
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /eda/dk/nangate45/synopsys/NangateOpenCellLibrary_typical_ecsm.db)
+
+Number of ports:                          416
+Number of nets:                          2669
+Number of cells:                         2208
+Number of combinational cells:           1937
+Number of sequential cells:               255
+Number of macros/black boxes:               0
+Number of buf/inv:                        484
+Number of references:                      50
+
+Combinational area:               2179.337997
+Buf/Inv area:                      276.108001
+Noncombinational area:            1356.600044
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  3535.938040
+Total area:                 undefined
+1
