@@ -1,0 +1,92 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : fpnew_top
+Version: S-2021.06-SP4
+Date   : Sat Dec 21 17:10:00 2024
+****************************************
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: gen_operation_groups[0].i_opgroup_block/gen_parallel_slices[4].active_format.i_fmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fma/mid_pipe_sum_q_reg[1][13]
+              (rising edge-triggered flip-flop clocked by MY_CLK)
+  Endpoint: status_o[UF]
+            (output port clocked by MY_CLK)
+  Path Group: MY_CLK
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpnew_top          5K_hvratio_1_1        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock MY_CLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  gen_operation_groups[0].i_opgroup_block/gen_parallel_slices[4].active_format.i_fmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fma/mid_pipe_sum_q_reg[1][13]/CK (DFFR_X1)
+                                                          0.00       0.00 r
+  gen_operation_groups[0].i_opgroup_block/gen_parallel_slices[4].active_format.i_fmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fma/mid_pipe_sum_q_reg[1][13]/QN (DFFR_X1)
+                                                          0.07       0.07 r
+  U1157/ZN (AND2_X2)                                      0.05       0.12 r
+  U1248/ZN (AND2_X1)                                      0.04       0.16 r
+  U1734/ZN (NAND4_X1)                                     0.04       0.20 f
+  U1174/Z (BUF_X1)                                        0.05       0.25 f
+  U1308/Z (MUX2_X1)                                       0.08       0.33 r
+  U2194/ZN (NAND2_X1)                                     0.04       0.38 f
+  U2195/ZN (OAI21_X1)                                     0.06       0.43 r
+  U2218/ZN (AOI21_X1)                                     0.04       0.47 f
+  U1773/ZN (NAND2_X1)                                     0.04       0.50 r
+  U1888/ZN (NAND2_X1)                                     0.04       0.54 f
+  U1770/ZN (NAND2_X1)                                     0.03       0.57 r
+  U2288/ZN (OAI211_X1)                                    0.04       0.62 f
+  U1159/Z (BUF_X1)                                        0.04       0.66 f
+  U2290/ZN (NOR2_X1)                                      0.06       0.72 r
+  U2305/Z (BUF_X1)                                        0.05       0.77 r
+  U2292/ZN (AOI22_X1)                                     0.04       0.81 f
+  U1738/ZN (AND2_X1)                                      0.04       0.85 f
+  U1873/ZN (NAND2_X1)                                     0.03       0.88 r
+  U1918/ZN (NAND3_X1)                                     0.03       0.91 f
+  U1872/ZN (NAND2_X1)                                     0.03       0.94 r
+  U2333/ZN (NAND3_X1)                                     0.04       0.98 f
+  U1281/ZN (AND2_X1)                                      0.04       1.02 f
+  U1862/ZN (NAND2_X1)                                     0.04       1.06 r
+  U1323/ZN (INV_X1)                                       0.04       1.10 f
+  U1876/ZN (OR2_X1)                                       0.06       1.16 f
+  U2417/ZN (NAND2_X1)                                     0.03       1.18 r
+  U1914/ZN (NAND2_X1)                                     0.03       1.21 f
+  U1874/ZN (NAND2_X1)                                     0.03       1.24 r
+  U1823/ZN (AND2_X1)                                      0.04       1.28 r
+  U1326/ZN (NAND4_X2)                                     0.06       1.35 f
+  U1789/ZN (AND2_X2)                                      0.07       1.41 f
+  U2560/ZN (AND2_X1)                                      0.05       1.46 f
+  U1879/ZN (INV_X1)                                       0.03       1.49 r
+  U1787/ZN (AND2_X1)                                      0.04       1.53 r
+  U1453/ZN (AND2_X1)                                      0.04       1.57 r
+  U1765/ZN (AND4_X2)                                      0.06       1.63 r
+  U2645/ZN (NOR2_X1)                                      0.02       1.65 f
+  U1181/ZN (OR2_X1)                                       0.06       1.72 f
+  U2652/ZN (OAI21_X1)                                     0.05       1.76 r
+  U2653/ZN (AND2_X1)                                      0.05       1.81 r
+  U2654/ZN (OR2_X1)                                       0.03       1.84 r
+  U1766/ZN (AND4_X1)                                      0.06       1.91 r
+  status_o[UF] (out)                                      0.02       1.93 r
+  data arrival time                                                  1.93
+
+  clock MY_CLK (rise edge)                                2.50       2.50
+  clock network delay (ideal)                             0.00       2.50
+  clock uncertainty                                      -0.07       2.43
+  output external delay                                  -0.50       1.93
+  data required time                                                 1.93
+  --------------------------------------------------------------------------
+  data required time                                                 1.93
+  data arrival time                                                 -1.93
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1

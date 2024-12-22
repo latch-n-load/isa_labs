@@ -21,14 +21,14 @@ set_implementation DW02_mult/pparch [find cell *mult*]
 compile
 optimize_registers
 
-report_timing > fpu_timing5.rpt
-report_area > fpu_area5.rpt
-report_power > fpu_power5.rpt
-report_resources > fpu_resource5.rpt
+report_timing > ../rpts/fpu_timing5.rpt
+report_area > ../rpts/fpu_area5.rpt
+report_power > ../rpts/fpu_power5.rpt
+report_resources > ../rpts/fpu_resource5.rpt
 
 change_names -hierarchy -rules verilog
 # write_sdf ../netlist/fpnew_top.sdf
 write -f verilog -hierarchy -output ../netlist/fpnew_top_pparch.v
 # write_sdc ../netlist/fpnew_top.sdc
 
-# quit
+quit

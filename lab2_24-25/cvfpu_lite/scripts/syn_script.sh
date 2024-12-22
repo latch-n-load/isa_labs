@@ -11,4 +11,5 @@ cd ${root_dir}/syn
 
 source /eda/scripts/init_design_vision
 clear
+
 dc_shell-xg-t -f ${root_dir}/scripts/dcsyn.tcl

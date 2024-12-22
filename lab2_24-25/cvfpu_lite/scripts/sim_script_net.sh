@@ -23,11 +23,11 @@ vlog -work work  ${root_dir}/src/cf_math_pkg.sv\
     ${root_dir}/src/fpnew_rounding.sv\
     ${root_dir}/src/fpnew_fma.sv\
     ${root_dir}/src/fpnew_opgroup_fmt_slice.sv\
-    ${root_dir}/src/fpnew_opgroup_block.sv\
-    ${root_dir}/src/fpnew_top.sv
+    ${root_dir}/src/fpnew_opgroup_block.sv
 
+vlog -work work  ${root_dir}/netlist/fpnew_top_pparch.v
 vcom -work work ${root_dir}/tb/clk_gen.vhd ${root_dir}/tb/data_gen16.vhd
 
-start RTL simulation
-vlog -work work ${root_dir}/tb/tb_fpnew_top_rtl.sv
-vsim work.tb_fpnew_top -t 10ps -voptargs=+acc -do ${root_dir}/scripts/vsim.tcl
+# start netlist simulation
+vlog -work work ${root_dir}/tb/tb_fpnew_top_net.sv
+vsim -L /eda/dk/nangate45/verilog/qsim2020.4 work.tb_fpnew_top -t ps -voptargs=+acc -do ${root_dir}/scripts/vsim_net.tcl
