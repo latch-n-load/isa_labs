@@ -1,0 +1,35 @@
+// Copyright 2024 Politecnico di Torino.
+// Copyright and related rights are licensed under the Solderpad Hardware
+// License, Version 2.0 (the "License"); you may not use this file except in
+// compliance with the License. You may obtain a copy of the License at
+// http://solderpad.org/licenses/SHL-2.0. Unless required by applicable law
+// or agreed to in writing, software, hardware and materials distributed under
+// this License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+// CONDITIONS OF ANY KIND, either express or implied. See the License for the
+// specific language governing permissions and limitations under the License.
+//
+// File: simple_cnt.vendor.hjson
+// Author(s):
+//   Luigi Giuffrida
+// Date: 10/11/2024
+// Description: Vendor file for the example counter peripheral
+
+{
+  # Name and target directory for the vendored IP
+  name: "simple_cnt",
+  target_dir: "simple_cnt",
+
+  # Upstream repository information
+  upstream: {
+    url: "https://github.com/Integrated-Systems-Architecture/simple_cnt.git", // URL of the upstream repository
+    rev: "v1.2.4", // Revision of the upstream repository (branch, tag or commit)
+  },
+
+  # Files to exclude from the local copy
+  exclude_from_upstream: [
+    "tb",
+    "util",
+    "fusesoc.conf",
+    "makefile",
+  ],
+}

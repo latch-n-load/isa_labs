@@ -1,0 +1,20 @@
+// Copyright 2024 Politecnico di Torino
+// Solderpad Hardware License, Version 2.1, see LICENSE.md for details.
+// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1
+
+{
+  name: "x-heep",
+  target_dir: "x-heep",
+
+  upstream: {
+    url: "https://github.com/esl-epfl/x-heep.git",
+    rev: "0f28c2cbf7bc99f836cf4f5884e89b7bdf350529",
+  },
+
+  patch_dir: "patches/x-heep",
+
+  exclude_from_upstream: [
+    ".github",
+    "ci",
+  ]
+}

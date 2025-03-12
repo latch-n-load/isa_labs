@@ -1,0 +1,17 @@
+# Execute as follows:
+#     lc_shell -f lib2db.tcl -batch
+
+# 4kiB bank
+read_lib sky130_sram_4kbyte_1rw_32x1024_8/sky130_sram_4kbyte_1rw_32x1024_8_TT_1p8V_25C.lib
+report_lib sram_32_1024_sky130A_TT_1p8V_25C_lib
+write_lib sram_32_1024_sky130A_TT_1p8V_25C_lib -format db -output sky130_sram_4kbyte_1rw_32x1024_8/sky130_sram_4kbyte_1rw_32x1024_8_TT_1p8V_25C.db
+
+# 512B bank
+read_lib sky130_sram_0kbytes_1rw_32x128_8/sky130_sram_0kbytes_1rw_32x128_8_TT_1p8V_25C.lib
+report_lib sky130_sram_0kbytes_1rw_32x128_8_TT_1p8V_25C_lib
+write_lib sky130_sram_0kbytes_1rw_32x128_8_TT_1p8V_25C_lib -format db -output sky130_sram_0kbytes_1rw_32x128_8/sky130_sram_0kbytes_1rw_32x128_8_TT_1p8V_25C.db
+
+# 256B bank
+read_lib sky130_sram_0kbytes_1rw_32x64_8/sky130_sram_0kbytes_1rw_32x64_8_TT_1p8V_25C.lib
+report_lib sky130_sram_0kbytes_1rw_32x64_8_TT_1p8V_25C_lib
+write_lib sky130_sram_0kbytes_1rw_32x64_8_TT_1p8V_25C_lib -format db -output sky130_sram_0kbytes_1rw_32x64_8/sky130_sram_0kbytes_1rw_32x64_8_TT_1p8V_25C.db
