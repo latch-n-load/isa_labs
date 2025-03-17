@@ -16,6 +16,13 @@
 // Description: conv1d accelerator top module
 
 module conv1d (
+  // edit-aa
+  parameter int unsigned INPUT_WIDTH = 32'd8,
+  parameter int unsigned FILTER_WEIGHT_WIDTH = 32'd8,
+  parameter int unsigned OUTPUT_WIDTH = 32'd32,
+  parameter int unsigned KERNEL_SIZE = 32'd5
+  // edit-aa
+) (
   /* verilator lint_off UNUSED */  // TODO: Remove this line when the signal is used
   input logic clk_i,
   input logic rst_ni,
@@ -25,7 +32,10 @@ module conv1d (
   output conv1d_obi_pkg::obi_resp_t mem_rsp_o
 
   // TODO: add here other interface signals (e.g., from the config. registers)
-
+  // edit-aa
+  output  conv1d_reg_pkg::reg_req_t reg_req_o;
+  input   conv1d_reg_pkg::reg_resp_t reg_rsp_o;
+  // edit-aa
 );
   // PARAMETERS
   localparam int unsigned NumWords = 32'd128;  // DO NOT CHANGE THIS!
@@ -48,6 +58,29 @@ module conv1d (
   // TODO: connect the following signal to the accelerator's memory request
   // generation logic.
   assign int_mem_req = '{req: '0, we: '0, be: '0, addr: '0, wdata: '0};
+
+  // ==========================
+  // edit-aa: conv1d architecture
+  // ==========================
+  logic [7:0]  input_data [4];  // 4 input samples (8-bit each)
+  logic [7:0]  weight_data [4]; // 4 filter coefficients (8-bit each)
+  logic [31:0] mac_result;      // MAC result (32-bit)
+
+  // 4 multipliers and 5 adders
+  logic [15:0] mul_result [4];  // Multiplier results (8-bit * 8-bit = 16-bit)
+  logic [31:0] acc_result [5];  // Accumulator results (32-bit)
+
+  // MAC computation
+  always_comb begin
+      for (int i = 0; i < 4; i++) begin
+          mul_result[i] = input_data[i] * weight_data[i]; // Multiply
+      end
+      acc_result[0] = mul_result[0] + mul_result[1];     // Add
+      acc_result[1] = mul_result[2] + mul_result[3];     // Add
+      acc_result[2] = acc_result[0] + acc_result[1];     // Accumulate
+      acc_result[3] = acc_result[2] + mac_result;        // Accumulate
+      mac_result = acc_result[3];                       // Final result
+  end
 
   // Internal memory
   // ---------------
