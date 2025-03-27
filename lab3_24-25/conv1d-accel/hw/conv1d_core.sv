@@ -98,18 +98,19 @@ module conv1d_dapath (
         .q (reg_wt_2_q)
     );
     
-     // Instantiate Align Unit for Reading
+     // Instantiate Fetch and Align Unit
     align u_align_smpl_wt (
-        .in_smpl_word1_i (),
-        .in_smpl_word2_i (),
-        .wt_word1_i (),
-        .wt_word2_i ();
-        .in_smpl_addr ();
-        .kernel_addr ();
-        .in_smpl_word1_o ();
-        .in_smpl_word2_o ();
-        .wt_word1_o ();
-        .wt_word2_o ();
+        .clk (clk),
+        .rst_n (rst_n),
+        .data_in (data_in),
+        .addr_in (), //todo from counters
+        .smpl_wt_bound (), //todo hardwire or calculate from config-status reg.
+        .word1o2 (), //todo from counters
+        .in_smpl_word1_o (),
+        .in_smpl_word2_o (),
+        .wt_word1_o (),
+        .wt_word2_o ()
+);
     )
 
     register # (IN_WD) u_reg_wt_algn_1 (
