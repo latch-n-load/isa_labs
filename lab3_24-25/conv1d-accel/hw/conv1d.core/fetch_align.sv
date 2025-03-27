@@ -3,6 +3,7 @@ module align (
     input rst_n,
     input [31:0] data_in,
     input [31:0] addr_in,
+    input [1:0] offset,
     input [31:0] smpl_wt_bound,
     output reg [31:0] in_smpl_word1_o,
     output reg [31:0] in_smpl_word2_o,
@@ -11,7 +12,6 @@ module align (
 );
 
 reg [31:0] in_smpl_word1, wt_word1;
-wire [1:0] offset = addr_in [1:0];
 reg in_smpl_1st_word, wt_1st_word;
 reg [31:0] in_smpl_word1_a, in_smpl_word1_b;
 reg [31:0] in_smpl_word2_a;
