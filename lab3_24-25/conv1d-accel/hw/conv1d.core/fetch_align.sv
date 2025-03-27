@@ -4,36 +4,31 @@ module align (
     input [31:0] data_in,
     input [31:0] addr_in,
     input [31:0] smpl_wt_bound,
-    input word1o2, // if word1o2 = 0, word1, else word 2
     output reg [31:0] in_smpl_word1_o,
     output reg [31:0] in_smpl_word2_o,
     output reg [31:0] wt_word1_o,
     output reg [31:0] wt_word2_o
 );
 
-reg [31:0] in_smpl_word1, wt_word1, in_smpl_word2, wt_word2;
-reg in_smpl_ready, wt_ready;
+reg [31:0] in_smpl_word1, wt_word1;
 wire [1:0] offset = addr_in [1:0];
-reg [31:0] in_smpl_word1_a, in_smpl_word1_b, in_smpl_word1_c;
-reg [31:0] in_smpl_word2_a, in_smpl_word2_b;
-reg [31:0] wt_word1_a;
+reg frst_word;
+reg [31:0] in_smpl_word1_a, in_smpl_word1_b;
+reg [31:0] in_smpl_word2_a;
 
 // Reading
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
         in_smpl_word1 <= '0;
-        in_smpl_word2 <= '0;
         wt_word1 <= '0;
-        wt_word2 <= '0;
-        in_smpl_ready <= '0;
-        wt_ready <= '0;
+        frst_word <= 1'b1;
     end else if (addr_in < smpl_wt_bound) begin
-            if (!word1o2) begin
-                in_smpl_ready <= '0;
-                wt_ready <= '0;
+            if (frst_word) begin
                 in_smpl_word1 <= data_in;
+                frst_word <= 1'b0;
             end else begin 
                 in_smpl_word1 <= in_smpl_word1;
+                frst_word <= 1'b1;
                 case (offset)
                     2'h0: begin
                         in_smpl_word1_a <= in_smpl_word1[31:0];
@@ -58,12 +53,12 @@ always_ff @(posedge clk or negedge rst_n) begin
                 endcase
             end
     end else begin 
-            if (!word1o2) begin
-                wt_ready <= '0;
-                in_smpl_ready <= '0;
+            if (frst_word) begin
                 wt_word1 <= data_in;
+                frst_word <= 1'b0;
             end else begin 
                 wt_word1 <= wt_word1;
+                frst_word <= 1'b1;
                 case (offset)
                     2'h0: begin
                         wt_word1_o <= wt_word1[31:0];
