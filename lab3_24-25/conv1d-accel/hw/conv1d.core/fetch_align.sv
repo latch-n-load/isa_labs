@@ -12,7 +12,7 @@ module align (
 
 reg [31:0] in_smpl_word1, wt_word1;
 wire [1:0] offset = addr_in [1:0];
-reg frst_word;
+reg in_smpl_1st_word, wt_1st_word;
 reg [31:0] in_smpl_word1_a, in_smpl_word1_b;
 reg [31:0] in_smpl_word2_a;
 
@@ -21,14 +21,15 @@ always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
         in_smpl_word1 <= '0;
         wt_word1 <= '0;
-        frst_word <= 1'b1;
+        in_smpl_1st_word <= 1'b1;
+        wt_1st_word <= 1'b1;
     end else if (addr_in < smpl_wt_bound) begin
-            if (frst_word) begin
+            if (in_smpl_1st_word) begin
                 in_smpl_word1 <= data_in;
-                frst_word <= 1'b0;
+                in_smpl_1st_word <= 1'b0;
             end else begin 
                 in_smpl_word1 <= in_smpl_word1;
-                frst_word <= 1'b1;
+                in_smpl_1st_word <= 1'b1;
                 case (offset)
                     2'h0: begin
                         in_smpl_word1_a <= in_smpl_word1[31:0];
@@ -53,12 +54,12 @@ always_ff @(posedge clk or negedge rst_n) begin
                 endcase
             end
     end else begin 
-            if (frst_word) begin
+            if (wt_1st_word) begin
                 wt_word1 <= data_in;
-                frst_word <= 1'b0;
+                wt_1st_word <= 1'b0;
             end else begin 
                 wt_word1 <= wt_word1;
-                frst_word <= 1'b1;
+                wt_1st_word <= 1'b1;
                 case (offset)
                     2'h0: begin
                         wt_word1_o <= wt_word1[31:0];
