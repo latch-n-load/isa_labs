@@ -1,6 +1,5 @@
 module conv1d_dapath (
     parameter int unsigned IN_WD = 32'd8,
-    parameter int unsigned OUT_WD = 32'd32,
     parameter int unsigned KERNEL_SZ = 32'd5
     parameter int unsigned TILE_SZ = 32'd8,
     parameter int unsigned NUM_WORDS = 32'd128,  // Number of Words in data array
@@ -30,39 +29,41 @@ module conv1d_dapath (
     wire [IN_WD-1:0] MULT3_IN1, MULT3_IN2;
     wire [IN_WD-1:0] MULT4_IN1, MULT4_IN2;
     wire [2*IN_WD-1:0] PROD1, PROD2, PROD3, PROD4;
-    wire [OUT_WD-1:0] PROD_EXT1, PROD_EXT1, PROD_EXT1, PROD_EXT1;
+    wire [DATA_WIDTH-1:0] PROD_EXT1, PROD_EXT1, PROD_EXT1, PROD_EXT1;
 
     // Adder in and out
-    wire [OUT_WD-1:0] ADD1_IN1, ADD1_IN2;
-    wire [OUT_WD-1:0] ADD2_IN1, ADD2_IN2;
-    wire [OUT_WD-1:0] ADD3_IN1, ADD3_IN2;
-    wire [OUT_WD-1:0] ADD_ACC_IN1, ADD_ACC_IN2;
-    wire [OUT_WD-1:0] ADD_ADDR_IN1, ADD_ADDR_IN2;
-    wire [OUT_WD-1:0] ADD1_OUT, ADD2_OUT, ADD3_OUT, ADD_ACC_OUT, ADD_ADDR_OUT;
+    wire [DATA_WIDTH-1:0] ADD_ACC_IN1, ADD_ACC_IN2;
+    wire [DATA_WIDTH-1:0] ADD_ADDR_IN1, ADD_ADDR_IN2;
+    wire [DATA_WIDTH-1:0] ADD1_OUT, ADD2_OUT, ADD3_OUT, ADD_ACC_OUT, ADD_ADDR_OUT;
 
     // Control signals
-    wire logic lat_wt_1, lat_wt_2, lat_wt_3, lat_wt_4;
-    wire logic lat_in_smpl_1, lat_in_smpl_2, lat_in_smpl_3, lat_in_smpl_4;
+    wire logic sel_mux_mult1_in1, sel_mux_mult1_in2;
     wire logic lat_reg_acc, lat_reg_out_data;
-    wire logic mux_prod_sel, mux_addr_sel;
+    wire logic sel_mux_add_acc, sel_mux_f_a_offset;
     wire logic lat_prod_1, lat_prod_2, lat_prod_3, lat_prod_4;
+    wire logic [1:0] sel_mux_add_addr_in1, sel_mux_add_addr_in1;
+    wire lat_nxt_kernel_addr, lat_nxt_in_smpl_addr, lat_nxt_out_smpl_addr;
 
     // Counters signals
-    wire logic en_count_in_smpl, init_count_in_smpl, last_in_smpl;
-    wire [8:0] step_count_in_smpl, init_val_count_in_smpl, val_count_in_smpl;
-    wire logic en_count_wt, init_count_wt, last_wt;
-    wire [8:0] step_count_wt, init_val_count_wt, val_count_wt;
-    wire logic en_count_in_chnl, init_count_in_chnl, last_count_in_chnl;
-    wire [8:0] step_count_in_chnl, init_val_count_in_chnl, val_count_in_chnl;
+    wire logic en_count_in_smpl_offset;
+    wire logic [2:0] val_count_in_smpl_offset, val_count_kernel_offset;
+    wire logic [7:0] val_count_chnl_tile;
+    wire logic [2:0] f_a_offset;
+    // wire logic en_count_in_smpl, init_count_in_smpl, last_in_smpl;
+    // wire [8:0] step_count_in_smpl, init_val_count_in_smpl, val_count_in_smpl;
+    // wire logic en_count_wt, init_count_wt, last_wt;
+    // wire [8:0] step_count_wt, init_val_count_wt, val_count_wt;
+    // wire logic en_count_in_chnl, init_count_in_chnl, last_count_in_chnl;
+    // wire [8:0] step_count_in_chnl, init_val_count_in_chnl, val_count_in_chnl;
 
     // Intermediate signals
-    wire [IN_WD-1:0] reg_wt_1_q, reg_wt_2_q, reg_wt_3_q, reg_wt_4_q;  // Registers for Weight from Mem
-    wire [IN_WD-1:0] reg_in_smpl_1_q, reg_in_smpl_2_q, reg_in_smpl_3_q, reg_in_smpl_4_q; // Registers for in_smples from Mem
+    wire [DATA_WIDTH-1:0] wt_word1, in_smpl_word1;
+    wire [IN_WD-1:0] wt_word2, in_smpl_word2;
     wire [2*IN_WD-1:0] reg_prod_1_q, reg_prod_2_q, reg_prod_3_q, reg_prod_4_q; // Registers for Products
     wire [KERNEL_SZ*2*IN_WD-1:0] PRODS;
-    wire [OUT_WD-1:0] reg_acc_q;
+    wire [DATA_WIDTH-1:0] reg_acc_q;
     wire int unsigned [AddrWidth-1:0] kernel_addr ;
-    wire int unsigned [AddrWidth-1:0] in_smpl_addr;
+    reg int unsigned [AddrWidth-1:0] in_smpl_addr;
     wire int unsigned [AddrWidth-1:0] out_smpl_addr;
 
     // Signals for config and status registers
@@ -81,131 +82,47 @@ module conv1d_dapath (
     assign status_reg_o[0] = IN_PROGRESS;
     assign status_reg_o[10:6] = CHANNELS_DONE;
     assign status_reg_o[1]= ALL_DONE;
+
+    /////////////////////////////////
+    // Datapath
+    /////////////////////////////////
         
-    // Registers for Weight Inputs
-    register # (DATA_WIDTH) u_reg_wt_1 (
-        .clk (clk),
-        .rst_n (rst_n),
-        .en (lat_wt_1),
-        .d (data_in),
-        .q (reg_wt_1_q)
-    );
-    register # (DATA_WIDTH) u_reg_wt_2 (
-        .clk (clk),
-        .rst_n (rst_n),
-        .en (lat_wt_2),
-        .d (data_in),
-        .q (reg_wt_2_q)
-    );
-    
-     // Instantiate Fetch and Align Unit
+    // Instantiate Fetch and Align Unit
     align u_align_smpl_wt (
         .clk (clk),
         .rst_n (rst_n),
         .data_in (data_in),
-        .addr_in (), //todo from counters
-        .smpl_wt_bound (), //todo hardwire or calculate from config-status reg.
-        .word1o2 (), //todo from counters
-        .in_smpl_word1_o (),
-        .in_smpl_word2_o (),
-        .wt_word1_o (),
-        .wt_word2_o ()
-);
-    )
-
-    register # (IN_WD) u_reg_wt_algn_1 (
-        .clk (clk),
-        .rst_n (rst_n),
-        .en (lat_wt_3),
-        .d (data_in[16:23]),
-        .q (reg_wt_3_q)
-    );
-    register # (IN_WD) u_reg_wt_algn_2 (
-        .clk (clk),
-        .rst_n (rst_n),
-        .en (lat_wt_4),
-        .d (data_in[24:31]),
-        .q (reg_wt_4_q)
+        .addr_in (addr_o),
+        .offset (f_a_offset),
+        .smpl_wt_bound (32'd64), //todo hardwire or calculate from config-status reg.
+        .in_smpl_word1_o (in_smpl_word1),
+        .in_smpl_word2_o (in_smpl_word2),
+        .wt_word1_o (wt_word1),
+        .wt_word2_o (wt_word2)
     );
 
-    // Registers for Input Samples
-    register # (IN_WD) u_reg_in_smpl_1 (
-        .clk (clk),
-        .rst_n (rst_n),
-        .en (lat_in_smpl_1),
-        .d (data_in[0:7]),
-        .q (reg_in_smpl_1_q)
+    // MUXes to select bw 1st and 5th in_smple and wts
+    mux2 #(IN_WD) u_mux_mult1_in1 (
+        .out (MULT1_IN1),
+        .in0 (in_smpl_word1[7:0]),
+        .in1 (in_smpl_word2),
+        .sel_i (sel_mux_mult1_in1)
     );
-    register #(IN_WD) u_reg_in_smpl_2 (
-        .clk (clk),
-        .rst_n (rst_n),
-        .en (lat_in_smpl_2),
-        .d (data_in[8:15]),
-        .q (reg_in_smpl_2_q)
-    );
-    register #(IN_WD) u_reg_in_smpl_3 (
-        .clk (clk),
-        .rst_n (rst_n),
-        .en (lat_in_smpl_3),
-        .d (data_in[16:23]),
-        .q (reg_in_smpl_3_q)
-    );
-    register #(IN_WD) u_reg_in_smpl_4 (
-        .clk (clk),
-        .rst_n (rst_n),
-        .en (lat_in_smpl_4),
-        .d (data_in[24:31]),
-        .q (reg_in_smpl_4_q)
+    mux2 #(IN_WD) u_mux_mult1_in2 (
+        .out (MULT1_IN2),
+        .in0 (wt_word1[7:0]),
+        .in1 (wt_word2),
+        .sel_i (sel_mux_mult1_in2)
     );
 
-    // Counter for in_samples
-    counter #(AddrWidth) u_count_in_smpl (
-        .clk_i (clk),
-        .rst_ni (rst_n),
-        .en_i (en_count_in_smpl),
-        .init_count_i (init_count_in_smpl),
-        .init_val_i (init_val_count_in_smpl),
-        .step_sz_i (step_count_in_smpl),
-        .limit_i(IN_TILE_SIZE),
-        .cur_count_o(in_smpl_addr),
-        .term_count_o(last_in_smpl)
-    );
-    // Counter for weights
-    counter #(AddrWidth) u_count_wt (
-        .clk_i (clk),
-        .rst_ni (rst_n),
-        .en_i (en_count_wt),
-        .init_count_i (init_count_wt),
-        .init_val_i (init_val_count_wt),
-        .step_sz_i (step_count_wt),
-        .limit_i(KERNEL_SIZE),
-        .cur_count_o(kernel_addr),
-        .term_count_o(last_wt)
-    );
-    // Counter for in_channels
-    counter #(AddrWidth) u_count_in_chnl (
-        .clk_i (clk),
-        .rst_ni (rst_n),
-        .en_i (en_count_in_chnl),
-        .init_count_i (init_count_in_chnl),
-        .init_val_i (init_val_count_in_chnl),
-        .step_sz_i (step_count_in_chnl),
-        .limit_i(IN_TILE_SIZE),
-        .cur_count_o(val_count_in_chnl),
-        .term_count_o(last_count_in_chnl)
-    );
+    assign MULT2_IN1 = in_smpl_word1 [15:8];
+    assign MULT2_IN2 = wt_word1 [15:8];
 
-    assign MULT1_IN1 = reg_wt_q [7:0];
-    assign MULT1_IN2 = reg_in_smpl_q [7:0];
+    assign MULT3_IN1 = in_smpl_word1 [23:16];
+    assign MULT3_IN2 = wt_word1 [23:16];
 
-    assign MULT2_IN1 = reg_wt_q [15:8];
-    assign MULT2_IN2 = reg_in_smpl_q [15:8];
-
-    assign MULT3_IN1 = reg_wt_q [23:16];
-    assign MULT3_IN2 = reg_in_smpl_q [23:16];
-
-    assign MULT4_IN1 = reg_wt_q [31:24];
-    assign MULT4_IN2 = reg_in_smpl_q [31:24];
+    assign MULT4_IN1 = in_smpl_word1 [31:24];
+    assign MULT4_IN2 = wt_word1 [31:24];
 
     // Instantiate Multipliers
     mult #(IN_WD) u_mult1 (
@@ -228,10 +145,10 @@ module conv1d_dapath (
         MULT4_IN2,
         PROD4
     ); 
-    assign PROD_EXT1 = PROD1[2*IN_WD-1] ? {16'd65535, PROD1} : {16'd0, PROD1};
-    assign PROD_EXT2 = PROD2[2*IN_WD-1] ? {16'd65535, PROD2} : {16'd0, PROD2};
-    assign PROD_EXT3 = PROD3[2*IN_WD-1] ? {16'd65535, PROD3} : {16'd0, PROD3};
-    assign PROD_EXT4 = PROD4[2*IN_WD-1] ? {16'd65535, PROD4} : {16'd0, PROD4};
+    assign PROD_EXT1 = PROD1[2*IN_WD-1] ? {16'hffff, PROD1} : {16'h0, PROD1};
+    assign PROD_EXT2 = PROD2[2*IN_WD-1] ? {16'hffff, PROD2} : {16'h0, PROD2};
+    assign PROD_EXT3 = PROD3[2*IN_WD-1] ? {16'hffff, PROD3} : {16'h0, PROD3};
+    assign PROD_EXT4 = PROD4[2*IN_WD-1] ? {16'hffff, PROD4} : {16'h0, PROD4};
 
     // Registers for Products
     register # (2*IN_WD) u_reg_prod1 (
@@ -264,87 +181,174 @@ module conv1d_dapath (
     );
 
     // Instantiate Adders
-    add #(OUT_WD) u_add1 (
-        ADD1_IN1,
-        ADD1_IN2,
+    add #(DATA_WIDTH) u_add1 (
+        reg_prod_1_q,
+        reg_prod_2_q,
         ADD1_OUT
     );
-    add #(OUT_WD) u_add2 (
-        ADD2_IN1,
-        ADD2_IN2,
+    add #(DATA_WIDTH) u_add2 (
+        reg_prod_3_q,
+        reg_prod_4_q,
         ADD2_OUT
     );
-    add #(OUT_WD) u_add3 (
-        ADD3_IN1,
-        ADD3_IN2,
+    add #(DATA_WIDTH) u_add3 (
+        ADD1_OUT,
+        ADD2_OUT,
         ADD3_OUT
     );
 
+    // MUX for u_add_acc ADD_ACC_IN1
+    mux2 #(DATA_WIDTH) u_mux_add_acc (
+        .out (ADD_ACC_IN1),
+        .in0 (ADD3_OUT),
+        .in1 (reg_prod_1_q),
+        .sel_i (sel_mux_add_acc)
+    );
+
     // Accumulation Adder
-    add #(OUT_WD) u_add_acc (
+    add #(DATA_WIDTH) u_add_acc (
         ADD_ACC_IN1,
         ADD_ACC_IN2,
         ADD_ACC_OUT
     );
 
-    // MUX for u_add_acc inputs
-    mux4 #(2*IN_WD) u_mux_prod (
-        .out (ADD_ACC_IN1),
-        .in0 (reg_prod_1_q),
-        .in1 (reg_prod_2_q),
-        .in2 (reg_prod_3_q),
-        .in3 (reg_prod_4_q),
-        .sel_i (mux_prod_sel)
-    );
-
-    // Adder for Address Calculation
-    add #(OUT_WD) u_add_addr (
-        ADD_ADDR_IN1,
-        ADD_ADDR_IN2,
-        ADD_ADDR_OUT
-    );
-
-    // MUXes for u_add_addr inputs
-    mux4 #(AddrWidth) u_mux_addr (
-        .out (ADD_ADDR_IN1),
-        .in0 (in_smpl_addr),
-        .in1 (kernel_addr),
-        .in2 (out_smpl_addr),
-        .in3 ('h0), // todo in smple channel addressing.
-        .sel_i (mux_addr_sel)
-    );
-    mux4 #(AddrWidth) u_mux_addr (
-        .out (ADD_ADDR_IN2),
-        .in0 (in_smpl_addr),
-        .in1 (kernel_addr),
-        .in2 (out_smpl_addr),
-        .in3 ('h0), // todo in smple channel addressing.
-        .sel_i (mux_addr_sel)
-    );
-
     // Accumulator Register
-    register # (OUT_WD) u_reg_acc (
+    register # (DATA_WIDTH) u_reg_acc (
         .clk (clk),
         .rst_n (rst_n),
         .en (lat_reg_acc),
         .d (ADD_ACC_OUT),
         .q (ADD_ACC_IN2)
     );
-
+    
     // Register for Output Samples
-    register # (OUT_WD) u_reg_out_data (
+    register # (DATA_WIDTH) u_reg_out_data (
         .clk (clk),
         .rst_n (rst_n),
         .en (lat_reg_out_data),
         .d (ADD_ACC_IN2),
         .q (wdata_o)
-    );    
+    );
 
+    //////////////////////////////
+    // Address Calculation Logic
+    /////////////////////////////
+
+    // Adder for Address Calculation
+    add #(DATA_WIDTH) u_add_addr (
+        ADD_ADDR_IN1,
+        ADD_ADDR_IN2,
+        ADD_ADDR_OUT
+    );
+
+    // Registers for in_smpl Addr
+    register # (AddrWidth) u_reg_in_smpl_addr (
+        .clk (clk),
+        .rst_n (rst_n),
+        .en (lat_in_smpl_addr),
+        .d (nxt_in_smpl_addr),
+        .q (in_smpl_addr)
+    );
+    register # (AddrWidth) u_reg_nxt_in_smpl_addr (
+        .clk (clk),
+        .rst_n (rst_n),
+        .en (lat_nxt_in_smpl_addr),
+        .d (ADD_ADDR_OUT),
+        .q (nxt_in_smpl_addr)
+    );
+
+    // Registers for kernel_addr
+    register # (AddrWidth) u_reg_kernel_addr (
+        .clk (clk),
+        .rst_n (rst_n),
+        .en (lat_kernel_addr),
+        .d (nxt_kernel_addr),
+        .q (kernel_addr)
+    );
+    register # (AddrWidth) u_reg_nxt_kernel_addr (
+        .clk (clk),
+        .rst_n (rst_n),
+        .en (lat_nxt_kernel_addr),
+        .d (ADD_ADDR_OUT),
+        .q (nxt_kernel_addr)
+    );
+
+    // Registers for out_smpl_addr
+    register # (AddrWidth) u_reg_out_smpl_addr (
+        .clk (clk),
+        .rst_n (rst_n),
+        .en (lat_out_smpl_addr),
+        .d (nxt_out_smpl_addr),
+        .q (out_smpl_addr)
+    );
+    register # (AddrWidth) u_reg_nxt_out_smpl_addr (
+        .clk (clk),
+        .rst_n (rst_n),
+        .en (lat_nxt_out_smpl_addr),
+        .d (ADD_ADDR_OUT),
+        .q (nxt_out_smpl_addr)
+    );
+
+    // MUX to select bw in_smpl and kernel offsets
+    mux2 #(3) u_mux_f_a_offset (
+        .out (f_a_offset)
+        .in0 (val_count_in_smpl_offset)
+        .in1 (val_count_kernel_offset) //todo kernel offset
+        .sel_i (sel_mux_f_a_offset)
+    )
+
+    // MUXes for u_add_addr inputs
+    mux4 #(AddrWidth) u_mux_add_addr_in1 (
+        .out (ADD_ADDR_IN1),
+        .in0 (in_smpl_addr),
+        .in1 (kernel_addr),
+        .in2 (out_smpl_addr),
+        .in3 ('h0), // todo in smple channel addressing.
+        .sel_i (sel_mux_add_addr_in1)
+    );
+
+    // Instantiate Counters for offsets
+    counter #(3) u_count_in_smpl_offset (
+        .clk_i (clk),
+        .rst_ni (rst_n),
+        .en_i (en_count_in_smpl_offset),
+        // .init_count_i();
+        // input logic [WD-1:0] init_val_i,
+        .step_sz_i ('h1),
+        .limit_i ('h4),    
+        .cur_count_o (val_count_in_smpl_offset)
+        // .term_count_o ()
+    );
+    counter #(7) u_count_chnl_tile (
+        .clk_i (clk),
+        .rst_ni (rst_n),
+        .en_i (en_count_chnl_tile),
+        // .init_count_i();
+        // input logic [WD-1:0] init_val_i,
+        .step_sz_i ('h1),
+        .limit_i (IN_TILE_SIZE),
+        .cur_count_o (val_count_chnl_tile)
+        // .term_count_o ()
+    );
+    counter #(3) u_count_kernel_offset (
+        .clk_i (clk),
+        .rst_ni (rst_n),
+        .en_i (en_count_kernel_offset),
+        // .init_count_i();
+        // input logic [WD-1:0] init_val_i,
+        .step_sz_i ('h1),
+        .limit_i ('h4),    
+        .cur_count_o (val_count_kernel_offset)
+        // .term_count_o ()
+    );
+
+    ////////////////////////////
     // Control Unit
+    ////////////////////////////
     typedef enum {
         IDLE,
-        FETCH_IN_SMPL,
-        FETCH_WT,
+        STATE_1,
+        STATE_2,
         STATE_3,
         STATE_4,
         STATE_5,
@@ -363,143 +367,149 @@ module conv1d_dapath (
     always_comb begin
         case (CURRENT_STATE)
             IDLE: begin
-                in_smpl_addr = 'h0; // hardwire in_smpl_addr = 0 todo later
-                kernel_addr = 'h64; // hardwire kernel_addr = 64 todo later
-                addr_o = 'h0;
+                in_smpl_addr = 'd0; // hardwire in_smpl_addr = 0 todo later
+                kernel_addr = 'd64; // hardwire kernel_addr = 64 todo later
+                out_smpl_addr = 'd112; // hardwire out_smpl_addr = 112 todo later
+                addr_o = 'd0;
                 req_o = 1'b0;
                 we_o = 1'b0;
                 be_o = 4'b0000;
                 wdata_o = 'h0;
-                lat_in_smpl_1 = 1'b0;
-                lat_in_smpl_2 = 1'b0;
-                lat_in_smpl_3 = 1'b0;
-                lat_in_smpl_4 = 1'b0;
-                lat_wt_1 = 1'b0;
-                lat_wt_2 = 1'b0;
-                lat_wt_3 = 1'b0;
-                lat_wt_4 = 1'b0;
-                en_count_in_smpl = 1'b0;
-                en_count_wt = 1'b0;
-                step_count_in_smpl = 8'h0;
-                step_count_wt = 8'h0;
-                init_count_in_smpl = 1'b1;
-                init_count_wt = 1'b1;
-                init_val_count_in_smpl = 8'h0;
-                init_val_count_wt = 8'h0;
+
+                lat_nxt_in_smpl_addr = 1'b0;
+                lat_nxt_kernel_addr = 1'b0;
+                lat_nxt_out_smpl_addr = 1'b0;
+
+                lat_in_smpl_addr = 1'b0;
+                lat_kernel_addr = 1'b0;
+                lat_out_smpl_addr = 1'b0;
+
+                en_count_in_smpl_offset = 1'b0;
+                en_count_chnl_tile = 1'b0;
+                en_count_kernel_offset = 1'b0;
 
                 status_reg_o = 32'h0;
-                NEXT_STATE = START ? FETCH_IN_SMPL : IDLE; // IF START = 1, then NEXT_STATE = FETCH_IN_SMPL else IDLE.
+                NEXT_STATE = START ? STATE_1 : IDLE; // IF START = 1, then NEXT_STATE = STATE_1 else IDLE.
             end
-            FETCH_IN_SMPL: begin // fetch input samples from in_smpl_addr word (32b - 4 samples)
+            STATE_1: begin // fetch in_smpl_word1 and increment in_smpl_addr by 1
+                // F_A with current Address and Offset
                 addr_o = in_smpl_addr;
+                sel_mux_f_a_offset = 'b0; // Select in_smpl_addr offset
                 req_o = 1'b1;
                 we_o = 1'b0;
                 be_o = 4'b1111;
                 wdata_o = 'h0;
-                lat_in_smpl_1 = 1'b1;
-                lat_in_smpl_2 = 1'b1;
-                lat_in_smpl_3 = 1'b1;
-                lat_in_smpl_4 = 1'b1;
-                lat_wt_1 = 1'b0;
-                lat_wt_2 = 1'b0;
-                lat_wt_3 = 1'b0;
-                lat_wt_4 = 1'b0;
-                en_count_in_smpl = 1'b1;
-                en_count_wt = 1'b0;
-                step_count_in_smpl = 'h4;
-                step_count_wt = 'h0;
+                // Update Addresses
+                sel_mux_add_addr_in1 = 2'b00; // Select current in_smpl_addr
+                ADD_ADDR_IN2 = 'd1; // Add 1 to current in_smpl_addr
+                lat_nxt_in_smpl_addr = 1'b1; // Save it as next_in_smpl_addr
+                lat_nxt_kernel_addr = 1'b0;
+                lat_nxt_out_smpl_addr = 1'b0;
+                // Disable counts (in case comming from enabled state)
+                en_count_in_smpl_offset = 1'b0;
+                en_count_chnl_tile = 1'b0;
+                en_count_kernel_offset = 1'b0;
 
                 IN_PROGRESS = 1'b1;
-                NEXT_STATE = FETCH_WT;
+                NEXT_STATE = STATE_2;
             end
-            FETCH_WT: begin // Fetch weights from kernel_addr word (32b - 4 samples)
-                addr_o = kernel_addr;
+
+            STATE_2: begin // Fetch kernel word 1 and increment kernel addr by 1
+                // F_A with current Address and Offset
+                addr_o = kernel_addr; // Apply addr for kernel
+                sel_mux_f_a_offset = 'b1; // Select kernel_addr offset
                 req_o = 1'b1;
                 we_o = 1'b0;
                 be_o = 4'b1111;
                 wdata_o = 'h0;
-                lat_in_smpl_1 = 1'b0;
-                lat_in_smpl_2 = 1'b0;
-                lat_in_smpl_3 = 1'b0;
-                lat_in_smpl_4 = 1'b0;
-                lat_wt_1 = 1'b1;
-                lat_wt_2 = 1'b1;
-                lat_wt_3 = 1'b1;
-                lat_wt_4 = 1'b1;
-                en_count_in_smpl = 1'b0;
-                en_count_wt = 1'b1;
-                step_count_in_smpl = 8'h0;
-                step_count_wt = 8'h4;
+                // Update Addresses
+                sel_mux_add_addr_in1 = 2'b01; // Select current kernel_addr
+                ADD_ADDR_IN2 = 'd1; // Add 1 to current kernel_addr
+                lat_nxt_in_smpl_addr = 1'b0;
+                lat_nxt_kernel_addr = 1'b1; // Save it as next_kernel_addr
+                lat_nxt_out_smpl_addr = 1'b0;
 
+                // Save prev. updated next_addrs as current addr
+                lat_in_smpl_addr = 1'b1; // Save next_in_smpl_addr as current in_smpl_addr
+                lat_kernel_addr = 1'b0;
+               
                 IN_PROGRESS = 1'b1;
                 NEXT_STATE = STATE_3;
             end
-            STATE_3: begin // Get remaining input samples, multiply previous
-                // Fetch
+            
+            STATE_3: begin // Fetch in_smpl word 2 and move to next pos (depending on offset)
+                // F_A with current Address and Offset
                 addr_o = in_smpl_addr;
+                sel_mux_f_a_offset = 'b0; // Select in_smpl_addr offset
                 req_o = 1'b1;
                 we_o = 1'b0;
                 be_o = 4'b1111;
                 wdata_o = 'h0;
-                lat_in_smpl_1 = 1'b1;
-                lat_in_smpl_2 = 1'b0;
-                lat_in_smpl_3 = 1'b0;
-                lat_in_smpl_4 = 1'b0;
-                lat_wt_1 = 1'b0;
-                lat_wt_2 = 1'b0;
-                lat_wt_3 = 1'b0;
-                lat_wt_4 = 1'b0;
-                en_count_in_smpl = 1'b1;
-                en_count_wt = 1'b0;
-                step_count_in_smpl = 8'h1;
-                step_count_wt = 8'h0;
-
-                // Execute
-                lat_prod_1 = 1'b1;
-                lat_prod_2 = 1'b1;
-                lat_prod_3 = 1'b1;
-                lat_prod_4 = 1'b1;
+                    
+                //Increment and check if offset meets threshold for next in_smpl addr
+                en_count_in_smpl_offset = 1'b1;
+                en_count_chnl_tile = 1'b0;
+                en_count_kernel_offset = 1'b0;
+                if (val_count_in_smpl_offset <= 4) begin
+                    sel_mux_add_addr_in1 = 2'b00; // Select current in_smpl_addr
+                    ADD_ADDR_IN2 = {DATA_WIDTH{1'b1}}; // Sub 1 back to word 1 of in_smpl_addr
+                    lat_nxt_in_smpl_addr = 1'b1; // Save it as next_in_smpl_addr
+                end // else keep the current in_smpl_addr (1+) value
+                // Save prev. updated next_addrs as current addr
+                lat_in_smpl_addr = 1'b0;
+                lat_kernel_addr = 1'b1; // Save next_kernel_addr as current kernel_addr
 
                 IN_PROGRESS = 1'b1;
                 NEXT_STATE = STATE_4;
             end
-            STATE_4: begin // Fetch weights from kernel_addr word (32b - 4 samples)
-                addr_o = kernel_addr;
+            STATE_4: begin // Fetch kernel word 2 and move to next pos (depending on offset)
+                // F_A with current Address and Offset
+                addr_o = kernel_addr; // Apply addr for kernel
+                sel_mux_f_a_offset = 'b1; // Select kernel_addr offset
                 req_o = 1'b1;
                 we_o = 1'b0;
                 be_o = 4'b1111;
                 wdata_o = 'h0;
-                lat_in_smpl_1 = 1'b0;
-                lat_in_smpl_2 = 1'b0;
-                lat_in_smpl_3 = 1'b0;
-                lat_in_smpl_4 = 1'b0;
-                lat_wt_1 = 1'b1;
-                lat_wt_2 = 1'b0;
-                lat_wt_3 = 1'b0;
-                lat_wt_4 = 1'b0;
-                en_count_in_smpl = 1'b0;
-                en_count_wt = 1'b1;
-                step_count_in_smpl = 8'h0;
-                step_count_wt = 8'h1;
+                //Increment and check if offset meets threshold for next kernel addr
+                en_count_in_smpl_offset = 1'b0;
+                en_count_chnl_tile = 1'b1; // cannot have 2 kernel_offset assign in 1 state
+                if (val_count_chnl_tile <= IN_TILE_SIZE) begin
+                    sel_mux_add_addr_in1 = 2'b01; // Select current kernel_addr
+                    ADD_ADDR_IN2 = {DATA_WIDTH{1'b1}}; // Sub 1 back to word 1 of kernel_addr
+                    lat_nxt_kernel_addr = 1'b1; // Save it as next_kernel_addr
+                end else begin // else keep the current kernel_add (1+) value
+                    en_count_kernel_offset = 1'b1; // also inc kernel offset
+                end
+                // Save prev. updated next_addrs as current addr
+                lat_in_smpl_addr = 1'b1; // Save next_in_smpl_addr as current in_smpl_addr
+                lat_kernel_addr = 1'b0;
+                lat_out_smpl_addr = 1'b0;
 
                 IN_PROGRESS = 1'b1;
-                NEXT_STATE = STATE_5;
+                NEXT_STATE = STATE_1;
             end
-            STATE_5: begin
-                init_count_in_smpl = 1'b0;
-                init_count_wt = 1'b0;
-                init_val_count_in_smpl = 'h0;
-                init_val_count_wt = 'h0;
-            end
+            // STATE_5: begin // Fetch weights from kernel_addr word (32b - 4 samples)
+            //     addr_o = kernel_addr;
+            //     req_o = 1'b1;
+            //     we_o = 1'b0;
+            //     be_o = 4'b1111;
+            //     wdata_o = 'h0;
+
+            //     en_count_in_smpl = 1'b0;
+            //     en_count_wt = 1'b1;
+            //     step_count_in_smpl = 8'h0;
+            //     step_count_wt = 8'h1;
+
+            //     IN_PROGRESS = 1'b1;
+            //     NEXT_STATE = STATE_5;
+            // end
+            // STATE_5: begin
+            //     init_count_in_smpl = 1'b0;
+            //     init_count_wt = 1'b0;
+            //     init_val_count_in_smpl = 'h0;
+            //     init_val_count_wt = 'h0;
+            // end
             default: begin
-                lat_in_smpl_1 = 1'b0;
-                lat_in_smpl_2 = 1'b0;
-                lat_in_smpl_3 = 1'b0;
-                lat_in_smpl_4 = 1'b0;
-                lat_wt_1 = 1'b0;
-                lat_wt_2 = 1'b0;
-                lat_wt_3 = 1'b0;
-                lat_wt_4 = 1'b0;
                 NEXT_STATE = IDLE;
             end
         endcase

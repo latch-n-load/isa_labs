@@ -3,7 +3,7 @@ module align (
     input rst_n,
     input [31:0] data_in,
     input [31:0] addr_in,
-    input [1:0] offset,
+    input [2:0] offset,
     input [31:0] smpl_wt_bound,
     output reg [31:0] in_smpl_word1_o,
     output reg [31:0] in_smpl_word2_o,
@@ -31,19 +31,19 @@ always_ff @(posedge clk or negedge rst_n) begin
                 in_smpl_word1 <= in_smpl_word1;
                 in_smpl_1st_word <= 1'b1;
                 case (offset)
-                    2'h0: begin
+                    'h0: begin
                         in_smpl_word1_a <= in_smpl_word1[31:0];
                         in_smpl_word2_a <= {24'h0, data_in[7:0]};
                     end
-                    2'h1 : begin
+                    'h1 : begin
                         in_smpl_word1_a <= {in_smpl_word1[31:8], data_in[7:0]};
                         in_smpl_word2_a <= {24'h0, data_in[15:8]};
                     end
-                    2'h2 : begin
+                    'h2 : begin
                         in_smpl_word1_a <= {in_smpl_word1[31:16], data_in[15:0]};
                         in_smpl_word2_a <= {24'h0, data_in[23:16]};
                     end
-                    2'h3 : begin
+                    'h3 : begin
                         in_smpl_word1_a <= {in_smpl_word1[31:24], data_in[23:0]};
                         in_smpl_word2_a <= {24'h0, data_in[31:24]};
                     end
@@ -61,19 +61,19 @@ always_ff @(posedge clk or negedge rst_n) begin
                 wt_word1 <= wt_word1;
                 wt_1st_word <= 1'b1;
                 case (offset)
-                    2'h0: begin
+                    'h0: begin
                         wt_word1_o <= wt_word1[31:0];
                         wt_word2_o <= {24'h0, data_in[7:0]};
                     end
-                    2'h1 : begin
+                    'h1 : begin
                         wt_word1_o <= {wt_word1[31:8], data_in[7:0]};
                         wt_word2_o <= {24'h0, data_in[15:8]};
                     end
-                    2'h2 : begin
+                    'h2 : begin
                         wt_word1_o <= {wt_word1[31:16], data_in[15:0]};
                         wt_word2_o <= {24'h0, data_in[23:16]};
                     end
-                    2'h3 : begin
+                    'h3 : begin
                         wt_word1_o <= {wt_word1[31:24], data_in[23:0]};
                         wt_word2_o <= {24'h0, data_in[31:24]};
                     end
