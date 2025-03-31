@@ -1,12 +1,16 @@
 # FSM States
 
-IDLE: Initialize everything
-STATE_1: FETCH_IN_SMPL_WORD1 and increment in_smpl_addr by 1
-STATE_2: Fetch kernel word 1 and increment kernel addr by 1
-STATE_3: Fetch in_smpl word 2 and increment in_smpl addr to next location
-STATE_4: Fetch kernel word 2 and increment kernel addr to next location  
+- IDLE: Initialize everything
+- STATE_1: FETCH_IN_SMPL_WORD1 and increment in_smpl_addr by 1
+- STATE_2: Fetch kernel word 1 and increment kernel addr by 1
+- STATE_3: Fetch in_smpl word 2 and increment in_smpl addr to next location
+- STATE_4: Fetch kernel word 2 and increment kernel addr to next location  
 
-## Does the RAM address increment by 4 or 1 for word addressing?
+# ToDo
+- Understand how conv1d_tb.cpp works?
+- Setup verilator environment
+
+# Misc.
 
 This repository contains the code for a 1D multichannel convolution accelerator.
 
