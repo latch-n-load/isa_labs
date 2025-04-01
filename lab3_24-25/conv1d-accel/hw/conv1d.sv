@@ -22,12 +22,12 @@ module conv1d (
 
   // Interface towards internal memory
   input  conv1d_obi_pkg::obi_req_t  mem_req_i,
-  output conv1d_obi_pkg::obi_resp_t mem_rsp_o
+  output conv1d_obi_pkg::obi_resp_t mem_rsp_o,
 
   // TODO: add here other interface signals (e.g., from the config. registers)
   // edit-aa
-  output  conv1d_reg_pkg::reg_req_t reg_req_o;
-  input   conv1d_reg_pkg::reg_resp_t reg_rsp_o;
+  output  conv1d_reg_pkg::reg_req_t reg_req_o,
+  input   conv1d_reg_pkg::reg_resp_t reg_rsp_o,
   // edit-aa
 );
   // PARAMETERS
@@ -60,7 +60,6 @@ module conv1d (
     .rst_n (rst_ni),
     .config_reg_i (), //todo develop and connect config-status reg.
     .status_reg_o (), //todo develop and connect config-status reg.
-    .addr_o ()
     .data_in (mem_rsp),
     .req_o (),
     .we_o (),

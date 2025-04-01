@@ -28,6 +28,16 @@ filesets:
     - hw/control-reg/rtl/conv1d_control_reg_pkg.sv
     - hw/control-reg/rtl/conv1d_control_reg_top.sv
     - hw/control-reg/conv1d_control_reg.sv
+    # edit-aa
+    - hw/core_comps/adder.sv
+    - hw/core_comps/counter.sv
+    - hw/core_comps/fetch_align.sv
+    - hw/core_comps/multiplier.sv
+    - hw/core_comps/mux2.sv
+    - hw/core_comps/mux4.sv
+    - hw/core_comps/register.sv
+    - hw/conv1d_core.sv
+    # edit-aa
     - hw/conv1d.sv
     - hw/conv1d_obi.sv
     - hw/conv1d_obi_to_sram_gnt.sv

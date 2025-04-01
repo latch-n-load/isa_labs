@@ -1,11 +1,10 @@
-module conv1d_dapath (
+module conv1d_core #(
     parameter int unsigned IN_WD = 32'd8,
-    parameter int unsigned KERNEL_SZ = 32'd5
+    parameter int unsigned KERNEL_SZ = 32'd5,
     parameter int unsigned TILE_SZ = 32'd8,
     parameter int unsigned NUM_WORDS = 32'd128,  // Number of Words in data array
     parameter int unsigned DATA_WIDTH = 32'd32,  // Data signal width
     localparam int unsigned AddrWidth = (NUM_WORDS > 32'd1) ? unsigned'($clog2(NUM_WORDS)) : 32'd1
-
 ) (
     input logic clk,
     input logic rst_n,
@@ -62,18 +61,18 @@ module conv1d_dapath (
     wire [2*IN_WD-1:0] reg_prod_1_q, reg_prod_2_q, reg_prod_3_q, reg_prod_4_q; // Registers for Products
     wire [KERNEL_SZ*2*IN_WD-1:0] PRODS;
     wire [DATA_WIDTH-1:0] reg_acc_q;
-    wire int unsigned [AddrWidth-1:0] kernel_addr ;
-    reg int unsigned [AddrWidth-1:0] in_smpl_addr;
-    wire int unsigned [AddrWidth-1:0] out_smpl_addr;
+    wire [AddrWidth-1:0] kernel_addr ;
+    reg [AddrWidth-1:0] in_smpl_addr; //todo reg perche
+    wire [AddrWidth-1:0] out_smpl_addr;
 
     // Signals for config and status registers
     wire logic START;
-    wire int unsigned [4:0] IN_TILE_SIZE;
-    wire int unsigned [4:0] IN_CHANNELS;
-    wire int unsigned [3:0] KERNEL_SIZE;
+    wire [4:0] IN_TILE_SIZE;
+    wire [4:0] IN_CHANNELS;
+    wire [3:0] KERNEL_SIZE;
     wire logic IN_PROGRESS;
     wire logic unsigned [4:0] CHANNELS_DONE;
-    wire logic ALL_DONE
+    wire logic ALL_DONE;
 
     assign START = config_reg_i [0];
     assign IN_TILE_SIZE = config_reg_i [5:1];
@@ -125,22 +124,22 @@ module conv1d_dapath (
     assign MULT4_IN2 = wt_word1 [31:24];
 
     // Instantiate Multipliers
-    mult #(IN_WD) u_mult1 (
+    multiplier #(IN_WD) u_mult1 (
         MULT1_IN1,
         MULT1_IN2,
         PROD1
     );
-    mult #(IN_WD) u_mult2 (
+    multiplier #(IN_WD) u_mult2 (
         MULT2_IN1,
         MULT2_IN2,
         PROD2
     );
-    mult #(IN_WD) u_mult3 (
+    multiplier #(IN_WD) u_mult3 (
         MULT3_IN1,
         MULT3_IN2,
         PROD3
     ); 
-    mult #(IN_WD) u_mult4 (
+    multiplier #(IN_WD) u_mult4 (
         MULT4_IN1,
         MULT4_IN2,
         PROD4
@@ -181,17 +180,17 @@ module conv1d_dapath (
     );
 
     // Instantiate Adders
-    add #(DATA_WIDTH) u_add1 (
+    adder #(DATA_WIDTH) u_add1 (
         reg_prod_1_q,
         reg_prod_2_q,
         ADD1_OUT
     );
-    add #(DATA_WIDTH) u_add2 (
+    adder #(DATA_WIDTH) u_add2 (
         reg_prod_3_q,
         reg_prod_4_q,
         ADD2_OUT
     );
-    add #(DATA_WIDTH) u_add3 (
+    adder #(DATA_WIDTH) u_add3 (
         ADD1_OUT,
         ADD2_OUT,
         ADD3_OUT
@@ -206,7 +205,7 @@ module conv1d_dapath (
     );
 
     // Accumulation Adder
-    add #(DATA_WIDTH) u_add_acc (
+    adder #(DATA_WIDTH) u_add_acc (
         ADD_ACC_IN1,
         ADD_ACC_IN2,
         ADD_ACC_OUT
@@ -235,7 +234,7 @@ module conv1d_dapath (
     /////////////////////////////
 
     // Adder for Address Calculation
-    add #(DATA_WIDTH) u_add_addr (
+    adder #(DATA_WIDTH) u_add_addr (
         ADD_ADDR_IN1,
         ADD_ADDR_IN2,
         ADD_ADDR_OUT
@@ -291,11 +290,11 @@ module conv1d_dapath (
 
     // MUX to select bw in_smpl and kernel offsets
     mux2 #(3) u_mux_f_a_offset (
-        .out (f_a_offset)
-        .in0 (val_count_in_smpl_offset)
-        .in1 (val_count_kernel_offset) //todo kernel offset
+        .out (f_a_offset),
+        .in0 (val_count_in_smpl_offset),
+        .in1 (val_count_kernel_offset), //todo kernel offset
         .sel_i (sel_mux_f_a_offset)
-    )
+    );
 
     // MUXes for u_add_addr inputs
     mux4 #(AddrWidth) u_mux_add_addr_in1 (
@@ -351,7 +350,7 @@ module conv1d_dapath (
         STATE_2,
         STATE_3,
         STATE_4,
-        STATE_5,
+        STATE_5
     } STATE;
 
     STATE CURRENT_STATE, NEXT_STATE;

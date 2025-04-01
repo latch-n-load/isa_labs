@@ -1,11 +1,11 @@
 module counter #(
   parameter int WD = 8  // Default counter width (8-bit)
 ) (
-  input logic clk_i,          // Clock
-  input logic rst_ni,      // Active-low reset
-  input logic en_i,       // Counter enable
-  input logic init_count_i;
-  input logic [WD-1:0] init_val_i,
+  input logic clk_i,
+  input logic rst_ni, // Active-low reset
+  input logic en_i, // Counter enable
+  input logic init_count_i, // Initialize to initial val
+  input logic [WD-1:0] init_val_i, // Initial val
   input logic [WD-1:0] step_sz_i,
   input logic [WD-1:0] limit_i,    // Programmable limit_i
   output logic [WD-1:0] cur_count_o,  // Current counter value
