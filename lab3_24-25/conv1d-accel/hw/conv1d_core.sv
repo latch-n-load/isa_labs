@@ -23,56 +23,58 @@ module conv1d_core #(
 );
 
     // Multipliers in and out
-    wire [IN_WD-1:0] MULT1_IN1, MULT1_IN2;
-    wire [IN_WD-1:0] MULT2_IN1, MULT2_IN2;
-    wire [IN_WD-1:0] MULT3_IN1, MULT3_IN2;
-    wire [IN_WD-1:0] MULT4_IN1, MULT4_IN2;
-    wire [2*IN_WD-1:0] PROD1, PROD2, PROD3, PROD4;
-    wire [DATA_WIDTH-1:0] PROD_EXT1, PROD_EXT1, PROD_EXT1, PROD_EXT1;
+    logic [IN_WD-1:0] MULT1_IN1, MULT1_IN2;
+    logic [IN_WD-1:0] MULT2_IN1, MULT2_IN2;
+    logic [IN_WD-1:0] MULT3_IN1, MULT3_IN2;
+    logic [IN_WD-1:0] MULT4_IN1, MULT4_IN2;
+    logic [2*IN_WD-1:0] PROD1, PROD2, PROD3, PROD4;
+    logic [DATA_WIDTH-1:0] PROD_EXT1, PROD_EXT2, PROD_EXT3, PROD_EXT4;
 
     // Adder in and out
-    wire [DATA_WIDTH-1:0] ADD_ACC_IN1, ADD_ACC_IN2;
-    wire [DATA_WIDTH-1:0] ADD_ADDR_IN1, ADD_ADDR_IN2;
-    wire [DATA_WIDTH-1:0] ADD1_OUT, ADD2_OUT, ADD3_OUT, ADD_ACC_OUT, ADD_ADDR_OUT;
+    logic [DATA_WIDTH-1:0] ADD_ACC_IN1, ADD_ACC_IN2;
+    logic [DATA_WIDTH-1:0] ADD_ADDR_IN1, ADD_ADDR_IN2;
+    logic [DATA_WIDTH-1:0] ADD1_OUT, ADD2_OUT, ADD3_OUT, ADD_ACC_OUT, ADD_ADDR_OUT;
 
     // Control signals
-    wire logic sel_mux_mult1_in1, sel_mux_mult1_in2;
-    wire logic lat_reg_acc, lat_reg_out_data;
-    wire logic sel_mux_add_acc, sel_mux_f_a_offset;
-    wire logic lat_prod_1, lat_prod_2, lat_prod_3, lat_prod_4;
-    wire logic [1:0] sel_mux_add_addr_in1, sel_mux_add_addr_in1;
-    wire lat_nxt_kernel_addr, lat_nxt_in_smpl_addr, lat_nxt_out_smpl_addr;
+    logic sel_mux_mult1_in1, sel_mux_mult1_in2;
+    logic lat_reg_acc, lat_reg_out_data;
+    logic sel_mux_add_acc, sel_mux_f_a_offset;
+    logic lat_prod_1, lat_prod_2, lat_prod_3, lat_prod_4;
+    logic [1:0] sel_mux_add_addr_in1, sel_mux_add_addr_in2;
+    logic lat_in_smpl_addr, lat_kernel_addr, lat_out_smpl_addr;
+    logic lat_nxt_kernel_addr, lat_nxt_in_smpl_addr, lat_nxt_out_smpl_addr;
+    
 
     // Counters signals
-    wire logic en_count_in_smpl_offset;
-    wire logic [2:0] val_count_in_smpl_offset, val_count_kernel_offset;
-    wire logic [7:0] val_count_chnl_tile;
-    wire logic [2:0] f_a_offset;
-    // wire logic en_count_in_smpl, init_count_in_smpl, last_in_smpl;
-    // wire [8:0] step_count_in_smpl, init_val_count_in_smpl, val_count_in_smpl;
-    // wire logic en_count_wt, init_count_wt, last_wt;
-    // wire [8:0] step_count_wt, init_val_count_wt, val_count_wt;
-    // wire logic en_count_in_chnl, init_count_in_chnl, last_count_in_chnl;
-    // wire [8:0] step_count_in_chnl, init_val_count_in_chnl, val_count_in_chnl;
+    logic en_count_in_smpl_offset, en_count_chnl_tile, en_count_kernel_offset;
+    logic [2:0] val_count_in_smpl_offset, val_count_kernel_offset;
+    logic [7:0] val_count_chnl_tile;
+    logic [2:0] f_a_offset;
+    // logic en_count_in_smpl, init_count_in_smpl, last_in_smpl;
+    // logic [8:0] step_count_in_smpl, init_val_count_in_smpl, val_count_in_smpl;
+    // logic en_count_wt, init_count_wt, last_wt;
+    // logic [8:0] step_count_wt, init_val_count_wt, val_count_wt;
+    // logic en_count_in_chnl, init_count_in_chnl, last_count_in_chnl;
+    // logic [8:0] step_count_in_chnl, init_val_count_in_chnl, val_count_in_chnl;
 
     // Intermediate signals
-    wire [DATA_WIDTH-1:0] wt_word1, in_smpl_word1;
-    wire [IN_WD-1:0] wt_word2, in_smpl_word2;
-    wire [2*IN_WD-1:0] reg_prod_1_q, reg_prod_2_q, reg_prod_3_q, reg_prod_4_q; // Registers for Products
-    wire [KERNEL_SZ*2*IN_WD-1:0] PRODS;
-    wire [DATA_WIDTH-1:0] reg_acc_q;
-    wire [AddrWidth-1:0] kernel_addr ;
+    logic [DATA_WIDTH-1:0] wt_word1, in_smpl_word1;
+    logic [IN_WD-1:0] wt_word2, in_smpl_word2;
+    logic [2*IN_WD-1:0] reg_prod_1_q, reg_prod_2_q, reg_prod_3_q, reg_prod_4_q; // Registers for Products
+    logic [KERNEL_SZ*2*IN_WD-1:0] PRODS;
+    logic [DATA_WIDTH-1:0] reg_acc_q;
+    logic [AddrWidth-1:0] kernel_addr ;
     reg [AddrWidth-1:0] in_smpl_addr; //todo reg perche
-    wire [AddrWidth-1:0] out_smpl_addr;
+    logic [AddrWidth-1:0] out_smpl_addr;
 
     // Signals for config and status registers
-    wire logic START;
-    wire [4:0] IN_TILE_SIZE;
-    wire [4:0] IN_CHANNELS;
-    wire [3:0] KERNEL_SIZE;
-    wire logic IN_PROGRESS;
-    wire logic unsigned [4:0] CHANNELS_DONE;
-    wire logic ALL_DONE;
+    logic START;
+    logic [4:0] IN_TILE_SIZE;
+    logic [4:0] IN_CHANNELS;
+    logic [3:0] KERNEL_SIZE;
+    logic IN_PROGRESS;
+    logic unsigned [4:0] CHANNELS_DONE;
+    logic ALL_DONE;
 
     assign START = config_reg_i [0];
     assign IN_TILE_SIZE = config_reg_i [5:1];
@@ -373,7 +375,6 @@ module conv1d_core #(
                 req_o = 1'b0;
                 we_o = 1'b0;
                 be_o = 4'b0000;
-                wdata_o = 'h0;
 
                 lat_nxt_in_smpl_addr = 1'b0;
                 lat_nxt_kernel_addr = 1'b0;
@@ -397,7 +398,6 @@ module conv1d_core #(
                 req_o = 1'b1;
                 we_o = 1'b0;
                 be_o = 4'b1111;
-                wdata_o = 'h0;
                 // Update Addresses
                 sel_mux_add_addr_in1 = 2'b00; // Select current in_smpl_addr
                 ADD_ADDR_IN2 = 'd1; // Add 1 to current in_smpl_addr
@@ -420,7 +420,6 @@ module conv1d_core #(
                 req_o = 1'b1;
                 we_o = 1'b0;
                 be_o = 4'b1111;
-                wdata_o = 'h0;
                 // Update Addresses
                 sel_mux_add_addr_in1 = 2'b01; // Select current kernel_addr
                 ADD_ADDR_IN2 = 'd1; // Add 1 to current kernel_addr
@@ -442,9 +441,7 @@ module conv1d_core #(
                 sel_mux_f_a_offset = 'b0; // Select in_smpl_addr offset
                 req_o = 1'b1;
                 we_o = 1'b0;
-                be_o = 4'b1111;
-                wdata_o = 'h0;
-                    
+                be_o = 4'b1111;                    
                 //Increment and check if offset meets threshold for next in_smpl addr
                 en_count_in_smpl_offset = 1'b1;
                 en_count_chnl_tile = 1'b0;
@@ -468,7 +465,6 @@ module conv1d_core #(
                 req_o = 1'b1;
                 we_o = 1'b0;
                 be_o = 4'b1111;
-                wdata_o = 'h0;
                 //Increment and check if offset meets threshold for next kernel addr
                 en_count_in_smpl_offset = 1'b0;
                 en_count_chnl_tile = 1'b1; // cannot have 2 kernel_offset assign in 1 state
@@ -492,8 +488,6 @@ module conv1d_core #(
             //     req_o = 1'b1;
             //     we_o = 1'b0;
             //     be_o = 4'b1111;
-            //     wdata_o = 'h0;
-
             //     en_count_in_smpl = 1'b0;
             //     en_count_wt = 1'b1;
             //     step_count_in_smpl = 8'h0;
