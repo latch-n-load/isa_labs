@@ -1,10 +1,12 @@
-module align (
+module fetch_align #(
+    parameter int unsigned AddrWidth = 32'd7
+)(
     input clk,
     input rst_n,
     input [31:0] data_in,
-    input [31:0] addr_in,
+    input [AddrWidth:0] addr_in,
     input [2:0] offset,
-    input [31:0] smpl_wt_bound,
+    input [AddrWidth:0] smpl_wt_bound,
     output reg [31:0] in_smpl_word1_o,
     output reg [31:0] in_smpl_word2_o,
     output reg [31:0] wt_word1_o,

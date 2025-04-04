@@ -66,6 +66,7 @@ module conv1d_core #(
     logic [AddrWidth-1:0] kernel_addr ;
     reg [AddrWidth-1:0] in_smpl_addr; //todo reg perche
     logic [AddrWidth-1:0] out_smpl_addr;
+    logic [AddrWidth-1:0] nxt_in_smpl_addr, nxt_kernel_addr, nxt_out_smpl_addr;
 
     // Signals for config and status registers
     logic START;
@@ -89,7 +90,7 @@ module conv1d_core #(
     /////////////////////////////////
         
     // Instantiate Fetch and Align Unit
-    align u_align_smpl_wt (
+    fetch_align #(AddrWidth) u_f_a_smpl_wt (
         .clk (clk),
         .rst_n (rst_n),
         .data_in (data_in),
@@ -152,28 +153,28 @@ module conv1d_core #(
     assign PROD_EXT4 = PROD4[2*IN_WD-1] ? {16'hffff, PROD4} : {16'h0, PROD4};
 
     // Registers for Products
-    register # (2*IN_WD) u_reg_prod1 (
+    register # (DATA_WIDTH) u_reg_prod1 (
         .clk (clk),
         .rst_n (rst_n),
         .en (lat_prod_1),
         .d (PROD_EXT1),
         .q (reg_prod_1_q)
     );
-    register #(2*IN_WD) u_reg_prod2 (
+    register #(DATA_WIDTH) u_reg_prod2 (
         .clk (clk),
         .rst_n (rst_n),
         .en (lat_prod_2),
         .d (PROD_EXT2),
         .q (reg_prod_2_q)
     );
-    register #(2*IN_WD) u_reg_prod3 (
+    register #(DATA_WIDTH) u_reg_prod3 (
         .clk (clk),
         .rst_n (rst_n),
         .en (lat_prod_3),
         .d (PROD_EXT3),
         .q (reg_prod_3_q)
     );
-    register #(2*IN_WD) u_reg_prod4 (
+    register #(DATA_WIDTH) u_reg_prod4 (
         .clk (clk),
         .rst_n (rst_n),
         .en (lat_prod_4),
@@ -313,12 +314,12 @@ module conv1d_core #(
         .clk_i (clk),
         .rst_ni (rst_n),
         .en_i (en_count_in_smpl_offset),
-        // .init_count_i();
-        // input logic [WD-1:0] init_val_i,
+        .init_count_i(),
+        .init_val_i(),
         .step_sz_i ('h1),
         .limit_i ('h4),    
-        .cur_count_o (val_count_in_smpl_offset)
-        // .term_count_o ()
+        .cur_count_o (val_count_in_smpl_offset),
+        .term_count_o ()
     );
     counter #(7) u_count_chnl_tile (
         .clk_i (clk),
@@ -360,6 +361,9 @@ module conv1d_core #(
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             CURRENT_STATE <= IDLE;
+            in_smpl_addr <= 'd0; // hardwire in_smpl_addr = 0 todo later
+            kernel_addr <= 'd64; // hardwire kernel_addr = 64 todo later
+            out_smpl_addr <= 'd112; // hardwire out_smpl_addr = 112 todo later
         end else begin
             CURRENT_STATE <= NEXT_STATE;
         end
@@ -368,9 +372,6 @@ module conv1d_core #(
     always_comb begin
         case (CURRENT_STATE)
             IDLE: begin
-                in_smpl_addr = 'd0; // hardwire in_smpl_addr = 0 todo later
-                kernel_addr = 'd64; // hardwire kernel_addr = 64 todo later
-                out_smpl_addr = 'd112; // hardwire out_smpl_addr = 112 todo later
                 addr_o = 'd0;
                 req_o = 1'b0;
                 we_o = 1'b0;

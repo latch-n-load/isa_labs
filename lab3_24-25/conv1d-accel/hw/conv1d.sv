@@ -27,7 +27,7 @@ module conv1d (
   // TODO: add here other interface signals (e.g., from the config. registers)
   // edit-aa
   output  conv1d_reg_pkg::reg_req_t reg_req_o,
-  input   conv1d_reg_pkg::reg_resp_t reg_rsp_o,
+  input   conv1d_reg_pkg::reg_resp_t reg_rsp_o
   // edit-aa
 );
   // PARAMETERS
