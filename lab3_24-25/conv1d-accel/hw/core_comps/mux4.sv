@@ -6,7 +6,7 @@ module mux4 #(
   input  [WD-1:0] in1,
   input  [WD-1:0] in2,
   input  [WD-1:0] in3,
-  input  [1:0] sel_i
+  input  [   1:0] sel_i
 );
 
   reg [WD-1:0] I;

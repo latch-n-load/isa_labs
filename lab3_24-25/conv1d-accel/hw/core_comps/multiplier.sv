@@ -1,8 +1,8 @@
 module multiplier #(
   parameter WD = 8
 ) (
-  input signed [WD-1:0] IN1,
-  input signed [WD-1:0] IN2,
+  input  signed     [  WD-1:0] IN1,
+  input  signed     [  WD-1:0] IN2,
   output reg signed [2*WD-1:0] OUT
 );
 

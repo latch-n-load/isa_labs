@@ -38,7 +38,10 @@ module conv1d_obi (
 
 
   // Registers <--> Hanrdware counter
-
+  // edit-aa
+  wire [31:0] config_reg;
+  wire [31:0] stat_reg;
+  // edit-aa
 
   // --------------
   // CONV1D MODULE
@@ -49,10 +52,13 @@ module conv1d_obi (
     .rst_ni(rst_ni),
 
     .mem_req_i(obi_req_i),
-    .mem_rsp_o(obi_rsp_o)
+    .mem_rsp_o(obi_rsp_o),
 
     // TODO: Define the conv1d accelerator interface and connect it to the obi wrapper
-
+    // edit-aa
+    .config_reg_i(config_reg),
+    .status_reg_o(stat_reg)
+    // edit-aa
   );
 
   // -----------------
@@ -63,10 +69,13 @@ module conv1d_obi (
     .clk_i (clk_i),
     .rst_ni(rst_ni),
     .req_i (reg_req_i),
-    .rsp_o (reg_rsp_o)
+    .rsp_o (reg_rsp_o),
 
     // TODO: Connect the control registers to the conv1d accelerator
-
+    // edit-aa
+    .config_reg_o(config_reg),
+    .stat_reg_i  (stat_reg)
+    // edit-aa
   );
 
   // ----------

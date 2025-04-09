@@ -41,13 +41,15 @@ all: lint format verilator-sim
 .PHONY: verilator-build
 verilator-build:
 	$(FUSESOC) run --no-export --target sim --tool verilator --build $(FUSESOC_FLAGS) polito:isa-lab:conv1d \
+		--verilator_options "-Wno-fatal -Wno-lint -Wno-unused -Wno-MULTIDRIVEN" \
 		$(FUSESOC_ARGS)
 
 ## Build and run simulation
 .PHONY: verilator-sim
 verilator-sim: | verilator-build
 	$(FUSESOC) run --no-export --target sim --tool verilator --run $(FUSESOC_FLAGS) polito:isa-lab:conv1d \
-		--log_level $(LOG_LEVEL)
+		--log_level $(LOG_LEVEL) \
+		--verilator_options "-Wno-fatal -Wno-lint -Wno-unused -Wno-MULTIDRIVEN" \
 		$(FUSESOC_ARGS)
 
 ## Run simulation

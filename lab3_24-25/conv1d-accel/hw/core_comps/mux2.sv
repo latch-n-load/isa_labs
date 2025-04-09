@@ -4,7 +4,7 @@ module mux2 #(
   output [WD-1:0] out,
   input  [WD-1:0] in0,
   input  [WD-1:0] in1,
-  input          sel_i
+  input           sel_i
 );
 
   reg [WD-1:0] I;

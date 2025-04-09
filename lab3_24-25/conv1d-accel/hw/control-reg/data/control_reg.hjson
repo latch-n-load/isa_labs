@@ -41,6 +41,29 @@
                     resval: "0",
                 }
                 // TODO: add more fields if needed
+                // edit-aa
+                {
+                    bits: "1:5",
+                    name: "IN_TILE_SIZE",
+                    desc: '''
+                        Indicates the number of samples in a tile for each channel
+                    ''',
+                },
+                {
+                    bits: "6:10",
+                    name: "IN_CHANNELS",
+                    desc: '''
+                        Indicates the number of input channels
+                    ''',
+                },
+                {
+                    bits: "11:14",
+                    name: "KERNEL_SIZE",
+                    desc: '''
+                        Indicates the number weights in each kernel of a channel
+                    ''',
+                }
+                // edit-aa
             ],
             swaccess: "rw",
             hwaccess: "hro",

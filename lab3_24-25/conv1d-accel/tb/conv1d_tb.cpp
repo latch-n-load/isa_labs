@@ -43,6 +43,10 @@
 #define WATCHDOG_TIMEOUT 500 // cycles to wait for a program step to complete
 #define END_OF_TEST_TIMEOUT 10 // cycles between done assertion and simulation end
 
+// edit-aa
+#define TITLE_SIZE 16 // samples per channel calculated at a time 
+// edit-aa
+
 // Generate clock and reset
 void clkGen(Vconv1d_tb_wrapper *dut);
 void rstDut(Vconv1d_tb_wrapper *dut, vluint64_t sim_time);
@@ -175,9 +179,9 @@ int main(int argc, char *argv[])
             // Write input matrix A to accelerator private memory
             case 0:
                 if (!obi_accepted) {
-                    obi_data = *((uint32_t *)(&A[obi_addr]));
+                    obi_data = *((uint32_t *)(&A[obi_addr])); // reads 32-b from A
                     TB_LOG(LOG_HIGH, "Writing '%x' to address '%x'", obi_data, obi_addr);
-                    obi_req = genObiWriteReqTx(obi_addr, obi_data, 0xf);
+                    obi_req = genObiWriteReqTx(obi_addr, obi_data, 0xf); // sends 32-b to conv1d
                     break;
                 }
                 obi_accepted = false;
@@ -187,7 +191,10 @@ int main(int argc, char *argv[])
                 // Prepare next data element
                 obi_addr += 0x4;
                 data_size += 0x4;
-                if (data_size == A_SIZE) step_cnt++; // TODO: change exit condition with actual test data size
+                // edit-aa
+                // if (data_size == A_SIZE) step_cnt++; // TODO: change exit condition with actual test data size
+                if (data_size == (TITLE_SIZE*INPUT_CH)) step_cnt++; // exit and fetch more data after tile is exhausted
+                // edit-aa
                 break;
 
             // Wait some cycles
@@ -207,7 +214,10 @@ int main(int argc, char *argv[])
                 obi_accepted = false;
                 obi_addr += 0x4;
                 data_size += 0x4;
-                if (data_size == A_SIZE) step_cnt++; // TODO: change exit condition with actual test data size
+                // edit-aa
+                // if (data_size == A_SIZE) step_cnt++; // TODO: change exit condition with actual test data size
+                if (data_size == (TITLE_SIZE*INPUT_CH)) step_cnt++; // exit and fetch more data after tile is exhausted
+                // edit-aa
                 break;
 
             // TODO: add the missing steps (copy filter elements, start computation, etc.)
@@ -363,6 +373,8 @@ ObiReqTx *genObiReadReqTx(const vluint32_t addr_offs)
 }
 
 // Issue write register interface transaction
+// edit-aa
+// RegReqTx is the return type
 RegReqTx *genRegWriteReqTx(const vluint32_t addr_offs, const vluint32_t wdata, vluint8_t wstrb)
 {
     RegReqTx *req = new RegReqTx;

@@ -26,13 +26,16 @@ module conv1d (
 
   // TODO: add here other interface signals (e.g., from the config. registers)
   // edit-aa
-  output  conv1d_reg_pkg::reg_req_t reg_req_o,
-  input   conv1d_reg_pkg::reg_resp_t reg_rsp_o
+  output status_reg_o,
+  input  config_reg_i
   // edit-aa
 );
   // PARAMETERS
   localparam int unsigned NumWords = 32'd128;  // DO NOT CHANGE THIS!
   localparam int unsigned AddrWidth = (NumWords > 32'd1) ? unsigned'($clog2(NumWords)) : 32'd1;
+  // edit-aa
+  localparam int unsigned DATA_WIDTH = 32'd32;
+  //edit-aa
 
   // INTERNAL SIGNALS
   // ----------------
@@ -48,27 +51,40 @@ module conv1d (
   // The internal memory available to the accelerator as a data buffer has been
   // already instantiated below.
 
+  // edit-aa
+  // intermediate signals core-sram
+  wire core_sram_req, core_sram_we;
+  wire [           3:0] core_sram_be;
+  wire [ AddrWidth-1:0] core_sram_addr;
+  wire [DATA_WIDTH-1:0] core_sram_wdata;
+  // edit-aa
+
   // TODO: connect the following signal to the accelerator's memory request
   // generation logic.
-  assign int_mem_req = '{req: '0, we: '0, be: '0, addr: '0, wdata: '0};
+  assign int_mem_req = '{
+          req: core_sram_req,
+          we: core_sram_we,
+          be: core_sram_be,
+          addr: {25'd0, core_sram_addr},
+          wdata: core_sram_wdata
+      };
 
   // ==========================
   // edit-aa: conv1d architecture
   // ==========================
   conv1d_core u_conv1d_core (
-    .clk (clk_i),
-    .rst_n (rst_ni),
-    .config_reg_i (), //todo develop and connect config-status reg.
-    .status_reg_o (), //todo develop and connect config-status reg.
-    .data_in (mem_rsp),
-    .req_o (),
-    .we_o (),
-    .be_o (),
-    .addr_o (),
-    .wdata_o ()
-
+    .clk              (clk_i),
+    .rst_n            (rst_ni),
+    .config_reg_i     (config_reg_i),
+    .status_reg_o     (status_reg_o),
+    .core_sram_data_in(mem_rsp),
+    .core_sram_req_o  (core_sram_req),
+    .core_sram_we_o   (core_sram_we),
+    .core_sram_be_o   (core_sram_be),
+    .core_sram_addr_o (core_sram_addr),
+    .core_sram_wdata_o(core_sram_wdata)
   );
-  
+
   // ==========================
   // edit-aa: conv1d architecture
   // ==========================
@@ -82,7 +98,11 @@ module conv1d (
   // TODO: change the following assignment to be low when the internal memory is
   // being used by the accelerator, so that external requests are not granted npr
   // propagated to the memory instance.
-  assign ext_mem_gnt = 1'b1;
+
+  // edit-aa:
+  // assign ext_mem_gnt = 1'b1;
+  assign ext_mem_gnt = ~core_sram_req;  // complement of core_req
+  // edit-aa:
 
   // Internal memory multiplexer
   always_comb begin : mem_req_mux
@@ -121,7 +141,10 @@ module conv1d (
     .rst_ni (rst_ni),
     .req_i  (mem_req.req),
     .we_i   (mem_req.we),
-    .addr_i (mem_req.addr[AddrWidth+2-1:2]),
+    // edit-aa:
+    // .addr_i (mem_req.addr[AddrWidth+2-1:2]),
+    .addr_i (mem_req.addr[AddrWidth-1:2]),
+    // edit-aa:
     .wdata_i(mem_req.wdata),
     .be_i   (mem_req.be),
     .rdata_o(mem_rsp.rdata)

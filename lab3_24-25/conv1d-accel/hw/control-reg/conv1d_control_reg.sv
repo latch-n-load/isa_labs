@@ -21,10 +21,11 @@ module conv1d_control_reg (
   /* verilator lint_off UNDRIVEN */  // TODO: Remove this line when the signal is driven
   // Register interface
   input  conv1d_reg_pkg::reg_req_t  req_i,   // from host system
-  output conv1d_reg_pkg::reg_resp_t rsp_o    // to host system
+  output conv1d_reg_pkg::reg_resp_t rsp_o,   // to host system
 
   // TODO: Add here the interface from the registers to the accelerator
-
+  output [31:0] config_reg_o,
+  input  [31:0] stat_reg_i
 );
   // INTERNAL SIGNALS
   // ----------------
