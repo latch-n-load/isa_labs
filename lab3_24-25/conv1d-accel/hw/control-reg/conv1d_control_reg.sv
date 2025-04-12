@@ -25,7 +25,7 @@ module conv1d_control_reg (
 
   // TODO: Add here the interface from the registers to the accelerator
   output [31:0] config_reg_o,
-  input  [31:0] stat_reg_i
+  input  [31:0] status_reg_i
 );
   // INTERNAL SIGNALS
   // ----------------

@@ -141,10 +141,7 @@ module conv1d (
     .rst_ni (rst_ni),
     .req_i  (mem_req.req),
     .we_i   (mem_req.we),
-    // edit-aa:
-    // .addr_i (mem_req.addr[AddrWidth+2-1:2]),
-    .addr_i (mem_req.addr[AddrWidth-1:2]),
-    // edit-aa:
+    .addr_i (mem_req.addr[AddrWidth+2-1:2]),
     .wdata_i(mem_req.wdata),
     .be_i   (mem_req.be),
     .rdata_o(mem_rsp.rdata)

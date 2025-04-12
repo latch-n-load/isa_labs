@@ -44,7 +44,7 @@
 #define END_OF_TEST_TIMEOUT 10 // cycles between done assertion and simulation end
 
 // edit-aa
-#define TITLE_SIZE 16 // samples per channel calculated at a time 
+#define IN_TILE_SIZE 16 // samples per channel calculated at a time 
 // edit-aa
 
 // Generate clock and reset
@@ -161,10 +161,24 @@ int main(int argc, char *argv[])
     unsigned int watchdog = 0;
     unsigned int prev_step_cnt = 0;
     unsigned int step_cnt = 0;
+    
+    //edit-aa
+    unsigned int index = 0;
+    uint32_t reg_addr = 0;
+
+    // config reg control word
+    uint32_t reg_wdata = 0;
+    bool conv1d_start = 0;
+    uint16_t kernel_start_addr = IN_TILE_SIZE*INPUT_CH;
+    uint16_t out_smpl_start_addr = 0x1C0;
+
+    // edit-aa
 
     TB_LOG(LOG_LOW, "Starting simulation...");
     while (!cntx->gotFinish() && cntx->time() < MAX_SIM_TIME)
-    {
+    {   
+        // wyl_cnt += 0x1;
+        // std::cout << "\n wyl_cnt = " << wyl_cnt;
         // Generate clock and reset
         rstDut(dut, cntx->time());
         clkGen(dut);
@@ -179,7 +193,7 @@ int main(int argc, char *argv[])
             // Write input matrix A to accelerator private memory
             case 0:
                 if (!obi_accepted) {
-                    obi_data = *((uint32_t *)(&A[obi_addr])); // reads 32-b from A
+                    obi_data = *((uint32_t *)(&A[index])); // reads 32-b from A
                     TB_LOG(LOG_HIGH, "Writing '%x' to address '%x'", obi_data, obi_addr);
                     obi_req = genObiWriteReqTx(obi_addr, obi_data, 0xf); // sends 32-b to conv1d
                     break;
@@ -192,20 +206,24 @@ int main(int argc, char *argv[])
                 obi_addr += 0x4;
                 data_size += 0x4;
                 // edit-aa
+                index += 0x4;
                 // if (data_size == A_SIZE) step_cnt++; // TODO: change exit condition with actual test data size
-                if (data_size == (TITLE_SIZE*INPUT_CH)) step_cnt++; // exit and fetch more data after tile is exhausted
+                if (data_size == (IN_TILE_SIZE*INPUT_CH)) step_cnt++; // exit and fetch more data after tile is exhausted
                 // edit-aa
                 break;
 
             // Wait some cycles
             case 1 ... 3:
+                std::cout << "\n step_cnt = " << step_cnt;
                 obi_addr = 0;
+                index = 0;
                 data_size = 0;
                 step_cnt++;
                 break;
 
             // Read back stored data
             case 4:
+                std::cout << "\n step_cnt = " << step_cnt;
                 if (!obi_accepted) {
                     TB_LOG(LOG_HIGH, "Reading data from address '%x'", obi_addr);
                     obi_req = genObiReadReqTx(obi_addr); // this will trigger the check on the written data in step 0
@@ -216,12 +234,81 @@ int main(int argc, char *argv[])
                 data_size += 0x4;
                 // edit-aa
                 // if (data_size == A_SIZE) step_cnt++; // TODO: change exit condition with actual test data size
-                if (data_size == (TITLE_SIZE*INPUT_CH)) step_cnt++; // exit and fetch more data after tile is exhausted
+                if (data_size == (IN_TILE_SIZE*INPUT_CH)) {
+                    step_cnt++; // exit and fetch more data after tile is exhausted
+                    data_size = 0;
+                    index = 0;
+                }
                 // edit-aa
                 break;
 
             // TODO: add the missing steps (copy filter elements, start computation, etc.)
-            // case 5:
+            // edit-aa
+            // Write filter kernels to conv1d sram
+            case 5:            
+                if (!obi_accepted) {
+                    obi_data = *((uint32_t *)(&F[index])); // reads 32-b from F
+                    TB_LOG(LOG_HIGH, "Writing '%x' to address '%x'", obi_data, obi_addr);
+                    obi_req = genObiWriteReqTx(obi_addr, obi_data, 0xf); // sends 32-b to conv1d
+                    break;
+                }
+                obi_accepted = false;
+                // Push expected data to the scoreboard checker queue
+                // When a read request is performed, the expected data is compared with the read data
+                scb->scheduleObiCheck(obi_data);
+                // Prepare next data element
+                obi_addr += 0x4;
+                index += 0x4;
+                data_size += 0x4;
+                // edit-aa
+                // if (data_size == A_SIZE) step_cnt++; // TODO: change exit condition with actual test data size
+                if (data_size == (KERNEL_LEN*INPUT_CH)) step_cnt++;
+                // edit-aa
+                break;
+
+                // Wait some cycles
+                case 6 ... 8:
+                    std::cout << "\n step_cnt = " << step_cnt;
+                    obi_addr = 0x100;
+                    index = 0;
+                    data_size = 0;
+                    step_cnt++;
+                    break;
+                
+                // Check if the filter kernels written are correct
+                case 9:
+                    if (!obi_accepted) {
+                        TB_LOG(LOG_HIGH, "Reading data from address '%x'", obi_addr);
+                        obi_req = genObiReadReqTx(obi_addr); // this will trigger the check on the written data in step 5
+                        break;
+                    }
+                    obi_accepted = false;
+                    obi_addr += 0x4;
+                    data_size += 0x4;
+                    if (data_size == (KERNEL_LEN*INPUT_CH)) step_cnt++;
+                    break;
+
+                case 10:
+                    if (!reg_accepted) {
+                        // create config_reg control word
+                        reg_addr = 0x0;
+                        conv1d_start = true;
+                        reg_wdata = conv1d_start; // START 1-b (0:0)
+                        reg_wdata |= ((IN_TILE_SIZE & 0x1F) << 1); // in_tile_size 5-b (5:1)
+                        reg_wdata |= ((INPUT_CH & 0x1F) << 6); // number of in_ch 5-b (10:6)
+                        reg_wdata |= ((KERNEL_LEN & 0xF) << 11); // kernel_len 4-b (14:11)
+                        reg_wdata |= (((kernel_start_addr >> 2) & 0x7F) << 15); // kernel_start_add 7-b (21:15)
+                        reg_wdata |= (((out_smpl_start_addr >> 2) & 0x7F) << 22); // out_smpl_start_add 7-b (28:22)
+                                            
+                        TB_LOG(LOG_HIGH, "========================= Registers TRNX =========================");
+                        TB_LOG(LOG_HIGH, "Writing '%x' to Reg at address '%x'", reg_wdata, reg_addr); // Config_reg @ 0x0
+                        reg_req = genRegWriteReqTx(reg_addr, reg_wdata, 0xf); // sends 32-b to conv1d config_reg
+                        break;
+                    }
+                        reg_accepted = false;
+                        reg_addr += 0x4;
+                        step_cnt ++;
+                        break;
            
             default:
                 // Set simulation exit flag
@@ -375,6 +462,7 @@ ObiReqTx *genObiReadReqTx(const vluint32_t addr_offs)
 // Issue write register interface transaction
 // edit-aa
 // RegReqTx is the return type
+// edit-aa
 RegReqTx *genRegWriteReqTx(const vluint32_t addr_offs, const vluint32_t wdata, vluint8_t wstrb)
 {
     RegReqTx *req = new RegReqTx;

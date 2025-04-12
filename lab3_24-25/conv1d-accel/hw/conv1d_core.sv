@@ -70,16 +70,16 @@ module conv1d_core #(
   // Signals for config and status registers
   logic       START;
   logic [4:0] IN_TILE_SIZE;
-  logic [4:0] IN_CHANNELS;
-  logic [3:0] KERNEL_SIZE;
+  logic [4:0] INPUT_CH;
+  logic [3:0] KERNEL_LEN;
   logic       IN_PROGRESS;
   // logic unsigned [4:0] CHANNELS_DONE;
   logic       ALL_DONE;
 
   assign START           = config_reg_i[0];
   assign IN_TILE_SIZE    = config_reg_i[5:1];
-  assign IN_CHANNELS     = config_reg_i[10:6];
-  assign KERNEL_SIZE     = config_reg_i[14:11];
+  assign INPUT_CH     = config_reg_i[10:6];
+  assign KERNEL_LEN     = config_reg_i[14:11];
   assign status_reg_o[0] = IN_PROGRESS;
   // assign status_reg_o[10:6] = CHANNELS_DONE;
   assign status_reg_o[1] = ALL_DONE;
