@@ -68,30 +68,42 @@ module conv1d_control_reg_top #(
   // Define SW related signals
   // Format: <reg>_<field>_{wd|we|qs}
   //        or <reg>_{wd|we|qs} if field == 1 or 0
-  logic control_qs;
-  logic control_wd;
-  logic control_we;
-  logic status_runnning_qs;
-  logic status_runnning_wd;
-  logic status_runnning_we;
-  logic status_done_qs;
-  logic status_done_wd;
-  logic status_done_we;
+  logic       control_start_qs;
+  logic       control_start_wd;
+  logic       control_start_we;
+  logic [4:0] control_in_tile_size_qs;
+  logic [4:0] control_in_tile_size_wd;
+  logic       control_in_tile_size_we;
+  logic [4:0] control_input_ch_qs;
+  logic [4:0] control_input_ch_wd;
+  logic       control_input_ch_we;
+  logic [3:0] control_kernel_len_qs;
+  logic [3:0] control_kernel_len_wd;
+  logic       control_kernel_len_we;
+  logic [6:0] control_kernel_start_addr_qs;
+  logic [6:0] control_kernel_start_addr_wd;
+  logic       control_kernel_start_addr_we;
+  logic [6:0] control_out_smpl_start_addr_qs;
+  logic [6:0] control_out_smpl_start_addr_wd;
+  logic       control_out_smpl_start_addr_we;
+  logic       status_running_qs;
+  logic       status_done_qs;
 
   // Register instances
   // R[control]: V(False)
 
+  //   F[start]: 0:0
   prim_subreg #(
     .DW      (1),
     .SWACCESS("RW"),
     .RESVAL  (1'h0)
-  ) u_control (
+  ) u_control_start (
     .clk_i (clk_i),
     .rst_ni(rst_ni),
 
     // from register interface
-    .we(control_we),
-    .wd(control_wd),
+    .we(control_start_we),
+    .wd(control_start_wd),
 
     // from internal hardware
     .de(1'b0),
@@ -99,53 +111,181 @@ module conv1d_control_reg_top #(
 
     // to internal hardware
     .qe(),
-    .q (reg2hw.control.q),
+    .q (reg2hw.control.start.q),
 
     // to register interface (read)
-    .qs(control_qs)
+    .qs(control_start_qs)
+  );
+
+
+  //   F[in_tile_size]: 5:1
+  prim_subreg #(
+    .DW      (5),
+    .SWACCESS("RW"),
+    .RESVAL  (5'h0)
+  ) u_control_in_tile_size (
+    .clk_i (clk_i),
+    .rst_ni(rst_ni),
+
+    // from register interface
+    .we(control_in_tile_size_we),
+    .wd(control_in_tile_size_wd),
+
+    // from internal hardware
+    .de(1'b0),
+    .d ('0),
+
+    // to internal hardware
+    .qe(),
+    .q (reg2hw.control.in_tile_size.q),
+
+    // to register interface (read)
+    .qs(control_in_tile_size_qs)
+  );
+
+
+  //   F[input_ch]: 10:6
+  prim_subreg #(
+    .DW      (5),
+    .SWACCESS("RW"),
+    .RESVAL  (5'h0)
+  ) u_control_input_ch (
+    .clk_i (clk_i),
+    .rst_ni(rst_ni),
+
+    // from register interface
+    .we(control_input_ch_we),
+    .wd(control_input_ch_wd),
+
+    // from internal hardware
+    .de(1'b0),
+    .d ('0),
+
+    // to internal hardware
+    .qe(),
+    .q (reg2hw.control.input_ch.q),
+
+    // to register interface (read)
+    .qs(control_input_ch_qs)
+  );
+
+
+  //   F[kernel_len]: 14:11
+  prim_subreg #(
+    .DW      (4),
+    .SWACCESS("RW"),
+    .RESVAL  (4'h0)
+  ) u_control_kernel_len (
+    .clk_i (clk_i),
+    .rst_ni(rst_ni),
+
+    // from register interface
+    .we(control_kernel_len_we),
+    .wd(control_kernel_len_wd),
+
+    // from internal hardware
+    .de(1'b0),
+    .d ('0),
+
+    // to internal hardware
+    .qe(),
+    .q (reg2hw.control.kernel_len.q),
+
+    // to register interface (read)
+    .qs(control_kernel_len_qs)
+  );
+
+
+  //   F[kernel_start_addr]: 21:15
+  prim_subreg #(
+    .DW      (7),
+    .SWACCESS("RW"),
+    .RESVAL  (7'h0)
+  ) u_control_kernel_start_addr (
+    .clk_i (clk_i),
+    .rst_ni(rst_ni),
+
+    // from register interface
+    .we(control_kernel_start_addr_we),
+    .wd(control_kernel_start_addr_wd),
+
+    // from internal hardware
+    .de(1'b0),
+    .d ('0),
+
+    // to internal hardware
+    .qe(),
+    .q (reg2hw.control.kernel_start_addr.q),
+
+    // to register interface (read)
+    .qs(control_kernel_start_addr_qs)
+  );
+
+
+  //   F[out_smpl_start_addr]: 28:22
+  prim_subreg #(
+    .DW      (7),
+    .SWACCESS("RW"),
+    .RESVAL  (7'h0)
+  ) u_control_out_smpl_start_addr (
+    .clk_i (clk_i),
+    .rst_ni(rst_ni),
+
+    // from register interface
+    .we(control_out_smpl_start_addr_we),
+    .wd(control_out_smpl_start_addr_wd),
+
+    // from internal hardware
+    .de(1'b0),
+    .d ('0),
+
+    // to internal hardware
+    .qe(),
+    .q (reg2hw.control.out_smpl_start_addr.q),
+
+    // to register interface (read)
+    .qs(control_out_smpl_start_addr_qs)
   );
 
 
   // R[status]: V(False)
 
-  //   F[runnning]: 0:0
+  //   F[running]: 0:0
   prim_subreg #(
     .DW      (1),
-    .SWACCESS("RW"),
+    .SWACCESS("RO"),
     .RESVAL  (1'h0)
-  ) u_status_runnning (
+  ) u_status_running (
     .clk_i (clk_i),
     .rst_ni(rst_ni),
 
-    // from register interface
-    .we(status_runnning_we),
-    .wd(status_runnning_wd),
+    .we(1'b0),
+    .wd('0),
 
     // from internal hardware
-    .de(hw2reg.status.runnning.de),
-    .d (hw2reg.status.runnning.d),
+    .de(hw2reg.status.running.de),
+    .d (hw2reg.status.running.d),
 
     // to internal hardware
     .qe(),
-    .q (reg2hw.status.runnning.q),
+    .q (reg2hw.status.running.q),
 
     // to register interface (read)
-    .qs(status_runnning_qs)
+    .qs(status_running_qs)
   );
 
 
   //   F[done]: 1:1
   prim_subreg #(
     .DW      (1),
-    .SWACCESS("RW"),
+    .SWACCESS("RO"),
     .RESVAL  (1'h0)
   ) u_status_done (
     .clk_i (clk_i),
     .rst_ni(rst_ni),
 
-    // from register interface
-    .we(status_done_we),
-    .wd(status_done_wd),
+    .we(1'b0),
+    .wd('0),
 
     // from internal hardware
     .de(hw2reg.status.done.de),
@@ -178,25 +318,39 @@ module conv1d_control_reg_top #(
                (addr_hit[1] & (|(CONV1D_CONTROL_PERMIT[1] & ~reg_be)))));
   end
 
-  assign control_we         = addr_hit[0] & reg_we & !reg_error;
-  assign control_wd         = reg_wdata[0];
+  assign control_start_we               = addr_hit[0] & reg_we & !reg_error;
+  assign control_start_wd               = reg_wdata[0];
 
-  assign status_runnning_we = addr_hit[1] & reg_we & !reg_error;
-  assign status_runnning_wd = reg_wdata[0];
+  assign control_in_tile_size_we        = addr_hit[0] & reg_we & !reg_error;
+  assign control_in_tile_size_wd        = reg_wdata[5:1];
 
-  assign status_done_we     = addr_hit[1] & reg_we & !reg_error;
-  assign status_done_wd     = reg_wdata[1];
+  assign control_input_ch_we            = addr_hit[0] & reg_we & !reg_error;
+  assign control_input_ch_wd            = reg_wdata[10:6];
+
+  assign control_kernel_len_we          = addr_hit[0] & reg_we & !reg_error;
+  assign control_kernel_len_wd          = reg_wdata[14:11];
+
+  assign control_kernel_start_addr_we   = addr_hit[0] & reg_we & !reg_error;
+  assign control_kernel_start_addr_wd   = reg_wdata[21:15];
+
+  assign control_out_smpl_start_addr_we = addr_hit[0] & reg_we & !reg_error;
+  assign control_out_smpl_start_addr_wd = reg_wdata[28:22];
 
   // Read data return
   always_comb begin
     reg_rdata_next = '0;
     unique case (1'b1)
       addr_hit[0]: begin
-        reg_rdata_next[0] = control_qs;
+        reg_rdata_next[0]     = control_start_qs;
+        reg_rdata_next[5:1]   = control_in_tile_size_qs;
+        reg_rdata_next[10:6]  = control_input_ch_qs;
+        reg_rdata_next[14:11] = control_kernel_len_qs;
+        reg_rdata_next[21:15] = control_kernel_start_addr_qs;
+        reg_rdata_next[28:22] = control_out_smpl_start_addr_qs;
       end
 
       addr_hit[1]: begin
-        reg_rdata_next[0] = status_runnning_qs;
+        reg_rdata_next[0] = status_running_qs;
         reg_rdata_next[1] = status_done_qs;
       end
 

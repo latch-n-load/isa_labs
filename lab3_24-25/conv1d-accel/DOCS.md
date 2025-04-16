@@ -9,6 +9,7 @@
 # ToDo
 - Understand how conv1d_tb.cpp works?
 - Setup verilator environment
+- Rewrite control_reg.hjson to remove status from control register
 
 # Misc.
 

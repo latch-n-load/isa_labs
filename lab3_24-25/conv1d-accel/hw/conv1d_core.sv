@@ -10,8 +10,8 @@ module conv1d_core #(
   input logic rst_n,
 
   // Config-status registers interface
-  input  logic [DATA_WIDTH:0] config_reg_i,
-  output logic [DATA_WIDTH:0] status_reg_o,
+  input  logic [DATA_WIDTH-1:0] config_reg_i,
+  output logic [DATA_WIDTH-1:0] status_reg_o,
 
   // Memory interface
   output logic [ AddrWidth-1:0] core_sram_addr_o,
@@ -37,13 +37,14 @@ module conv1d_core #(
   logic [AddrWidth-1:0] ADD_ADDR_OUT;
 
   // Control signals
-  logic sel_mux_mult1_in1, sel_mux_mult1_in2;
+  logic sel_mux_mult4_in1, sel_mux_mult4_in2;
   logic lat_reg_acc, lat_reg_out_data;
   logic sel_mux_add_acc, sel_mux_f_a_offset;
   logic lat_prod_1, lat_prod_2, lat_prod_3, lat_prod_4;
   logic [1:0] sel_mux_add_addr_in1;
   logic lat_in_smpl_addr, lat_kernel_addr, lat_out_smpl_addr;
   logic lat_nxt_kernel_addr, lat_nxt_in_smpl_addr, lat_nxt_out_smpl_addr;
+  logic start_f_a;
 
 
   // Counters signals
@@ -60,29 +61,33 @@ module conv1d_core #(
 
   // Intermediate signals
   logic [DATA_WIDTH-1:0] wt_word1, in_smpl_word1, wt_word2, in_smpl_word2;
-  logic [2*IN_WD-1:0]
-      reg_prod_1_q, reg_prod_2_q, reg_prod_3_q, reg_prod_4_q;  // Registers for Products
+  logic [DATA_WIDTH-1:0] reg_prod_1_q, reg_prod_2_q, reg_prod_3_q, reg_prod_4_q;  // Registers for Products
   logic [AddrWidth-1:0] kernel_addr;
   reg   [AddrWidth-1:0] in_smpl_addr;  //todo reg perche
   logic [AddrWidth-1:0] out_smpl_addr;
   logic [AddrWidth-1:0] nxt_in_smpl_addr, nxt_kernel_addr, nxt_out_smpl_addr;
 
   // Signals for config and status registers
-  logic       START;
-  logic [4:0] IN_TILE_SIZE;
-  logic [4:0] INPUT_CH;
-  logic [3:0] KERNEL_LEN;
-  logic       IN_PROGRESS;
+  logic                 start;
+  logic [          4:0] IN_TILE_SIZE;
+  logic [          4:0] INPUT_CH;
+  logic [          3:0] KERNEL_LEN;
+  logic                 in_progress;
+  logic [AddrWidth-1:0] kernel_start_addr;
+  logic [AddrWidth-1:0] out_smpl_start_addr;
   // logic unsigned [4:0] CHANNELS_DONE;
-  logic       ALL_DONE;
+  logic                 tile_done, all_done;
 
-  assign START           = config_reg_i[0];
-  assign IN_TILE_SIZE    = config_reg_i[5:1];
-  assign INPUT_CH     = config_reg_i[10:6];
-  assign KERNEL_LEN     = config_reg_i[14:11];
-  assign status_reg_o[0] = IN_PROGRESS;
+  assign start               = config_reg_i[0];
+  assign IN_TILE_SIZE        = config_reg_i[5:1];
+  assign INPUT_CH            = config_reg_i[10:6];
+  assign KERNEL_LEN          = config_reg_i[14:11];
+  assign kernel_start_addr   = config_reg_i[21:15];
+  assign out_smpl_start_addr = config_reg_i[28:22];
+  assign status_reg_o[0]     = in_progress;
   // assign status_reg_o[10:6] = CHANNELS_DONE;
-  assign status_reg_o[1] = ALL_DONE;
+  assign status_reg_o[1]     = tile_done;
+  assign status_reg_o[2]     = all_done;
 
   /////////////////////////////////
   // Datapath
@@ -92,10 +97,11 @@ module conv1d_core #(
   fetch_align #(AddrWidth) u_f_a_smpl_wt (
     .clk            (clk),
     .rst_n          (rst_n),
+    .start (start),
     .data_in        (core_sram_data_in),
     .addr_in        (core_sram_addr_o),
     .offset         (f_a_offset),
-    .smpl_wt_bound  (32'd64),             //todo hardwire or calculate from config-status reg.
+    .smpl_wt_bound  (kernel_start_addr),
     .in_smpl_word1_o(in_smpl_word1),
     .in_smpl_word2_o(in_smpl_word2),
     .wt_word1_o     (wt_word1),
@@ -103,18 +109,21 @@ module conv1d_core #(
   );
 
   // MUXes to select bw 1st and 5th in_smple and wts
-  mux2 #(IN_WD) u_mux_mult1_in1 (
-    .out  (MULT1_IN1),
-    .in0  (in_smpl_word1[7:0]),
-    .in1  (in_smpl_word2[7:0]),
-    .sel_i(sel_mux_mult1_in1)
+  mux2 #(IN_WD) u_mux_mult4_in1 (
+    .out  (MULT4_IN1),
+    .in0  (in_smpl_word1[31:24]),
+    .in1  (in_smpl_word2[31:24]),
+    .sel_i(sel_mux_mult4_in1)
   );
-  mux2 #(IN_WD) u_mux_mult1_in2 (
-    .out  (MULT1_IN2),
-    .in0  (wt_word1[7:0]),
-    .in1  (wt_word2[7:0]),
-    .sel_i(sel_mux_mult1_in2)
+  mux2 #(IN_WD) u_mux_mult4_in2 (
+    .out  (MULT4_IN2),
+    .in0  (wt_word1[31:24]),
+    .in1  (wt_word2[31:24]),
+    .sel_i(sel_mux_mult4_in2)
   );
+
+  assign MULT1_IN1 = in_smpl_word1[7:0];
+  assign MULT1_IN2 = wt_word1[7:0];
 
   assign MULT2_IN1 = in_smpl_word1[15:8];
   assign MULT2_IN2 = wt_word1[15:8];
@@ -122,8 +131,6 @@ module conv1d_core #(
   assign MULT3_IN1 = in_smpl_word1[23:16];
   assign MULT3_IN2 = wt_word1[23:16];
 
-  assign MULT4_IN1 = in_smpl_word1[31:24];
-  assign MULT4_IN2 = wt_word1[31:24];
 
   // Instantiate Multipliers
   multiplier #(IN_WD) u_mult1 (
@@ -202,7 +209,7 @@ module conv1d_core #(
   mux2 #(DATA_WIDTH) u_mux_add_acc (
     .out  (ADD_ACC_IN1),
     .in0  (ADD3_OUT),
-    .in1  (reg_prod_1_q),
+    .in1  (reg_prod_4_q),
     .sel_i(sel_mux_add_acc)
   );
 
@@ -316,7 +323,7 @@ module conv1d_core #(
     .init_count_i(),
     .init_val_i  (),
     .step_sz_i   ('h1),
-    .limit_i     ('h4),
+    .limit_i     ('h3),
     .cur_count_o (val_count_in_smpl_offset),
     .term_count_o()
   );
@@ -348,23 +355,26 @@ module conv1d_core #(
   ////////////////////////////
   typedef enum {
     IDLE,
+    STATE_0,
     STATE_1,
     STATE_2,
     STATE_3,
     STATE_4,
     STATE_5
-  } STATE;
+  } state;
 
-  STATE CURRENT_STATE, NEXT_STATE;
+  state CURRENT_STATE, NEXT_STATE;
 
-  always_ff @(posedge clk or negedge rst_n) begin
+  always_ff @(posedge clk or negedge rst_n or posedge start) begin
     if (!rst_n) begin
       CURRENT_STATE <= IDLE;
-      in_smpl_addr  <= 'd0;  // hardwire in_smpl_addr = 0 todo later
-      kernel_addr   <= 'd64;  // hardwire kernel_addr = 64 todo later
-      out_smpl_addr <= 'd112;  // hardwire out_smpl_addr = 112 todo later
     end else begin
       CURRENT_STATE <= NEXT_STATE;
+      if (start) begin
+      in_smpl_addr  <= 'd0;  // hardwire in_smpl_addr = 0 todo later
+      kernel_addr   <= 'd64; // hardwire kernel_addr = 64 todo later
+      out_smpl_addr <= 'd112; // hardwire out_smpl_addr = 112 todo later
+      end
     end
   end
 
@@ -393,9 +403,18 @@ module conv1d_core #(
         lat_prod_3 = 1'b0;
         lat_prod_4 = 1'b0;
 
+        lat_reg_acc = 1'b0;
+
+        sel_mux_add_acc = 1'b0;
+
         status_reg_o = 32'h0;
-        NEXT_STATE = START ? STATE_1 : IDLE;  // IF START = 1, then NEXT_STATE = STATE_1 else IDLE.
+        NEXT_STATE = start ? STATE_1 : IDLE;  // IF start = 1, then NEXT_STATE = STATE_1 else IDLE.
       end
+        // STATE_0: begin
+        // // Send sram request before starting f-a
+
+        // NEXT_STATE = STATE_1;
+        // end
       STATE_1: begin  // fetch in_smpl_word1 and increment in_smpl_addr by 1
         // F_A with current Address and Offset
         core_sram_addr_o        = in_smpl_addr;
@@ -403,6 +422,7 @@ module conv1d_core #(
         core_sram_req_o         = 1'b1;
         core_sram_we_o          = 1'b0;
         core_sram_be_o          = 4'b1111;
+
         // Update Addresses
         sel_mux_add_addr_in1    = 2'b00;  // Select current in_smpl_addr
         ADD_ADDR_IN2            = 'd1;  // Add 1 to current in_smpl_addr
@@ -414,7 +434,16 @@ module conv1d_core #(
         en_count_chnl_tile      = 1'b0;
         en_count_kernel_offset  = 1'b0;
 
-        IN_PROGRESS             = 1'b1;
+        // Select in_smpl_word1 and wt_word1 for multi
+        sel_mux_mult4_in1 = 1'b0;  // Select in_smpl_word1
+        sel_mux_mult4_in2 = 1'b0;  // Select wt_word1
+        // Latch Products (Coming from state_4) // (todo IF NEEDED) add more states and move mult there 
+        lat_prod_1        = 1'b1;
+        lat_prod_2        = 1'b1;
+        lat_prod_3        = 1'b1;
+        lat_prod_4        = 1'b1;
+
+        in_progress             = 1'b1;
         NEXT_STATE              = STATE_2;
       end
 
@@ -436,7 +465,20 @@ module conv1d_core #(
         lat_in_smpl_addr      = 1'b1;  // Save next_in_smpl_addr as current in_smpl_addr
         lat_kernel_addr       = 1'b0;
 
-        IN_PROGRESS           = 1'b1;
+        // Select in_smpl_word2 and wt_word2 for multi
+        sel_mux_mult4_in1 = 1'b1;  // Select in_smpl_word2
+        sel_mux_mult4_in2 = 1'b1;  // Select wt_word2
+                
+        lat_prod_1        = 1'b1;
+        lat_prod_2        = 1'b1;
+        lat_prod_3        = 1'b1;
+        lat_prod_4        = 1'b1;
+        
+        // Select in_smpl_word1 * wt_word1 for acc.
+        sel_mux_add_acc = 1'b0;
+        lat_reg_acc = 1'b1; 
+        
+        in_progress           = 1'b1;
         NEXT_STATE            = STATE_3;
       end
 
@@ -451,7 +493,7 @@ module conv1d_core #(
         en_count_in_smpl_offset = 1'b1;
         en_count_chnl_tile      = 1'b0;
         en_count_kernel_offset  = 1'b0;
-        if (val_count_in_smpl_offset <= 4) begin
+        if (val_count_in_smpl_offset < 3) begin
           sel_mux_add_addr_in1 = 2'b00;  // Select current in_smpl_addr
           ADD_ADDR_IN2         = {DATA_WIDTH{1'b1}};  // Sub 1 back to word 1 of in_smpl_addr
           lat_nxt_in_smpl_addr = 1'b1;  // Save it as next_in_smpl_addr
@@ -460,7 +502,12 @@ module conv1d_core #(
         lat_in_smpl_addr = 1'b0;
         lat_kernel_addr  = 1'b1;  // Save next_kernel_addr as current kernel_addr
 
-        IN_PROGRESS      = 1'b1;
+        
+        // Select in_smpl_word2 * wt_word2 for acc.
+        sel_mux_add_acc = 1'b1;
+        lat_reg_acc = 1'b1; 
+
+        in_progress      = 1'b1;
         NEXT_STATE       = STATE_4;
       end
       STATE_4: begin  // Fetch kernel word 2 and move to next pos (depending on offset)
@@ -485,15 +532,11 @@ module conv1d_core #(
         lat_kernel_addr   = 1'b0;
         lat_out_smpl_addr = 1'b0;
 
-        // Latch Products
-        sel_mux_mult1_in1 = 1'b0;  // Select in_smpl_word1
-        sel_mux_mult1_in2 = 1'b0;  // Select wt_word1
-        lat_prod_1        = 1'b1;
-        lat_prod_2        = 1'b1;
-        lat_prod_3        = 1'b1;
-        lat_prod_4        = 1'b1;
+        // Select in_smpl_word1 * wt_word1 for acc.
+        sel_mux_add_acc = 1'b0;
+        lat_reg_acc = 1'b0; 
 
-        IN_PROGRESS       = 1'b1;
+        in_progress       = 1'b1;
         NEXT_STATE        = STATE_1;
       end
       // STATE_5: begin // Fetch weights from kernel_addr word (32b - 4 samples)
@@ -506,7 +549,7 @@ module conv1d_core #(
       //     step_count_in_smpl = 8'h0;
       //     step_count_wt = 8'h1;
 
-      //     IN_PROGRESS = 1'b1;
+      //     in_progress = 1'b1;
       //     NEXT_STATE = STATE_5;
       // end
       // STATE_5: begin

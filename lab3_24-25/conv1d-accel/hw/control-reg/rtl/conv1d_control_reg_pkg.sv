@@ -13,10 +13,17 @@ package conv1d_control_reg_pkg;
   // Typedefs for registers //
   ////////////////////////////
 
-  typedef struct packed {logic q;} conv1d_control_reg2hw_control_reg_t;
+  typedef struct packed {
+    struct packed {logic q;} start;
+    struct packed {logic [4:0] q;} in_tile_size;
+    struct packed {logic [4:0] q;} input_ch;
+    struct packed {logic [3:0] q;} kernel_len;
+    struct packed {logic [6:0] q;} kernel_start_addr;
+    struct packed {logic [6:0] q;} out_smpl_start_addr;
+  } conv1d_control_reg2hw_control_reg_t;
 
   typedef struct packed {
-    struct packed {logic q;} runnning;
+    struct packed {logic q;} running;
     struct packed {logic q;} done;
   } conv1d_control_reg2hw_status_reg_t;
 
@@ -24,7 +31,7 @@ package conv1d_control_reg_pkg;
     struct packed {
       logic d;
       logic de;
-    } runnning;
+    } running;
     struct packed {
       logic d;
       logic de;
@@ -33,7 +40,7 @@ package conv1d_control_reg_pkg;
 
   // Register -> HW type
   typedef struct packed {
-    conv1d_control_reg2hw_control_reg_t control;  // [2:2]
+    conv1d_control_reg2hw_control_reg_t control;  // [30:2]
     conv1d_control_reg2hw_status_reg_t  status;   // [1:0]
   } conv1d_control_reg2hw_t;
 
@@ -54,7 +61,7 @@ package conv1d_control_reg_pkg;
 
   // Register width information to check illegal writes
   parameter logic [3:0] CONV1D_CONTROL_PERMIT[2] = '{
-      4'b0001,  // index[0] CONV1D_CONTROL_CONTROL
+      4'b1111,  // index[0] CONV1D_CONTROL_CONTROL
       4'b0001  // index[1] CONV1D_CONTROL_STATUS
   };
 

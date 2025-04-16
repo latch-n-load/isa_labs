@@ -39,7 +39,7 @@ module conv1d_sram_wrapper #(
     .DataWidth   (DATA_WIDTH),
     .ByteWidth   (32'd8),
     .NumPorts    (32'd1),
-    .Latency     (32'd1)
+    .Latency     (32'd0)
   ) u_tc_sram (
   	.clk_i   (clk_i),
     .rst_ni  (rst_ni),

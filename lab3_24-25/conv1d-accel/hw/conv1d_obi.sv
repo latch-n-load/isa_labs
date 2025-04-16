@@ -41,6 +41,7 @@ module conv1d_obi (
   // edit-aa
   wire [31:0] config_reg;
   wire [31:0] status_reg;
+  assign done_int_o = status_reg[1];
   // edit-aa
 
   // --------------
@@ -74,7 +75,7 @@ module conv1d_obi (
     // TODO: Connect the control registers to the conv1d accelerator
     // edit-aa
     .config_reg_o(config_reg),
-    .status_reg_i  (status_reg)
+    .status_reg_i(status_reg)
     // edit-aa
   );
 

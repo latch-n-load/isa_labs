@@ -26,8 +26,8 @@ module conv1d (
 
   // TODO: add here other interface signals (e.g., from the config. registers)
   // edit-aa
-  output status_reg_o,
-  input  config_reg_i
+  output [31:0] status_reg_o,
+  input  [31:0] config_reg_i
   // edit-aa
 );
   // PARAMETERS
@@ -65,7 +65,7 @@ module conv1d (
           req: core_sram_req,
           we: core_sram_we,
           be: core_sram_be,
-          addr: {25'd0, core_sram_addr},
+          addr: {23'd0, core_sram_addr, 2'd0},
           wdata: core_sram_wdata
       };
 
@@ -96,7 +96,7 @@ module conv1d (
   // GR-HEEP bus (host CPU/DMA) and by the accelerator internal hardware, a
   // multiplexer is used to arbitrate between the two.
   // TODO: change the following assignment to be low when the internal memory is
-  // being used by the accelerator, so that external requests are not granted npr
+  // being used by the accelerator, so that external requests are not granted nor
   // propagated to the memory instance.
 
   // edit-aa:

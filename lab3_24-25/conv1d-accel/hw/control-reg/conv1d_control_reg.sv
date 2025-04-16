@@ -33,6 +33,18 @@ module conv1d_control_reg (
   conv1d_control_reg_pkg::conv1d_control_reg2hw_t reg2hw;
   conv1d_control_reg_pkg::conv1d_control_hw2reg_t hw2reg;
 
+  // edit-aa
+  assign hw2reg.status.running.d = status_reg_i[0];
+  assign hw2reg.status.done.d    = status_reg_i[1];
+  assign config_reg_o[0]         = reg2hw.control.start.q;
+  assign config_reg_o[5:1]       = reg2hw.control.in_tile_size.q;
+  assign config_reg_o[10:6]      = reg2hw.control.input_ch.q;
+  assign config_reg_o[14:11]     = reg2hw.control.kernel_len.q;
+  assign config_reg_o[21:15]     = reg2hw.control.kernel_start_addr.q;
+  assign config_reg_o[28:22]     = reg2hw.control.out_smpl_start_addr.q;
+  assign config_reg_o[31:29]     = 3'd0;
+  // edit-aa
+
   // -----------------
   // CONTROL REGISTERS
   // -----------------

@@ -214,7 +214,7 @@ int main(int argc, char *argv[])
 
             // Wait some cycles
             case 1 ... 3:
-                std::cout << "\n step_cnt = " << step_cnt;
+                // std::cout << "\n step_cnt = " << step_cnt;
                 obi_addr = 0;
                 index = 0;
                 data_size = 0;
@@ -223,7 +223,7 @@ int main(int argc, char *argv[])
 
             // Read back stored data
             case 4:
-                std::cout << "\n step_cnt = " << step_cnt;
+                // std::cout << "\n step_cnt = " << step_cnt;
                 if (!obi_accepted) {
                     TB_LOG(LOG_HIGH, "Reading data from address '%x'", obi_addr);
                     obi_req = genObiReadReqTx(obi_addr); // this will trigger the check on the written data in step 0
@@ -268,7 +268,7 @@ int main(int argc, char *argv[])
 
                 // Wait some cycles
                 case 6 ... 8:
-                    std::cout << "\n step_cnt = " << step_cnt;
+                    // std::cout << "\n step_cnt = " << step_cnt;
                     obi_addr = 0x100;
                     index = 0;
                     data_size = 0;
@@ -300,7 +300,7 @@ int main(int argc, char *argv[])
                         reg_wdata |= (((kernel_start_addr >> 2) & 0x7F) << 15); // kernel_start_add 7-b (21:15)
                         reg_wdata |= (((out_smpl_start_addr >> 2) & 0x7F) << 22); // out_smpl_start_add 7-b (28:22)
                                             
-                        TB_LOG(LOG_HIGH, "========================= Registers TRNX =========================");
+                        TB_LOG(LOG_HIGH, "========================= Control Register Write =========================");
                         TB_LOG(LOG_HIGH, "Writing '%x' to Reg at address '%x'", reg_wdata, reg_addr); // Config_reg @ 0x0
                         reg_req = genRegWriteReqTx(reg_addr, reg_wdata, 0xf); // sends 32-b to conv1d config_reg
                         break;
@@ -309,6 +309,18 @@ int main(int argc, char *argv[])
                         reg_addr += 0x4;
                         step_cnt ++;
                         break;
+                    
+                case 11:
+                    if (irq_received) {
+                        TB_LOG(LOG_HIGH, "IRQ received! Computation complete.");
+                        step_cnt++;  // Proceed to next state (e.g., read results)
+                    }
+                    else {
+                        TB_LOG(LOG_HIGH, "Waiting for IRQ...");
+                        // Keep looping until IRQ is received
+                    }
+                    break;
+                    
            
             default:
                 // Set simulation exit flag
