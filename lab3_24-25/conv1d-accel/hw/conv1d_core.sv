@@ -44,13 +44,13 @@ module conv1d_core #(
   logic [1:0] sel_mux_add_addr_in1;
   logic lat_in_smpl_addr, lat_kernel_addr, lat_out_smpl_addr;
   logic lat_nxt_kernel_addr, lat_nxt_in_smpl_addr, lat_nxt_out_smpl_addr;
-  logic start_f_a;
+  logic start_f_a, start_up;
 
 
   // Counters signals
-  logic en_count_in_smpl_offset, en_count_chnl_tile, en_count_kernel_offset;
+  logic en_count_in_smpl_offset, en_count_in_chnl, en_count_kernel_offset;
   logic [2:0] val_count_in_smpl_offset, val_count_kernel_offset;
-  logic [7:0] val_count_chnl_tile;
+  logic [7:0] val_count_in_chnl;
   logic [2:0] f_a_offset;
   // logic en_count_in_smpl, init_count_in_smpl, last_in_smpl;
   // logic [8:0] step_count_in_smpl, init_val_count_in_smpl, val_count_in_smpl;
@@ -97,7 +97,7 @@ module conv1d_core #(
   fetch_align #(AddrWidth) u_f_a_smpl_wt (
     .clk            (clk),
     .rst_n          (rst_n),
-    .start (start),
+    .start          (start_f_a),
     .data_in        (core_sram_data_in),
     .addr_in        (core_sram_addr_o),
     .offset         (f_a_offset),
@@ -300,7 +300,7 @@ module conv1d_core #(
   // MUX to select bw in_smpl and kernel offsets
   mux2 #(3) u_mux_f_a_offset (
     .out  (f_a_offset),
-    .in0  (val_count_in_smpl_offset),
+    .in0  ('d0), // todo in_smpl_offset to 0 for test_2_mem_mod
     .in1  (val_count_kernel_offset),   //todo kernel offset
     .sel_i(sel_mux_f_a_offset)
   );
@@ -316,26 +316,26 @@ module conv1d_core #(
   );
 
   // Instantiate Counters for offsets
-  counter #(3) u_count_in_smpl_offset (
-    .clk_i       (clk),
-    .rst_ni      (rst_n),
-    .en_i        (en_count_in_smpl_offset),
-    .init_count_i(),
-    .init_val_i  (),
-    .step_sz_i   ('h1),
-    .limit_i     ('h3),
-    .cur_count_o (val_count_in_smpl_offset),
-    .term_count_o()
-  );
-  counter #(7) u_count_chnl_tile (
+  // counter #(3) u_count_in_smpl_offset (
+  //   .clk_i       (clk),
+  //   .rst_ni      (rst_n),
+  //   .en_i        (en_count_in_smpl_offset),
+  //   // .init_count_i(),
+  //   // .init_val_i  (),
+  //   .step_sz_i   ('h1),
+  //   .limit_i     ('h3),
+  //   .cur_count_o (val_count_in_smpl_offset),
+  //   // .term_count_o()
+  // );
+  counter #(5) u_count_in_chnl (
     .clk_i      (clk),
     .rst_ni     (rst_n),
-    .en_i       (en_count_chnl_tile),
+    .en_i       (en_count_in_chnl),
     // .init_count_i();
     // input logic [WD-1:0] init_val_i,
     .step_sz_i  ('h1),
-    .limit_i    (IN_TILE_SIZE),
-    .cur_count_o(val_count_chnl_tile)
+    .limit_i    (INPUT_CH),
+    .cur_count_o(val_count_in_chnl)
     // .term_count_o ()
   );
   counter #(3) u_count_kernel_offset (
@@ -345,7 +345,7 @@ module conv1d_core #(
     // .init_count_i();
     // input logic [WD-1:0] init_val_i,
     .step_sz_i  ('h1),
-    .limit_i    ('h4),
+    .limit_i    ('h3),
     .cur_count_o(val_count_kernel_offset)
     // .term_count_o ()
   );
@@ -372,8 +372,8 @@ module conv1d_core #(
       CURRENT_STATE <= NEXT_STATE;
       if (start) begin
       in_smpl_addr  <= 'd0;  // hardwire in_smpl_addr = 0 todo later
-      kernel_addr   <= 'd64; // hardwire kernel_addr = 64 todo later
-      out_smpl_addr <= 'd112; // hardwire out_smpl_addr = 112 todo later
+      kernel_addr   <= kernel_start_addr;
+      out_smpl_addr <= out_smpl_start_addr;
       end
     end
   end
@@ -394,8 +394,7 @@ module conv1d_core #(
         lat_kernel_addr = 1'b0;
         lat_out_smpl_addr = 1'b0;
 
-        en_count_in_smpl_offset = 1'b0;
-        en_count_chnl_tile = 1'b0;
+        en_count_in_chnl = 1'b0;
         en_count_kernel_offset = 1'b0;
 
         lat_prod_1 = 1'b0;
@@ -408,15 +407,27 @@ module conv1d_core #(
         sel_mux_add_acc = 1'b0;
 
         status_reg_o = 32'h0;
-        NEXT_STATE = start ? STATE_1 : IDLE;  // IF start = 1, then NEXT_STATE = STATE_1 else IDLE.
+
+        if (start) begin
+          NEXT_STATE = STATE_1;
+          start_up = 1'b1;
+        end else begin
+          NEXT_STATE = IDLE;
+        end
       end
         // STATE_0: begin
-        // // Send sram request before starting f-a
+        // // Update Addresses
+        // sel_mux_add_addr_in1 = 2'b01;  // Select current kernel_addr
+        // ADD_ADDR_IN2         = 'd1;  // Add 1 for next_kernel_addr
+        // lat_nxt_kernel_addr  = 1'b1;  // Save it as next_kernel_addr
 
+        // start_up = 1'b1;
+        // in_progress             = 1'b1;
         // NEXT_STATE = STATE_1;
         // end
       STATE_1: begin  // fetch in_smpl_word1 and increment in_smpl_addr by 1
         // F_A with current Address and Offset
+        start_f_a = 1'b1;
         core_sram_addr_o        = in_smpl_addr;
         sel_mux_f_a_offset      = 'b0;  // Select in_smpl_addr offset
         core_sram_req_o         = 1'b1;
@@ -429,9 +440,16 @@ module conv1d_core #(
         lat_nxt_in_smpl_addr    = 1'b1;  // Save it as next_in_smpl_addr
         lat_nxt_kernel_addr     = 1'b0;
         lat_nxt_out_smpl_addr   = 1'b0;
+
+        // Save prev. updated next_addrs as current addr
+        if (!start_up) begin        
+          lat_in_smpl_addr      = 1'b0;  
+          lat_kernel_addr       = 1'b1; // Save next_kernel_addr as current kernel_addr
+        end
+
         // Disable counts (in case coming from some enabled state)
-        en_count_in_smpl_offset = 1'b0;
-        en_count_chnl_tile      = 1'b0;
+        // en_count_in_smpl_offset = 1'b0;
+        en_count_in_chnl      = 1'b0;
         en_count_kernel_offset  = 1'b0;
 
         // Select in_smpl_word1 and wt_word1 for multi
@@ -478,6 +496,7 @@ module conv1d_core #(
         sel_mux_add_acc = 1'b0;
         lat_reg_acc = 1'b1; 
         
+        start_up =1'b0;
         in_progress           = 1'b1;
         NEXT_STATE            = STATE_3;
       end
@@ -489,15 +508,25 @@ module conv1d_core #(
         core_sram_req_o         = 1'b1;
         core_sram_we_o          = 1'b0;
         core_sram_be_o          = 4'b1111;
-        //Increment and check if offset meets threshold for next in_smpl addr
-        en_count_in_smpl_offset = 1'b1;
-        en_count_chnl_tile      = 1'b0;
+        //Increment and check if INPUT_CH meets threshold for in_smpl addr = 0 (new data)
+        // en_count_in_smpl_offset = 1'b1;
+        en_count_in_chnl      = 1'b0;
         en_count_kernel_offset  = 1'b0;
-        if (val_count_in_smpl_offset < 3) begin
+
+        // Update Addresses
+        if (val_count_in_chnl < INPUT_CH) begin
           sel_mux_add_addr_in1 = 2'b00;  // Select current in_smpl_addr
-          ADD_ADDR_IN2         = {DATA_WIDTH{1'b1}};  // Sub 1 back to word 1 of in_smpl_addr
+          ADD_ADDR_IN2         = 'd1;  // Add 1 for word 1 for in_smpl_addr of next_chanl
           lat_nxt_in_smpl_addr = 1'b1;  // Save it as next_in_smpl_addr
-        end  // else keep the current in_smpl_addr (1+) value
+        end else begin // else Sub 32 back for in_smpl_addr = 0
+          sel_mux_add_addr_in1 = 2'b00;  // Select current in_smpl_addr
+          ADD_ADDR_IN2         = {{DATA_WIDTH - {7'b1}},{7'b1100001}};  // Sub 31 back to word 1 of in_smpl_addr @ 0
+          lat_nxt_in_smpl_addr = 1'b1;  // Save it as next_in_smpl_addr
+        end
+        lat_nxt_kernel_addr     = 1'b0;
+        lat_nxt_out_smpl_addr   = 1'b0;
+        
+        
         // Save prev. updated next_addrs as current addr
         lat_in_smpl_addr = 1'b0;
         lat_kernel_addr  = 1'b1;  // Save next_kernel_addr as current kernel_addr
@@ -517,16 +546,24 @@ module conv1d_core #(
         core_sram_req_o         = 1'b1;
         core_sram_we_o          = 1'b0;
         core_sram_be_o          = 4'b1111;
+        
+        // en_count_in_smpl_offset = 1'b0;
+        en_count_in_chnl      = 1'b1;
+
         //Increment and check if offset meets threshold for next kernel addr
-        en_count_in_smpl_offset = 1'b0;
-        en_count_chnl_tile      = 1'b1;  // cannot have 2 kernel_offset assign in 1 state
-        if (val_count_chnl_tile <= IN_TILE_SIZE) begin
+        if (val_count_in_chnl < INPUT_CH) begin
+          en_count_kernel_offset = 1'b1;  // inc kernel offset i.e. new kernel = add++ , offet ++
+          if (val_count_kernel_offset == 3) begin
+            sel_mux_add_addr_in1 = 2'b01;  // Select current kernel_addr
+            ADD_ADDR_IN2         = 'd1;  // Add 1 for word 1 for kernel_addr of next_chanl
+            lat_nxt_kernel_addr  = 1'b1;  // Save it as next_kernel_addr
+          end
+        end else begin
           sel_mux_add_addr_in1 = 2'b01;  // Select current kernel_addr
-          ADD_ADDR_IN2         = {DATA_WIDTH{1'b1}};  // Sub 1 back to word 1 of kernel_addr
+          ADD_ADDR_IN2         = {{DATA_WIDTH - {7'b1}},{7'b1101101}};  // Sub 19 back to word 1 of kernel @ 0x40
           lat_nxt_kernel_addr  = 1'b1;  // Save it as next_kernel_addr
-        end else begin  // else keep the current kernel_add (1+) value
-          en_count_kernel_offset = 1'b1;  // also inc kernel offset
         end
+
         // Save prev. updated next_addrs as current addr
         lat_in_smpl_addr  = 1'b1;  // Save next_in_smpl_addr as current in_smpl_addr
         lat_kernel_addr   = 1'b0;
@@ -536,28 +573,29 @@ module conv1d_core #(
         sel_mux_add_acc = 1'b0;
         lat_reg_acc = 1'b0; 
 
-        in_progress       = 1'b1;
-        NEXT_STATE        = STATE_1;
+        // if (val_count_in_chnl == INPUT_CH) begin
+        NEXT_STATE = (val_count_in_chnl == INPUT_CH) ? STATE_5 : STATE_1;
+          
+        //   NEXT_STATE        = STATE_5;
+        // end else begin
+        //   in_progress       = 1'b1;
+        //   tile_done          = 1'b0;
+        //   NEXT_STATE        = STATE_1;
+        // end
       end
-      // STATE_5: begin // Fetch weights from kernel_addr word (32b - 4 samples)
-      //     core_sram_addr_o = kernel_addr;
-      //     core_sram_req_o = 1'b1;
-      //     core_sram_we_o = 1'b0;
-      //     core_sram_be_o = 4'b1111;
-      //     en_count_in_smpl = 1'b0;
-      //     en_count_wt = 1'b1;
-      //     step_count_in_smpl = 8'h0;
-      //     step_count_wt = 8'h1;
+      STATE_5: begin // Write to output
+        // F_A with current Address and Offset
+        start_f_a = 1'b0;
+        core_sram_addr_o        = out_smpl_addr;  // Apply addr for out_smpl
+        core_sram_req_o         = 1'b1;
+        core_sram_we_o          = 1'b1; // write operation
+        core_sram_be_o          = 4'b1111; // write 4 bytes
+        lat_reg_out_data        = 1'b1; // send accumulator value to sram as out_smpl
 
-      //     in_progress = 1'b1;
-      //     NEXT_STATE = STATE_5;
-      // end
-      // STATE_5: begin
-      //     init_count_in_smpl = 1'b0;
-      //     init_count_wt = 1'b0;
-      //     init_val_count_in_smpl = 'h0;
-      //     init_val_count_wt = 'h0;
-      // end
+        in_progress       = 1'b0;
+        tile_done          = 1'b1;
+
+      end
       default: begin
         NEXT_STATE = IDLE;
       end

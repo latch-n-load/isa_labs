@@ -44,7 +44,7 @@
 #define END_OF_TEST_TIMEOUT 10 // cycles between done assertion and simulation end
 
 // edit-aa
-#define IN_TILE_SIZE 16 // samples per channel calculated at a time 
+#define IN_TILE_SIZE 8 // samples per channel used at a time 
 // edit-aa
 
 // Generate clock and reset
@@ -207,8 +207,11 @@ int main(int argc, char *argv[])
                 data_size += 0x4;
                 // edit-aa
                 index += 0x4;
+                if (index % IN_TILE_SIZE == 0) {
+                    index = index + (INPUT_LEN - IN_TILE_SIZE);
+                }
                 // if (data_size == A_SIZE) step_cnt++; // TODO: change exit condition with actual test data size
-                if (data_size == (IN_TILE_SIZE*INPUT_CH)) step_cnt++; // exit and fetch more data after tile is exhausted
+                if (data_size == (IN_TILE_SIZE*INPUT_CH)) step_cnt++; // exit after tile is exhausted
                 // edit-aa
                 break;
 
@@ -269,7 +272,7 @@ int main(int argc, char *argv[])
                 // Wait some cycles
                 case 6 ... 8:
                     // std::cout << "\n step_cnt = " << step_cnt;
-                    obi_addr = 0x100;
+                    obi_addr = kernel_start_addr;
                     index = 0;
                     data_size = 0;
                     step_cnt++;
