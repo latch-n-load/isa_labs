@@ -14,7 +14,7 @@ ROOT_DIR			:= $(realpath .)
 BUILD_DIR 			:= build
 
 # RTL simulation
-LOG_LEVEL			?= LOG_HIGH
+LOG_LEVEL			?= LOG_MEDIUM
 
 # FUSESOC and Python values (default)
 ifndef CONDA_DEFAULT_ENV

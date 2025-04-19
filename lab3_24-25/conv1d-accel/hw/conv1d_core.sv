@@ -42,9 +42,10 @@ module conv1d_core #(
   logic sel_mux_add_acc, sel_mux_f_a_offset;
   logic lat_prod_1, lat_prod_2, lat_prod_3, lat_prod_4;
   logic [1:0] sel_mux_add_addr_in1;
+  logic clr_reg_acc;
   logic lat_in_smpl_addr, lat_kernel_addr, lat_out_smpl_addr;
   logic lat_nxt_kernel_addr, lat_nxt_in_smpl_addr, lat_nxt_out_smpl_addr;
-  logic start_f_a, start_up;
+  logic start_f_a, start_up, stop_o;
 
 
   // Counters signals
@@ -68,7 +69,7 @@ module conv1d_core #(
   logic [AddrWidth-1:0] nxt_in_smpl_addr, nxt_kernel_addr, nxt_out_smpl_addr;
 
   // Signals for config and status registers
-  logic                 start;
+  logic                 start_i;
   logic [          4:0] IN_TILE_SIZE;
   logic [          4:0] INPUT_CH;
   logic [          3:0] KERNEL_LEN;
@@ -78,7 +79,7 @@ module conv1d_core #(
   // logic unsigned [4:0] CHANNELS_DONE;
   logic                 tile_done, all_done;
 
-  assign start               = config_reg_i[0];
+  assign start_i               = config_reg_i[0];
   assign IN_TILE_SIZE        = config_reg_i[5:1];
   assign INPUT_CH            = config_reg_i[10:6];
   assign KERNEL_LEN          = config_reg_i[14:11];
@@ -92,6 +93,14 @@ module conv1d_core #(
   /////////////////////////////////
   // Datapath
   /////////////////////////////////
+
+  // instantiate ff for latching start_i
+  srff  u_srff_run (
+    .clk_i (clk),
+    .set_i (start_i),
+    .reset_i (stop_o),
+    .q (run)
+  );
 
   // Instantiate Fetch and Align Unit
   fetch_align #(AddrWidth) u_f_a_smpl_wt (
@@ -225,6 +234,7 @@ module conv1d_core #(
     .clk  (clk),
     .rst_n(rst_n),
     .en   (lat_reg_acc),
+    .clr (clr_reg_acc),
     .d    (ADD_ACC_OUT),
     .q    (ADD_ACC_IN2)
   );
@@ -365,16 +375,17 @@ module conv1d_core #(
 
   state CURRENT_STATE, NEXT_STATE;
 
-  always_ff @(posedge clk or negedge rst_n or posedge start) begin
+  always_ff @(posedge clk or negedge rst_n or posedge start_i) begin
     if (!rst_n) begin
       CURRENT_STATE <= IDLE;
-    end else begin
+    end 
+    else if (run) begin
       CURRENT_STATE <= NEXT_STATE;
-      if (start) begin
+    end
+    else if (start_i) begin
       in_smpl_addr  <= 'd0;  // hardwire in_smpl_addr = 0 todo later
       kernel_addr   <= kernel_start_addr;
       out_smpl_addr <= out_smpl_start_addr;
-      end
     end
   end
 
@@ -408,7 +419,10 @@ module conv1d_core #(
 
         status_reg_o = 32'h0;
 
-        if (start) begin
+        stop_o = 1'b0;
+        clr_reg_acc = 1'b0;
+
+        if (start_i) begin
           NEXT_STATE = STATE_1;
           start_up = 1'b1;
         end else begin
@@ -494,9 +508,11 @@ module conv1d_core #(
         
         // Select in_smpl_word1 * wt_word1 for acc.
         sel_mux_add_acc = 1'b0;
-        lat_reg_acc = 1'b1; 
+
+        if (!start_up) begin
+          lat_reg_acc = 1'b1;
+        end
         
-        start_up =1'b0;
         in_progress           = 1'b1;
         NEXT_STATE            = STATE_3;
       end
@@ -534,7 +550,10 @@ module conv1d_core #(
         
         // Select in_smpl_word2 * wt_word2 for acc.
         sel_mux_add_acc = 1'b1;
-        lat_reg_acc = 1'b1; 
+
+        if (!start_up) begin
+          lat_reg_acc = 1'b1;
+        end
 
         in_progress      = 1'b1;
         NEXT_STATE       = STATE_4;
@@ -573,15 +592,14 @@ module conv1d_core #(
         sel_mux_add_acc = 1'b0;
         lat_reg_acc = 1'b0; 
 
-        // if (val_count_in_chnl == INPUT_CH) begin
-        NEXT_STATE = (val_count_in_chnl == INPUT_CH) ? STATE_5 : STATE_1;
-          
-        //   NEXT_STATE        = STATE_5;
-        // end else begin
-        //   in_progress       = 1'b1;
-        //   tile_done          = 1'b0;
-        //   NEXT_STATE        = STATE_1;
-        // end
+        start_up = 1'b0;
+        if (val_count_in_chnl == INPUT_CH) begin
+          lat_reg_out_data        = 1'b1; // Latch accumulator value as out_smpl
+          NEXT_STATE        = STATE_5;
+          clr_reg_acc = 1'b1;
+        end else begin
+          NEXT_STATE        = STATE_1;
+        end
       end
       STATE_5: begin // Write to output
         // F_A with current Address and Offset
@@ -590,10 +608,14 @@ module conv1d_core #(
         core_sram_req_o         = 1'b1;
         core_sram_we_o          = 1'b1; // write operation
         core_sram_be_o          = 4'b1111; // write 4 bytes
-        lat_reg_out_data        = 1'b1; // send accumulator value to sram as out_smpl
+
+        en_count_in_chnl      = 1'b0;
 
         in_progress       = 1'b0;
         tile_done          = 1'b1;
+        stop_o = 1'b1;
+
+        NEXT_STATE = IDLE;
 
       end
       default: begin

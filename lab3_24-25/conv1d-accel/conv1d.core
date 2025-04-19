@@ -29,6 +29,7 @@ filesets:
     - hw/control-reg/rtl/conv1d_control_reg_top.sv
     - hw/control-reg/conv1d_control_reg.sv
     # edit-aa
+    - hw/core_comps/srff.sv
     - hw/core_comps/adder.sv
     - hw/core_comps/counter.sv
     - hw/core_comps/fetch_align.sv
