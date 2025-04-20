@@ -1,7 +1,5 @@
 module conv1d_core #(
   parameter int unsigned IN_WD = 32'd8,
-  parameter int unsigned KERNEL_SZ = 32'd5,
-  parameter int unsigned TILE_SZ = 32'd8,
   parameter int unsigned NUM_WORDS = 32'd128,  // Number of Words in data array
   parameter int unsigned DATA_WIDTH = 32'd32,  // Data signal width
   localparam int unsigned AddrWidth = (NUM_WORDS > 32'd1) ? unsigned'($clog2(NUM_WORDS)) : 32'd1
@@ -53,18 +51,12 @@ module conv1d_core #(
   logic [2:0] val_count_in_smpl_offset, val_count_kernel_offset;
   logic [7:0] val_count_in_chnl;
   logic [2:0] f_a_offset;
-  // logic en_count_in_smpl, init_count_in_smpl, last_in_smpl;
-  // logic [8:0] step_count_in_smpl, init_val_count_in_smpl, val_count_in_smpl;
-  // logic en_count_wt, init_count_wt, last_wt;
-  // logic [8:0] step_count_wt, init_val_count_wt, val_count_wt;
-  // logic en_count_in_chnl, init_count_in_chnl, last_count_in_chnl;
-  // logic [8:0] step_count_in_chnl, init_val_count_in_chnl, val_count_in_chnl;
 
   // Intermediate signals
   logic [DATA_WIDTH-1:0] wt_word1, in_smpl_word1, wt_word2, in_smpl_word2;
   logic [DATA_WIDTH-1:0] reg_prod_1_q, reg_prod_2_q, reg_prod_3_q, reg_prod_4_q;  // Registers for Products
   logic [AddrWidth-1:0] kernel_addr;
-  reg   [AddrWidth-1:0] in_smpl_addr;  //todo reg perche
+  logic [AddrWidth-1:0] in_smpl_addr;
   logic [AddrWidth-1:0] out_smpl_addr;
   logic [AddrWidth-1:0] nxt_in_smpl_addr, nxt_kernel_addr, nxt_out_smpl_addr;
 
@@ -76,7 +68,6 @@ module conv1d_core #(
   logic                 in_progress;
   logic [AddrWidth-1:0] kernel_start_addr;
   logic [AddrWidth-1:0] out_smpl_start_addr;
-  // logic unsigned [4:0] CHANNELS_DONE;
   logic                 tile_done, all_done;
 
   assign start_i               = config_reg_i[0];
@@ -86,7 +77,6 @@ module conv1d_core #(
   assign kernel_start_addr   = config_reg_i[21:15];
   assign out_smpl_start_addr = config_reg_i[28:22];
   assign status_reg_o[0]     = in_progress;
-  // assign status_reg_o[10:6] = CHANNELS_DONE;
   assign status_reg_o[1]     = tile_done;
   assign status_reg_o[2]     = all_done;
 
@@ -94,7 +84,7 @@ module conv1d_core #(
   // Datapath
   /////////////////////////////////
 
-  // instantiate ff for latching start_i
+  // Instantiate ff for latching start_i
   srff  u_srff_run (
     .clk_i (clk),
     .set_i (start_i),
@@ -311,7 +301,7 @@ module conv1d_core #(
   mux2 #(3) u_mux_f_a_offset (
     .out  (f_a_offset),
     .in0  ('d0), // todo in_smpl_offset to 0 for test_2_mem_mod
-    .in1  (val_count_kernel_offset),   //todo kernel offset
+    .in1  (val_count_kernel_offset),
     .sel_i(sel_mux_f_a_offset)
   );
 
@@ -321,43 +311,25 @@ module conv1d_core #(
     .in0  (in_smpl_addr),
     .in1  (kernel_addr),
     .in2  (out_smpl_addr),
-    .in3  ('h0),                  // todo in smple channel addressing.
+    .in3  ('h0),
     .sel_i(sel_mux_add_addr_in1)
   );
 
-  // Instantiate Counters for offsets
-  // counter #(3) u_count_in_smpl_offset (
-  //   .clk_i       (clk),
-  //   .rst_ni      (rst_n),
-  //   .en_i        (en_count_in_smpl_offset),
-  //   // .init_count_i(),
-  //   // .init_val_i  (),
-  //   .step_sz_i   ('h1),
-  //   .limit_i     ('h3),
-  //   .cur_count_o (val_count_in_smpl_offset),
-  //   // .term_count_o()
-  // );
   counter #(5) u_count_in_chnl (
     .clk_i      (clk),
     .rst_ni     (rst_n),
     .en_i       (en_count_in_chnl),
-    // .init_count_i();
-    // input logic [WD-1:0] init_val_i,
     .step_sz_i  ('h1),
     .limit_i    (INPUT_CH),
     .cur_count_o(val_count_in_chnl)
-    // .term_count_o ()
   );
   counter #(3) u_count_kernel_offset (
     .clk_i      (clk),
     .rst_ni     (rst_n),
     .en_i       (en_count_kernel_offset),
-    // .init_count_i();
-    // input logic [WD-1:0] init_val_i,
     .step_sz_i  ('h1),
     .limit_i    ('h3),
     .cur_count_o(val_count_kernel_offset)
-    // .term_count_o ()
   );
 
   ////////////////////////////
@@ -414,13 +386,12 @@ module conv1d_core #(
         lat_prod_4 = 1'b0;
 
         lat_reg_acc = 1'b0;
-
         sel_mux_add_acc = 1'b0;
+        clr_reg_acc = 1'b0;
 
         status_reg_o = 32'h0;
 
         stop_o = 1'b0;
-        clr_reg_acc = 1'b0;
 
         if (start_i) begin
           NEXT_STATE = STATE_1;
@@ -429,16 +400,7 @@ module conv1d_core #(
           NEXT_STATE = IDLE;
         end
       end
-        // STATE_0: begin
-        // // Update Addresses
-        // sel_mux_add_addr_in1 = 2'b01;  // Select current kernel_addr
-        // ADD_ADDR_IN2         = 'd1;  // Add 1 for next_kernel_addr
-        // lat_nxt_kernel_addr  = 1'b1;  // Save it as next_kernel_addr
 
-        // start_up = 1'b1;
-        // in_progress             = 1'b1;
-        // NEXT_STATE = STATE_1;
-        // end
       STATE_1: begin  // fetch in_smpl_word1 and increment in_smpl_addr by 1
         // F_A with current Address and Offset
         start_f_a = 1'b1;
@@ -462,14 +424,13 @@ module conv1d_core #(
         end
 
         // Disable counts (in case coming from some enabled state)
-        // en_count_in_smpl_offset = 1'b0;
         en_count_in_chnl      = 1'b0;
         en_count_kernel_offset  = 1'b0;
 
         // Select in_smpl_word1 and wt_word1 for multi
         sel_mux_mult4_in1 = 1'b0;  // Select in_smpl_word1
         sel_mux_mult4_in2 = 1'b0;  // Select wt_word1
-        // Latch Products (Coming from state_4) // (todo IF NEEDED) add more states and move mult there 
+        // Latch Products (Coming from state_4)
         lat_prod_1        = 1'b1;
         lat_prod_2        = 1'b1;
         lat_prod_3        = 1'b1;
@@ -525,7 +486,6 @@ module conv1d_core #(
         core_sram_we_o          = 1'b0;
         core_sram_be_o          = 4'b1111;
         //Increment and check if INPUT_CH meets threshold for in_smpl addr = 0 (new data)
-        // en_count_in_smpl_offset = 1'b1;
         en_count_in_chnl      = 1'b0;
         en_count_kernel_offset  = 1'b0;
 
@@ -534,7 +494,7 @@ module conv1d_core #(
           sel_mux_add_addr_in1 = 2'b00;  // Select current in_smpl_addr
           ADD_ADDR_IN2         = 'd1;  // Add 1 for word 1 for in_smpl_addr of next_chanl
           lat_nxt_in_smpl_addr = 1'b1;  // Save it as next_in_smpl_addr
-        end else begin // else Sub 32 back for in_smpl_addr = 0
+        end else begin
           sel_mux_add_addr_in1 = 2'b00;  // Select current in_smpl_addr
           ADD_ADDR_IN2         = {{DATA_WIDTH - {7'b1}},{7'b1100001}};  // Sub 31 back to word 1 of in_smpl_addr @ 0
           lat_nxt_in_smpl_addr = 1'b1;  // Save it as next_in_smpl_addr
@@ -601,6 +561,7 @@ module conv1d_core #(
           NEXT_STATE        = STATE_1;
         end
       end
+      
       STATE_5: begin // Write to output
         // F_A with current Address and Offset
         start_f_a = 1'b0;
