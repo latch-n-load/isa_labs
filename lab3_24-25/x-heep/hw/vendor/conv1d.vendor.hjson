@@ -5,8 +5,8 @@
 
   # Upstream repository information
   upstream: {
-    url: "https://github.com/Integrated-Systems-Architecture/conv1d-accel-group19.git", // URL of the upstream repository
-    rev: "6d2235ba00d022c78021c845c7ddd71b92d4658c", // Revision of the upstream repository (branch, tag or commit)
+    url: "https://github.com/Integrated-Systems-Architecture/conv1d-accel-group34.git", // URL of the upstream repository
+    rev: "f8eecaea13b6860f591744e737dc37805bac5cf4", // Revision of the upstream repository (branch, tag or commit)
   },
 
   # Files to exclude from the local copy
