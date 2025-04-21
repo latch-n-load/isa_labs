@@ -10,3 +10,8 @@ Generic repository to vendorize and use [X-HEEP](https://github.com/esl-epfl/x-h
 1) Fork the repository
 2) Change the name to your project
 3) Update all the references to GR-HEEP to your project
+
+
+// EDIT-AA
+# TODO
+- Make seperate git for vendoring conv1d to heep
