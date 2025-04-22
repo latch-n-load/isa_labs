@@ -37,11 +37,12 @@ module conv1d_obi (
   // Bus request and response
 
 
-  // Registers <--> Hardware counter
-
-  wire START_v;
-  wire [1:0] running_v, done_v;
-  wire [26:0] counter_values_v;
+  // Registers <--> Hanrdware counter
+  // edit-aa
+  wire [31:0] config_reg;
+  wire [31:0] status_reg;
+  assign done_int_o = status_reg[1];
+  // edit-aa
 
   // --------------
   // CONV1D MODULE
@@ -55,10 +56,10 @@ module conv1d_obi (
     .mem_rsp_o(obi_rsp_o),
 
     // TODO: Define the conv1d accelerator interface and connect it to the obi wrapper
-    .START         (START_v),
-    .counter_values(counter_values_v),
-    .running       (running_v),
-    .done          (done_v)
+    // edit-aa
+    .config_reg_i(config_reg),
+    .status_reg_o(status_reg)
+    // edit-aa
   );
 
   // -----------------
@@ -72,10 +73,10 @@ module conv1d_obi (
     .rsp_o (reg_rsp_o),
 
     // TODO: Connect the control registers to the conv1d accelerator
-    .running_i     (running_v),
-    .done_i        (done_v),
-    .START         (START_v),
-    .counter_values(counter_values_v)
+    // edit-aa
+    .config_reg_o(config_reg),
+    .status_reg_i(status_reg)
+    // edit-aa
   );
 
   // ----------

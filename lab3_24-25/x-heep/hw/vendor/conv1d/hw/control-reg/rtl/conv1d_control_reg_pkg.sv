@@ -7,25 +7,25 @@
 package conv1d_control_reg_pkg;
 
   // Address widths within the block
-  parameter int BlockAw = 4;
+  parameter int BlockAw = 3;
 
   ////////////////////////////
   // Typedefs for registers //
   ////////////////////////////
 
-  typedef struct packed {logic q;} conv1d_control_reg2hw_control_reg_t;
+  typedef struct packed {
+    struct packed {logic q;} start;
+    struct packed {logic [4:0] q;} in_tile_size;
+    struct packed {logic [4:0] q;} input_ch;
+    struct packed {logic [3:0] q;} kernel_len;
+    struct packed {logic [6:0] q;} kernel_start_addr;
+    struct packed {logic [6:0] q;} out_smpl_start_addr;
+  } conv1d_control_reg2hw_control_reg_t;
 
   typedef struct packed {
     struct packed {logic q;} running;
     struct packed {logic q;} done;
   } conv1d_control_reg2hw_status_reg_t;
-
-  typedef struct packed {
-    struct packed {logic [5:0] q;} cnt4;
-    struct packed {logic [6:0] q;} cnt3;
-    struct packed {logic [6:0] q;} cnt2;
-    struct packed {logic [6:0] q;} cnt1;
-  } conv1d_control_reg2hw_configuration_reg_t;
 
   typedef struct packed {
     struct packed {
@@ -40,9 +40,8 @@ package conv1d_control_reg_pkg;
 
   // Register -> HW type
   typedef struct packed {
-    conv1d_control_reg2hw_control_reg_t control;  // [29:29]
-    conv1d_control_reg2hw_status_reg_t status;  // [28:27]
-    conv1d_control_reg2hw_configuration_reg_t configuration;  // [26:0]
+    conv1d_control_reg2hw_control_reg_t control;  // [30:2]
+    conv1d_control_reg2hw_status_reg_t  status;   // [1:0]
   } conv1d_control_reg2hw_t;
 
   // HW -> register type
@@ -51,22 +50,19 @@ package conv1d_control_reg_pkg;
   } conv1d_control_hw2reg_t;
 
   // Register offsets
-  parameter logic [BlockAw-1:0] CONV1D_CONTROL_CONTROL_OFFSET = 4'h0;
-  parameter logic [BlockAw-1:0] CONV1D_CONTROL_STATUS_OFFSET = 4'h4;
-  parameter logic [BlockAw-1:0] CONV1D_CONTROL_CONFIGURATION_OFFSET = 4'h8;
+  parameter logic [BlockAw-1:0] CONV1D_CONTROL_CONTROL_OFFSET = 3'h0;
+  parameter logic [BlockAw-1:0] CONV1D_CONTROL_STATUS_OFFSET = 3'h4;
 
   // Register index
   typedef enum int {
     CONV1D_CONTROL_CONTROL,
-    CONV1D_CONTROL_STATUS,
-    CONV1D_CONTROL_CONFIGURATION
+    CONV1D_CONTROL_STATUS
   } conv1d_control_id_e;
 
   // Register width information to check illegal writes
-  parameter logic [3:0] CONV1D_CONTROL_PERMIT[3] = '{
-      4'b0001,  // index[0] CONV1D_CONTROL_CONTROL
-      4'b0001,  // index[1] CONV1D_CONTROL_STATUS
-      4'b1111  // index[2] CONV1D_CONTROL_CONFIGURATION
+  parameter logic [3:0] CONV1D_CONTROL_PERMIT[2] = '{
+      4'b1111,  // index[0] CONV1D_CONTROL_CONTROL
+      4'b0001  // index[1] CONV1D_CONTROL_STATUS
   };
 
 endpackage

@@ -1,4 +1,3 @@
-/* verilator lint_off MODDUP */
 // Copyright (c) 2020 ETH Zurich and University of Bologna.
 // Copyright and related rights are licensed under the Solderpad Hardware
 // License, Version 0.51 (the "License"); you may not use this file except in
@@ -206,4 +205,3 @@ module tc_sram #(
 `endif
 // pragma translate_on
 endmodule
-/* verilator lint_on MODDUP */

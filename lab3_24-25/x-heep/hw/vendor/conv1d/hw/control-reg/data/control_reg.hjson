@@ -28,19 +28,52 @@
     registers: [
         {
             name: "CONTROL",
-            desc: "Accelerator main control and status register",
+            desc: "Accelerator main control register",
             fields: [
+            // edit-aa
+                {
+                    bits: "28:22",
+                    name: "out_smpl_start_addr",
+                    desc: '''
+                        Indicates the starting address for the first output
+                    ''',
+                },
+                {
+                    bits: "21:15",
+                    name: "kernel_start_addr",
+                    desc: '''
+                        Indicates the starting address for the first filter kernel
+                    ''',
+                },
+                {
+                    bits: "14:11",
+                    name: "KERNEL_LEN",
+                    desc: '''
+                        Indicates the number weights in each kernel of a channel
+                    ''',
+                },
+                {
+                    bits: "10:6",
+                    name: "INPUT_CH",
+                    desc: '''
+                        Indicates the number of input channels
+                    ''',
+                },
+                {
+                    bits: "5:1",
+                    name: "IN_TILE_SIZE",
+                    desc: '''
+                        Indicates the number of samples in a tile for each channel
+                    ''',
+                },
                 {
                     bits: "0",
                     name: "START",
                     desc: '''
                         When this bit is set to 1 by software, the conv1d accelerator should start. Default: 0.
                     ''',
-                    swaccess: "rw",
-                    hwaccess: "hro",
-                    resval: "0",
                 }
-                // TODO: add more fields if needed
+                // edit-aa
             ],
             swaccess: "rw",
             hwaccess: "hro",
@@ -65,46 +98,12 @@
                     ''',
                 }
             ],
-            swaccess: "rw",
+            swaccess: "ro",
             hwaccess: "hrw",
             resval: "0",
         },
-        {
-            name: "CONFIGURATION",
-            desc: "Accelerator counter values register",
-            fields: [
-                {
-                    bits: "26:20",
-                    name: "CNT1",
-                    desc: '''
-                        value given by: numbers of input channels / 4
-                    ''',
-                },
-                {
-                    bits: "19:13",
-                    name: "CNT2",
-                    desc: '''
-                         value given by: (weight lenght * number of input channels / 4) - 1
-                    ''',
-                },
-                {
-                    bits: "12:6",
-                    name: "CNT3",
-                    desc: '''
-                         value given by: (input lenght - weight lenght) * (number of input channels / 4)
-                    ''',
-                },
-                {
-                    bits: "5:0",
-                    name: "CNT4",
-                    desc: '''
-                         value given by: 64 - (weight lenght * number of input channels / 4)
-                    ''',
-                }
-            ],
-            swaccess: "rw",
-            hwaccess: "hro",
-            resval: "0",
-        },
+
+        // TODO: Add more registers if needed
+
     ],
 }

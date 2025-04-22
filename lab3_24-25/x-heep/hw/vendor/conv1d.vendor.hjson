@@ -1,6 +1,6 @@
 {
   # Name and target directory for the vendored IP
-  name: "conv1d",
+  name: "conv1d-accel-group34",
   target_dir: "conv1d",
 
   # Upstream repository information

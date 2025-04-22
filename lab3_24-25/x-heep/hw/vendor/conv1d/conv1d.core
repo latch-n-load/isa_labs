@@ -15,7 +15,7 @@ CAPI=2:
 # Date: 08/11/2024
 # Description: Counter core file for FuseSoC
 
-name: polito:isa-lab:conv1d:0.0.1
+name: polito:isa-lab:conv1d:0.0.3
 description: Basic example of a counter peripheral
 
 filesets:
@@ -28,7 +28,17 @@ filesets:
     - hw/control-reg/rtl/conv1d_control_reg_pkg.sv
     - hw/control-reg/rtl/conv1d_control_reg_top.sv
     - hw/control-reg/conv1d_control_reg.sv
+    # edit-aa
+    - hw/core_comps/srff.sv
+    - hw/core_comps/adder.sv
+    - hw/core_comps/counter.sv
+    - hw/core_comps/fetch_align.sv
+    - hw/core_comps/multiplier.sv
+    - hw/core_comps/mux2.sv
+    - hw/core_comps/mux4.sv
+    - hw/core_comps/register.sv
     - hw/conv1d_core.sv
+    # edit-aa
     - hw/conv1d.sv
     - hw/conv1d_obi.sv
     - hw/conv1d_obi_to_sram_gnt.sv
@@ -108,13 +118,10 @@ targets:
   default: &default
     filesets:
     - rtl
+    - verilator-waivers
     - rtl_vendor ? (rtl-vendor)
     - target_sim ? (rtl-simulation)
-    - target_sim ? (rtl-simulation-vendor)
-    - target_sim ? (tool_verilator ? (verilator-waivers))
     - target_sim-opt ? (rtl-simulation)
-    - target_sim-opt ? (rtl-simulation-vendor)
-    - target_sim-opt ? (tool_verilator ? (verilator-waivers))
     generate: [waivers]
     toplevel: cnt
 
@@ -126,7 +133,9 @@ targets:
     - "tool_verilator ? (conv1d_tb_wrapper)"
     - "!tool_verilator ? (conv1d_obi)"
     filesets_append:
+    - rtl-simulation-vendor
     - verilator-tb
+    - rtl-simulation-vendor
     flags:
       rtl_vendor: true
     hooks:

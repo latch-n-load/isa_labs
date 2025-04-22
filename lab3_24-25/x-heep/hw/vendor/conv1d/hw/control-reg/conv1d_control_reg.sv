@@ -24,11 +24,8 @@ module conv1d_control_reg (
   output conv1d_reg_pkg::reg_resp_t rsp_o,   // to host system
 
   // TODO: Add here the interface from the registers to the accelerator
-  input  [ 1:0] running_i,
-  input  [ 1:0] done_i,
-  output        START,
-  output [26:0] counter_values
-
+  output [31:0] config_reg_o,
+  input  [31:0] status_reg_i
 );
   // INTERNAL SIGNALS
   // ----------------
@@ -36,15 +33,17 @@ module conv1d_control_reg (
   conv1d_control_reg_pkg::conv1d_control_reg2hw_t reg2hw;
   conv1d_control_reg_pkg::conv1d_control_hw2reg_t hw2reg;
 
-  assign hw2reg.status.running.d  = running_i[1];
-  assign hw2reg.status.running.de = running_i[0];
-  assign hw2reg.status.done.d     = done_i[1];
-  assign hw2reg.status.done.de    = done_i[0];
-  assign START                    = reg2hw.control.q;
-  assign counter_values[5:0]      = reg2hw.configuration.cnt4;
-  assign counter_values[12:6]     = reg2hw.configuration.cnt3;
-  assign counter_values[19:13]    = reg2hw.configuration.cnt2;
-  assign counter_values[26:20]    = reg2hw.configuration.cnt1;
+  // edit-aa
+  assign hw2reg.status.running.d = status_reg_i[0];
+  assign hw2reg.status.done.d    = status_reg_i[1];
+  assign config_reg_o[0]         = reg2hw.control.start.q;
+  assign config_reg_o[5:1]       = reg2hw.control.in_tile_size.q;
+  assign config_reg_o[10:6]      = reg2hw.control.input_ch.q;
+  assign config_reg_o[14:11]     = reg2hw.control.kernel_len.q;
+  assign config_reg_o[21:15]     = reg2hw.control.kernel_start_addr.q;
+  assign config_reg_o[28:22]     = reg2hw.control.out_smpl_start_addr.q;
+  assign config_reg_o[31:29]     = 3'd0;
+  // edit-aa
 
   // -----------------
   // CONTROL REGISTERS
