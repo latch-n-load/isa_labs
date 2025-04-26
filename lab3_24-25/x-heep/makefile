@@ -182,6 +182,7 @@ $(GR_HEEP_GEN_LOCK): $(GR_HEEP_GEN_CFG) $(GR_HEEP_TOP_TPL) $(MCU_GEN_LOCK) \
 .PHONY: verilator-build
 verilator-build: $(GR_HEEP_GEN_LOCK)
 	$(FUSESOC) run --no-export --target sim --tool verilator --build $(FUSESOC_FLAGS) polito:gr_heep:gr_heep \
+		--verilator_options "-Wno-fatal -Wno-lint -Wno-unused -Wno-MULTIDRIVEN" \
 		$(FUSESOC_ARGS)
 
 ## Build simulation model and launch simulation

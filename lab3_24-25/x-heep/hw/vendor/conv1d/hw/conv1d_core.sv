@@ -43,7 +43,7 @@ module conv1d_core #(
   logic clr_reg_acc;
   logic lat_in_smpl_addr, lat_kernel_addr, lat_out_smpl_addr;
   logic lat_nxt_kernel_addr, lat_nxt_in_smpl_addr, lat_nxt_out_smpl_addr;
-  logic start_f_a, start_up, stop_o;
+  logic start_f_a, start_up, stop_o, run;
 
 
   // Counters signals
@@ -315,7 +315,7 @@ module conv1d_core #(
     .sel_i(sel_mux_add_addr_in1)
   );
 
-  counter #(5) u_count_in_chnl (
+  prog_counter #(5) u_count_in_chnl (
     .clk_i      (clk),
     .rst_ni     (rst_n),
     .en_i       (en_count_in_chnl),
@@ -323,7 +323,7 @@ module conv1d_core #(
     .limit_i    (INPUT_CH),
     .cur_count_o(val_count_in_chnl)
   );
-  counter #(3) u_count_kernel_offset (
+  prog_counter #(3) u_count_kernel_offset (
     .clk_i      (clk),
     .rst_ni     (rst_n),
     .en_i       (en_count_kernel_offset),

@@ -1,4 +1,4 @@
-module counter #(
+module prog_counter #(
   parameter int WD = 8  // Default counter width (8-bit)
 ) (
   input  logic          clk_i,

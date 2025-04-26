@@ -97,4 +97,3 @@ module fetch_align #(
   end
 
 endmodule
- 
