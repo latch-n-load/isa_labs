@@ -13,10 +13,10 @@ CAPI=2:
 # Author(s):
 #   Luigi Giuffrida
 # Date: 08/11/2024
-# Description: Counter core file for FuseSoC
+# Description: conv1d core file for FuseSoC
 
 name: polito:isa-lab:conv1d:0.0.3
-description: Basic example of a counter peripheral
+description: Multi-channel 1D Convolution Accelerator
 
 filesets:
   # RTL description
