@@ -9,6 +9,6 @@
   upstream:
   {
     url: https://github.com/Integrated-Systems-Architecture/conv1d-accel-group34.git
-    rev: f8eecaea13b6860f591744e737dc37805bac5cf4
+    rev: 88f11458a80545bb7940ccb4365ad0efa5efb7c5
   }
 }

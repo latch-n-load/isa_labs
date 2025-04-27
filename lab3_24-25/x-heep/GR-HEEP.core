@@ -88,7 +88,7 @@ filesets:
     depend:
     - lowrisc:dv_dpi:uartdpi
     - example:ip:gpio_cnt
-    - polito:isa-lab:conv1d:0.0.3
+    # - polito:isa-lab:conv1d:0.0.3
 
   # Scripts for hooks
   pre_build_uartdpi:

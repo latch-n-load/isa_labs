@@ -14,4 +14,4 @@ Generic repository to vendorize and use [X-HEEP](https://github.com/esl-epfl/x-h
 
 // EDIT-AA
 # TODO
-- Make seperate git for vendoring conv1d to heep
+- "uncomment this after you vendorized your accelerator" not done (maybe already done) in x-heep/hw/peripherals.core
