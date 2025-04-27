@@ -31,7 +31,7 @@ filesets:
     # edit-aa
     - hw/core_comps/srff.sv
     - hw/core_comps/adder.sv
-    - hw/core_comps/counter.sv
+    - hw/core_comps/prog_counter.sv
     - hw/core_comps/fetch_align.sv
     - hw/core_comps/multiplier.sv
     - hw/core_comps/mux2.sv
