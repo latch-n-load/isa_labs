@@ -77,7 +77,9 @@ QUESTA_SIM_DIR				= $(FUSESOC_BUILD_DIR)/sim-modelsim
 
 # Application spacific makefile
 APP_MAKE 	:= $(wildcard sw/applications/$(PROJECT)/*akefile)
-APP_PARAMS  ?=
+## edit-aa
+APP_PARAMS  ?= --in_len 128 --in_ch 16 --k_len 5 --k_num 8 --seed 1
+## /edit-aa
 
 # Custom preprocessor definitions
 CDEFS ?=
@@ -179,6 +181,7 @@ $(GR_HEEP_GEN_LOCK): $(GR_HEEP_GEN_CFG) $(GR_HEEP_TOP_TPL) $(MCU_GEN_LOCK) \
 ## @subsection Verilator RTL simulation
 
 ## Build simulation model (do not launch simulation)
+## edit-aa - ignore warnings added
 .PHONY: verilator-build
 verilator-build: $(GR_HEEP_GEN_LOCK)
 	$(FUSESOC) run --no-export --target sim --tool verilator --build $(FUSESOC_FLAGS) polito:gr_heep:gr_heep \
