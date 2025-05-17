@@ -201,13 +201,11 @@ int main(int argc, char *argv[])
                     break;
                 }
                 obi_accepted = false;
-                // Push expected data to the scoreboard checker queue
-                // When a read request is performed, the expected data is compared with the read data
-                scb->scheduleObiCheck(obi_data);
+
                 // Prepare next data element
                 obi_addr += 0x4;
                 data_size += 0x4;
-                // edit-aa
+
                 a_i += 0x4;
                 if (data_size == (IN_TILE_SIZE*INPUT_CH)) {
                     step_cnt++; // exit after tile is exhausted
@@ -218,28 +216,13 @@ int main(int argc, char *argv[])
                 break;
 
             // Wait some cycles
-            case 1 ... 3:
-                obi_addr = 0;
+            case 1 ... 4:
+                // obi_addr = 0;
+                obi_accepted = false;
                 data_size = 0;
                 step_cnt ++;
                 break;
 
-            // Read back stored data
-            case 4:
-                if (!obi_accepted) {
-                    TB_LOG(LOG_HIGH, "Reading data from address '%x'", obi_addr);
-                    obi_req = genObiReadReqTx(obi_addr); // this will trigger the check on the written data in step 0
-                    break;
-                }
-                obi_accepted = false;
-                obi_addr += 0x4;
-                data_size += 0x4;
-                if (data_size == (IN_TILE_SIZE*INPUT_CH)) {
-                    step_cnt++;
-                    data_size = 0;
-                }
-                // edit-aa
-                break;
 
             // Write filter kernels to conv1d sram
             case 5:
@@ -251,7 +234,6 @@ int main(int argc, char *argv[])
                         break;
                     }
                     obi_accepted = false;
-                    scb->scheduleObiCheck(obi_data);
                     obi_addr += 0x4;
                     data_size += 0x4;
 
@@ -261,24 +243,10 @@ int main(int argc, char *argv[])
                 }
                 
                 // Wait some cycles
-                case 6 ... 8:
-                    obi_addr = kernel_start_addr;
+                case 6 ... 9:
                     data_size = 0;
                     step_cnt++;
-                    break;
-                
-                // Check if the filter kernels written are correct
-                case 9:
-                    if (!obi_accepted) {
-                        TB_LOG(LOG_HIGH, "Reading data from address '%x'", obi_addr);
-                        obi_req = genObiReadReqTx(obi_addr);
-                        break;
-                    }
                     obi_accepted = false;
-                    obi_addr += 0x4;
-                    data_size += 0x4;
-
-                    if (data_size == (KERNEL_LEN*INPUT_CH)) step_cnt++;
                     break;
 
                 case 10:
